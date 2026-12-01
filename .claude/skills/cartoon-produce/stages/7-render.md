@@ -26,3 +26,5 @@ Work inside the project: `cd accounts/<account>/<slug>` (both tools read `web/` 
 - Deliver: give the path `versions/vN.mp4` and a few lines on what each shot shows; set `VIDEO.md` `Status: review`. Offer tweaks, subtitles (`subs.py`), or the next idea. When the user approves it for posting → the `cartoon-publish` skill (publish kit, cover, caption, engine freeze, clearing work files). Do not commit unless asked.
 - A fix to a few shots: re-render only that frame range into `frames/`, then re-run `finish.sh`.
 - Picture-only test: without `mix_raw.wav`, `finish.sh` encodes a silent MP4. Use it to check the picture before stage 6.
+
+Next: wait for the user to review `versions/vN.mp4`. A change → the stage that owns it (change table in `../SKILL.md`). Approved for posting → the `cartoon-publish` skill.

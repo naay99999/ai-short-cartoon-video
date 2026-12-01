@@ -32,14 +32,14 @@ export function FoldGroup({ id, title, count, children }: { id: string; title: s
         setOpen(next);
         writeClosed(id, !next);
       }}
-      className="group space-y-3"
+      className="group"
     >
-      <summary className="flex cursor-pointer list-none items-baseline gap-2 text-lg font-semibold select-none [&::-webkit-details-marker]:hidden">
-        <ChevronRight className="size-4 shrink-0 self-center transition-transform group-open:rotate-90" />
+      <summary className="flex cursor-pointer list-none items-baseline gap-2 py-1 text-[15px] font-semibold select-none [&::-webkit-details-marker]:hidden">
+        <ChevronRight className="size-4 shrink-0 self-center text-muted-foreground transition-transform group-open:rotate-90" aria-hidden />
         {title}
-        <span className="text-sm font-normal text-muted-foreground">{count}</span>
+        <span className="text-[13px] font-normal text-muted-foreground">{count}</span>
       </summary>
-      {children}
+      <div className="pt-4">{children}</div>
     </details>
   );
 }

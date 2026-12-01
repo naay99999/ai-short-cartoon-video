@@ -56,4 +56,29 @@ describe("routes", () => {
     expect(r.status).toBe(400);
     expect(await readFile(path, "utf8")).toBe(before);
   });
+
+  test("POST review: pass keeps Status, send back needs a note and sets script", async () => {
+    const path = join(root, "accounts/acc/one/VIDEO.md");
+    const post = (body: unknown) =>
+      app.handle(
+        new Request("http://localhost/api/videos/acc/one/review", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
+      );
+    // one is approved, not in review
+    expect((await post({ decision: "passed", today: "2026-12-01" })).status).toBe(409);
+    await patch("/api/videos/acc/one/status", { status: "review" });
+
+    expect((await post({ decision: "passed", today: "2026-12-01" })).status).toBe(200);
+    let md = await readFile(path, "utf8");
+    expect(md).toContain("Status: review\n");
+    expect(md).toContain("Review: passed v2 2026-12-01\n");
+    expect((await (await get("/api/videos/acc/one")).json()).review).toEqual({ decision: "passed", version: "v2", date: "2026-12-01", note: "" });
+
+    expect((await post({ decision: "returned", today: "2026-12-02" })).status).toBe(409);
+    expect((await post({ decision: "returned", note: "แก้ช็อต 3", today: "2026-12-02" })).status).toBe(200);
+    md = await readFile(path, "utf8");
+    expect(md).toContain("Status: script\n");
+    expect(md).toContain("Review: returned v2 2026-12-02 — แก้ช็อต 3\n");
+    expect(md.match(/^Review:/gm)).toHaveLength(1);
+    expect((await post({ decision: "passed", today: "bad" })).status).toBe(400);
+  });
 });

@@ -3,7 +3,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { api, keys, unwrap, type VideoRef } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -32,7 +31,7 @@ export function PinnedComments({ id, comments }: { id: VideoRef; comments: Comme
 
   return (
     <div className="space-y-2">
-      <p className="text-xs text-muted-foreground">คอมเมนต์ปักหมุด (เลือกหนึ่งอัน แล้วคัดลอกไปโพสต์)</p>
+      <p className="text-[13px] text-muted-foreground">คอมเมนต์ปักหมุด: เลือกหนึ่งอัน แล้วคัดลอกไปโพสต์</p>
       <div className="grid gap-2" role="radiogroup" aria-label="คอมเมนต์ปักหมุด">
         {comments.options.map((o) => {
           const chosen = comments.chosen === o.id;
@@ -41,19 +40,19 @@ export function PinnedComments({ id, comments }: { id: VideoRef; comments: Comme
               key={o.id}
               role="radio"
               aria-checked={chosen}
-              className={cn("relative rounded-lg border p-3 pr-12", chosen && "border-primary ring-1 ring-primary")}
+              className={cn("relative rounded-md border bg-card p-3 pr-12", chosen && "border-primary bg-selected")}
             >
               <div className="mb-1 flex flex-wrap items-center gap-1.5">
-                <span className="font-mono text-xs uppercase text-muted-foreground">{o.id}</span>
-                {o.recommended && <Badge variant="secondary">แนะนำ</Badge>}
+                <span className="text-[13px] uppercase text-muted-foreground">{o.id}</span>
+                {o.recommended && <span className="text-[13px] font-medium">แนะนำ</span>}
                 {chosen && (
-                  <Badge>
-                    <CheckIcon /> เลือกแล้ว
-                  </Badge>
+                  <span className="inline-flex items-center gap-1 text-[13px] font-medium text-primary">
+                    <CheckIcon className="size-3.5" aria-hidden /> เลือกแล้ว
+                  </span>
                 )}
               </div>
-              <p className="whitespace-pre-wrap text-sm">{o.text}</p>
-              {o.why && <p className="mt-1 text-xs text-muted-foreground">{o.why}</p>}
+              <p className="whitespace-pre-wrap text-[15px]">{o.text}</p>
+              {o.why && <p className="mt-1 text-[13px] text-muted-foreground">{o.why}</p>}
               {!chosen && (
                 <Button size="sm" variant="outline" className="mt-2" disabled={busy !== null} onClick={() => choose(o.id)}>
                   {busy === o.id ? "กำลังบันทึก…" : "เลือกอันนี้"}

@@ -1,19 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { ErrorBox } from "@/components/ErrorBox";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWeek } from "@/lib/api";
-import { fmtNum, KIND_CLASS, KIND_LABEL, mondayOf, PLATFORM_LABEL, STATE_LABEL } from "@/lib/plan";
-import { cn } from "@/lib/utils";
+import { fmtNum, KIND_LABEL, mondayOf, PLATFORM_LABEL, STATE_LABEL } from "@/lib/plan";
 
 /** One week (Mon-Sun) from plan.py week: done vs plan, numbers per clip, best/lowest ER, tests, next week. */
 export function WeekView({ account, monday, onMonday }: { account: string; monday: string; onMonday: (m: string) => void }) {
   const q = useWeek(account, monday);
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <div className="flex items-center gap-2">
         <Button size="icon" variant="outline" aria-label="สัปดาห์ก่อน" onClick={() => onMonday(mondayOf(monday, -1))}>
           <ChevronLeftIcon />
@@ -21,73 +18,65 @@ export function WeekView({ account, monday, onMonday }: { account: string; monda
         <Button size="icon" variant="outline" aria-label="สัปดาห์ถัดไป" onClick={() => onMonday(mondayOf(monday, 1))}>
           <ChevronRightIcon />
         </Button>
-        <span className="text-sm">{q.data?.week.replace("..", " – ") ?? monday}</span>
+        <span className="text-[15px] font-medium">{q.data?.week.replace("..", " – ") ?? monday}</span>
       </div>
       {q.error ? (
         <ErrorBox error={q.error} />
       ) : q.isPending ? (
-        <Skeleton className="h-48 rounded-xl" />
+        <Skeleton className="h-48 rounded-lg" />
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <Card size="sm">
-              <CardContent>
-                <p className="text-xs text-muted-foreground">ลงแล้ว / ตามแผน</p>
-                <p className="text-2xl font-semibold tabular-nums">
-                  {q.data.posted} / {q.data.planned}
+          <div className="grid divide-y rounded-lg border bg-card sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="space-y-1 p-5">
+              <p className="text-[13px] text-muted-foreground">ลงแล้ว / ตามแผน</p>
+              <p className="text-[28px] font-semibold leading-tight tabular-nums">
+                {q.data.posted}
+                <span className="text-[15px] font-normal text-muted-foreground"> / {q.data.planned}</span>
+              </p>
+              <p className="text-[13px] text-muted-foreground">
+                {Object.entries(q.data.posted_mix)
+                  .filter(([, n]) => n)
+                  .map(([k, n]) => `${KIND_LABEL[k as keyof typeof KIND_LABEL] ?? k} ${n}`)
+                  .join(" · ") || "—"}
+              </p>
+            </div>
+            <div className="space-y-1 p-5 text-[15px]">
+              <p className="text-[13px] text-muted-foreground">ER สูงสุด / ต่ำสุด</p>
+              <p>{q.data.best_er ? `${q.data.best_er[0]}% · ${q.data.best_er[1]} (${PLATFORM_LABEL[q.data.best_er[2]] ?? q.data.best_er[2]})` : "ยังไม่มีตัวเลข"}</p>
+              {q.data.worst_er && q.data.worst_er !== q.data.best_er && (
+                <p className="text-muted-foreground">
+                  {q.data.worst_er[0]}% · {q.data.worst_er[1]} ({PLATFORM_LABEL[q.data.worst_er[2]] ?? q.data.worst_er[2]})
                 </p>
-                <p className="text-xs text-muted-foreground">
-                  {Object.entries(q.data.posted_mix)
-                    .filter(([, n]) => n)
-                    .map(([k, n]) => `${KIND_LABEL[k as keyof typeof KIND_LABEL] ?? k} ${n}`)
-                    .join(" · ") || "—"}
-                </p>
-              </CardContent>
-            </Card>
-            <Card size="sm">
-              <CardContent className="space-y-1 text-sm">
-                <p className="text-xs text-muted-foreground">ER สูงสุด / ต่ำสุด</p>
-                <p>{q.data.best_er ? `${q.data.best_er[0]}% · ${q.data.best_er[1]} (${PLATFORM_LABEL[q.data.best_er[2]] ?? q.data.best_er[2]})` : "ยังไม่มีตัวเลข"}</p>
-                {q.data.worst_er && q.data.worst_er !== q.data.best_er && (
-                  <p className="text-muted-foreground">
-                    {q.data.worst_er[0]}% · {q.data.worst_er[1]} ({PLATFORM_LABEL[q.data.worst_er[2]] ?? q.data.worst_er[2]})
-                  </p>
-                )}
-              </CardContent>
-            </Card>
-            <Card size="sm">
-              <CardContent className="text-sm">
-                <p className="text-xs text-muted-foreground">สัปดาห์ถัดไป</p>
-                <p>
-                  {q.data.next_week.slots} ช่อง · พร้อมลง {q.data.next_week.ready}
-                </p>
-                {!!q.data.next_week.empty_days.length && (
-                  <p className="text-red-600">ว่าง: {q.data.next_week.empty_days.map((d) => d.slice(5)).join(", ")}</p>
-                )}
-              </CardContent>
-            </Card>
+              )}
+            </div>
+            <div className="space-y-1 p-5 text-[15px]">
+              <p className="text-[13px] text-muted-foreground">สัปดาห์ถัดไป</p>
+              <p>
+                {q.data.next_week.slots} คลิปในแผน · พร้อมลง {q.data.next_week.ready}
+              </p>
+              {!!q.data.next_week.empty_days.length && <p className="font-semibold">ว่าง {q.data.next_week.empty_days.length} วัน</p>}
+            </div>
           </div>
-          <div className="space-y-1.5">
+          <ul className="divide-y rounded-lg border bg-card">
             {q.data.clips.map((c) => (
-              <div key={c.slug} className="flex flex-wrap items-center gap-2 rounded-lg border p-2 text-sm">
-                <span className="tabular-nums text-muted-foreground">{c.date.slice(5)}</span>
-                <Badge variant="secondary" className={cn("border-transparent", KIND_CLASS[c.kind])}>
-                  {KIND_LABEL[c.kind]}
-                </Badge>
+              <li key={c.slug} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-3 text-[15px]">
+                <span className="w-14 shrink-0 text-[13px] tabular-nums text-muted-foreground">{c.date.slice(5)}</span>
                 <Link to="/$account/$slug" params={{ account, slug: c.slug }} className="font-medium hover:underline">
                   {c.title || c.slug}
                 </Link>
-                <span className="text-xs text-muted-foreground">{STATE_LABEL[c.state]}</span>
-                <span className="ml-auto text-xs tabular-nums">
-                  {Object.entries(c.platforms)
-                    .map(([p, n]) => `${PLATFORM_LABEL[p] ?? p} ${fmtNum(n.views)} วิว · ER ${fmtNum(n.er, 1)}`)
-                    .join("  |  ") || "ยังไม่มีตัวเลข"}
+                <span className="text-[13px] text-muted-foreground">
+                  {KIND_LABEL[c.kind]} · {STATE_LABEL[c.state]}
                 </span>
-                {c.test && <p className="w-full text-xs text-muted-foreground">ทดสอบ: {c.test}</p>}
-              </div>
+                <span className="ml-auto text-[13px] tabular-nums text-muted-foreground">
+                  {Object.entries(c.platforms)
+                    .map(([p, n]) => `${PLATFORM_LABEL[p] ?? p} ${fmtNum(n.views)} วิว · ER ${n.er === null ? "—" : `${fmtNum(n.er, 1)}%`}`)
+                    .join("   ") || "ยังไม่มีตัวเลข"}
+                </span>
+                {c.test && <p className="w-full pl-[4.25rem] text-[13px] text-muted-foreground">ทดสอบ: {c.test}</p>}
+              </li>
             ))}
-            {!q.data.clips.length && <p className="py-6 text-center text-sm text-muted-foreground">สัปดาห์นี้ไม่มีคลิปในแผน</p>}
-          </div>
+            {!q.data.clips.length && <li className="py-8 text-center text-[15px] text-muted-foreground">สัปดาห์นี้ไม่มีคลิปในแผน</li>}
+          </ul>
         </>
       )}
     </div>

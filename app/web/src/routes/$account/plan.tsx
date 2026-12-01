@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowLeftIcon } from "lucide-react";
 import { ErrorBox } from "@/components/ErrorBox";
 import { EngagementView } from "@/components/plan/EngagementView";
 import { PipelineBoard } from "@/components/plan/PipelineBoard";
@@ -6,13 +7,12 @@ import { PlanCalendar } from "@/components/plan/PlanCalendar";
 import { PlanHealth } from "@/components/plan/PlanHealth";
 import { WeekView } from "@/components/plan/WeekView";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useAccount, useEngagement, usePlan } from "@/lib/api";
 import { mondayOf } from "@/lib/plan";
 
 const SEG = /^[a-z0-9-]+$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const TABS = { calendar: "ปฏิทิน", pipeline: "ไลน์ผลิต", engagement: "Engagement", week: "สรุปสัปดาห์" } as const;
+const TABS = { calendar: "ปฏิทิน", pipeline: "ไลน์ผลิต", engagement: "ยอดและ engagement", week: "สรุปสัปดาห์" } as const;
 type Tab = keyof typeof TABS;
 type Search = { tab?: Tab; from?: string; week?: string };
 
@@ -42,30 +42,45 @@ function PlanPage() {
   const set = (s: Search) => navigate({ search: (prev) => ({ ...prev, ...s }) });
 
   return (
-    <section className="space-y-5">
-      <div className="flex flex-wrap items-baseline gap-3">
-        <h1 className="text-2xl font-semibold">แผนลงคลิป</h1>
-        <Link to="/$account" params={{ account }} className="text-sm text-muted-foreground hover:underline">
-          ← {account}
+    <section className="space-y-6">
+      <header className="space-y-2">
+        <Link to="/$account" params={{ account }} className="inline-flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground">
+          <ArrowLeftIcon className="size-3.5" aria-hidden />
+          {account}
         </Link>
-        {plan.data?.check.settings.line && <span className="text-xs text-muted-foreground">Plan: {plan.data.check.settings.line}</span>}
-      </div>
+        <h1 className="text-[28px] font-semibold leading-tight">แผนลงคลิป</h1>
+        {plan.data?.check.settings.line && <p className="max-w-[90ch] text-[13px] text-muted-foreground">{plan.data.check.settings.line}</p>}
+      </header>
 
-      {plan.error ? <ErrorBox error={plan.error} /> : plan.isPending ? <Skeleton className="h-24 rounded-xl" /> : <PlanHealth check={plan.data.check} />}
+      {plan.error ? (
+        <ErrorBox error={plan.error} />
+      ) : plan.isPending ? (
+        <Skeleton className="h-36 rounded-lg" />
+      ) : (
+        <PlanHealth account={account} check={plan.data.check} />
+      )}
 
-      <ToggleGroup value={[tab]} onValueChange={(v) => v[0] && set({ tab: v[0] as Tab })} variant="outline" size="sm" className="flex-wrap">
+      <nav className="flex gap-6 border-b" aria-label="มุมมอง">
         {(Object.keys(TABS) as Tab[]).map((t) => (
-          <ToggleGroupItem key={t} value={t}>
+          <button
+            key={t}
+            type="button"
+            onClick={() => set({ tab: t })}
+            aria-current={t === tab ? "page" : undefined}
+            className={`-mb-px border-b-2 pb-2.5 text-[15px] transition-colors ${
+              t === tab ? "border-foreground font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
             {TABS[t]}
-          </ToggleGroupItem>
+          </button>
         ))}
-      </ToggleGroup>
+      </nav>
 
       {tab === "calendar" &&
         (plan.data ? (
           <PlanCalendar account={account} view={plan.data} from={from} onShift={(w) => set({ from: mondayOf(from, w) })} />
         ) : (
-          !plan.error && <Skeleton className="h-96 rounded-xl" />
+          !plan.error && <Skeleton className="h-96 rounded-lg" />
         ))}
       {tab === "pipeline" &&
         (acc.error ? (
@@ -73,10 +88,10 @@ function PlanPage() {
         ) : acc.data && plan.data ? (
           <PipelineBoard account={account} videos={acc.data.videos} slots={plan.data.all.slots} />
         ) : (
-          <Skeleton className="h-96 rounded-xl" />
+          <Skeleton className="h-96 rounded-lg" />
         ))}
       {tab === "engagement" &&
-        (eng.error ? <ErrorBox error={eng.error} /> : eng.data ? <EngagementView account={account} data={eng.data} /> : <Skeleton className="h-64 rounded-xl" />)}
+        (eng.error ? <ErrorBox error={eng.error} /> : eng.data ? <EngagementView account={account} data={eng.data} /> : <Skeleton className="h-64 rounded-lg" />)}
       {tab === "week" && <WeekView account={account} monday={search.week ?? mondayOf(todayIso(), -1)} onMonday={(m) => set({ week: m })} />}
     </section>
   );

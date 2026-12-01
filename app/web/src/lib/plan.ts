@@ -1,16 +1,11 @@
 import type { Slot, SlotKind, SlotState } from "@shorts/server/types";
+import { stageInfo } from "./stage";
 
 export const KIND_LABEL: Record<SlotKind, string> = {
   series: "ซีรีส์",
   standalone: "เรื่องเดี่ยว",
   sponsor: "สปอนเซอร์",
   basket: "ตะกร้า",
-};
-export const KIND_CLASS: Record<SlotKind, string> = {
-  series: "bg-sky-100 text-sky-900 dark:bg-sky-900/40 dark:text-sky-200",
-  standalone: "bg-violet-100 text-violet-900 dark:bg-violet-900/40 dark:text-violet-200",
-  sponsor: "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200",
-  basket: "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200",
 };
 export const STATE_LABEL: Record<SlotState, string> = {
   posted: "ลงแล้ว",
@@ -19,12 +14,13 @@ export const STATE_LABEL: Record<SlotState, string> = {
   missing: "ไม่พบโฟลเดอร์",
   open: "ยังไม่มีคลิป",
 };
-export const STATE_CLASS: Record<SlotState, string> = {
-  posted: "border-l-sky-500",
-  ready: "border-l-emerald-500",
-  "in production": "border-l-amber-500",
-  missing: "border-l-red-500",
-  open: "border-l-red-500 border-dashed",
+/** Slot state as text tone (no coloured stripes): ready reads as done-ish, gaps and missing folders as problems. */
+export const STATE_TONE: Record<SlotState, string> = {
+  posted: "text-muted-foreground",
+  ready: "text-ok",
+  "in production": "text-muted-foreground",
+  missing: "text-foreground",
+  open: "text-foreground",
 };
 export const PLATFORM_LABEL: Record<string, string> = { ig: "IG", tiktok: "TikTok", facebook: "FB", youtube: "YT" };
 export const WEEKDAYS = ["จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.", "อา."];
@@ -73,3 +69,42 @@ export function barPct(v: number | null, max: number): number {
 
 export const fmtNum = (v: number | null | undefined, digits = 0) =>
   v === null || v === undefined ? "—" : v.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: digits });
+
+const KIND_EN: Record<string, string> = { series: "ซีรีส์", standalone: "เรื่องเดี่ยว", sponsor: "สปอนเซอร์", basket: "ตะกร้า", sale: "ขายของ" };
+
+/** The other plan.py check lines (kit/ops/plan.py), in Thai; an unknown line passes through as is. */
+function thaiWarning(w: string): string {
+  let m = w.match(/^(\d{4}-\d{2}-\d{2}): (\S+) is not ready \((.+)\)$/);
+  if (m) {
+    const s = stageInfo({ title: "", stage: m[3]!, done: false, next: null, checks: [] });
+    return `${shortDate(m[1]!)}: ${m[2]} ยังไม่พร้อม (ขั้น${s.label})`;
+  }
+  if ((m = w.match(/^(\d{4}-\d{2}-\d{2}): slot has no clip yet \((\w+)\)$/))) return `${shortDate(m[1]!)}: มีช่องในแผนแต่ยังไม่ได้เลือกคลิป (${KIND_EN[m[2]!] ?? m[2]})`;
+  if ((m = w.match(/^(\d{4}-\d{2}-\d{2}): sponsor slot without a product$/))) return `${shortDate(m[1]!)}: ช่องสปอนเซอร์ยังไม่ระบุสินค้า`;
+  if ((m = w.match(/^(\d{4}-\d{2}-\d{2}) and (\d{4}-\d{2}-\d{2}): two sale clips on consecutive days$/)))
+    return `${shortDate(m[1]!)} และ ${shortDate(m[2]!)}: คลิปขายของติดกันสองวัน`;
+  if ((m = w.match(/^next 7 days: (\d+) (\w+) clips, target (\d+)$/))) return `7 วันข้างหน้ามี${KIND_EN[m[2]!] ?? m[2]} ${m[1]} คลิป เกินเป้า ${m[3]}`;
+  return w;
+}
+
+const shortDate = (d: string) => new Date(`${d}T00:00`).toLocaleDateString("th-TH", { day: "numeric", month: "short" });
+
+/**
+ * plan.py check warnings in Thai, with the per-day "no slot" lines folded into one. The buffer and
+ * "ready but not scheduled" lines are dropped: the page shows both as their own blocks.
+ */
+export function planWarnings(warnings: string[]): string[] {
+  const empty: string[] = [];
+  const out: string[] = [];
+  for (const w of warnings) {
+    const day = w.match(/^(\d{4}-\d{2}-\d{2}): no slot$/);
+    if (day) empty.push(day[1]!);
+    else if (/^buffer:/.test(w) || /^ready but not scheduled:/.test(w)) continue;
+    else out.push(thaiWarning(w));
+  }
+  if (empty.length) {
+    const range = empty.length === 1 ? shortDate(empty[0]!) : `${shortDate(empty[0]!)} – ${shortDate(empty.at(-1)!)}`;
+    out.unshift(`ยังไม่มีคลิปลง ${empty.length} วัน (${range})`);
+  }
+  return out;
+}

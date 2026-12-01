@@ -10,17 +10,17 @@ export function EngagementView({ account, data }: { account: string; data: Engag
   const maxEr = Math.max(0, ...rows.map((v) => v.er ?? 0));
   const b = data.benchmark;
   if (!rows.length)
-    return <p className="py-10 text-center text-muted-foreground">ยังไม่มีตัวเลข: ส่ง screenshot insights ให้ Claude อ่านและบันทึก</p>;
+    return <p className="py-16 text-center text-[15px] text-muted-foreground">ยังไม่มีตัวเลข ส่ง screenshot insights ให้ agent อ่านและบันทึก</p>;
   return (
     <div className="space-y-2">
-      <p className="text-xs text-muted-foreground">
+      <p className="max-w-[90ch] text-[13px] text-muted-foreground">
         ER = (ไลก์ + คอมเมนต์ + แชร์ + เซฟ) ÷ วิว · * = ไม่มีตัวเลขแชร์หรือเซฟ (เทียบได้ไม่เต็ม) · คอมเมนต์/แชร์/เซฟ/ฟอลโลว์ ต่อ 1,000 วิว
         {b && ` · เกณฑ์ retention: ${b.slug} ${PLATFORM_LABEL[b.platform] ?? b.platform} ${b.at3s}/${b.at10s ?? "—"}/${b.at1m ?? "—"} %`}
       </p>
-      <div className="overflow-x-auto rounded-lg border">
-        <table className="w-full min-w-[900px] text-sm">
-          <thead className="bg-muted/50 text-xs text-muted-foreground">
-            <tr className="[&>th]:px-2 [&>th]:py-1.5 [&>th]:text-right [&>th:first-child]:text-left">
+      <div className="overflow-x-auto rounded-lg border bg-card">
+        <table className="w-full min-w-[960px] text-[15px]">
+          <thead className="border-b text-[13px] text-muted-foreground">
+            <tr className="[&>th]:px-3 [&>th]:py-2.5 [&>th]:font-normal [&>th]:text-right [&>th:first-child]:text-left">
               <th>คลิป</th>
               <th>แพลตฟอร์ม</th>
               <th>อายุ (ชม.)</th>
@@ -37,7 +37,7 @@ export function EngagementView({ account, data }: { account: string; data: Engag
           </thead>
           <tbody>
             {rows.map((v) => (
-              <tr key={`${v.slug}-${v.platform}`} className="border-t [&>td]:px-2 [&>td]:py-1.5 [&>td]:text-right [&>td]:tabular-nums">
+              <tr key={`${v.slug}-${v.platform}`} className="border-t [&>td]:px-3 [&>td]:py-2 [&>td]:text-right [&>td]:tabular-nums">
                 <td className="text-left!">
                   <Link to="/$account/$slug" params={{ account, slug: v.slug }} className="hover:underline">
                     {v.slug}
@@ -48,8 +48,8 @@ export function EngagementView({ account, data }: { account: string; data: Engag
                 <td>{fmtNum(v.views)}</td>
                 <td>
                   <div className="flex items-center justify-end gap-2">
-                    <div className="h-2 w-20 overflow-hidden rounded bg-muted">
-                      <div className="h-full bg-primary" style={{ width: `${barPct(v.er, maxEr)}%` }} />
+                    <div className="h-1.5 w-20 overflow-hidden rounded-full bg-muted">
+                      <div className="h-full bg-foreground/70" style={{ width: `${barPct(v.er, maxEr)}%` }} />
                     </div>
                     <span className="w-12">
                       {fmtNum(v.er, 1)}
@@ -65,7 +65,7 @@ export function EngagementView({ account, data }: { account: string; data: Engag
                 <td>
                   {fmtNum(v.at3s)} / {fmtNum(v.at10s)} / {fmtNum(v.at1m)}
                 </td>
-                <td className="text-xs">
+                <td className="text-[13px]">
                   {v.weakest_part
                     ? `${PART_LABEL[v.weakest_part] ?? v.weakest_part} (${fmtNum(v.vs_benchmark[v.weakest_part], 0)} pt)`
                     : Object.keys(v.vs_benchmark).length

@@ -1,46 +1,45 @@
 import { Link } from "@tanstack/react-router";
-import { StatusBadge } from "@/components/StatusBadge";
-import { Badge } from "@/components/ui/badge";
+import { FilmIcon } from "lucide-react";
 import type { VideoCard as Card } from "@shorts/server/types";
+import { StatusBadge } from "@/components/StatusBadge";
+import { stageInfo } from "@/lib/stage";
+import { passedCurrent } from "@/lib/today";
 
-export function StageText({ pipeline }: { pipeline: Card["pipeline"] }) {
-  if ("error" in pipeline) return <span className="text-destructive">ตรวจ stage ไม่ได้</span>;
-  return <span className="text-muted-foreground">{pipeline.stage}</span>;
-}
-
+/** One clip on the account page: its 9:16 cover, title, and one line of state (status · stage or version). */
 export function VideoCard({ v }: { v: Card }) {
+  const stage = stageInfo(v.pipeline);
+  const detail =
+    v.group === "progress"
+      ? stage.error
+        ? stage.label
+        : `ขั้น${stage.label}`
+      : v.group === "review" && passedCurrent(v)
+        ? `ผ่าน ${v.current} รอ publish`
+        : v.current !== "-"
+          ? v.current
+          : "";
   return (
-    <Link
-      to="/$account/$slug"
-      params={{ account: v.account, slug: v.slug }}
-      className="group block rounded-xl focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      <div className="relative aspect-[9/16] overflow-hidden rounded-xl border bg-muted">
+    <Link to="/$account/$slug" params={{ account: v.account, slug: v.slug }} className="group block rounded-lg">
+      <div className="relative aspect-[9/16] overflow-hidden rounded-lg bg-muted">
         {v.cover ? (
-          <img src={v.cover} alt="" loading="lazy" className="size-full object-cover transition-transform group-hover:scale-[1.02]" />
+          <img src={v.cover} alt="" loading="lazy" className="size-full object-cover transition-opacity group-hover:opacity-90" />
         ) : (
-          <div className="flex size-full items-center justify-center p-4 text-center text-sm text-muted-foreground">{v.slug}</div>
-        )}
-        <div className="absolute left-2 top-2 flex gap-1">
-          <StatusBadge group={v.group} />
-        </div>
-        {v.langs.length > 0 && (
-          <div className="absolute right-2 top-2 flex gap-1">
-            {v.langs.map((l) => (
-              <Badge key={l} variant="outline" className="bg-background/80 uppercase">
-                {l}
-              </Badge>
-            ))}
+          <div className="flex size-full flex-col items-center justify-center gap-2 p-4 text-center text-muted-foreground">
+            <FilmIcon className="size-5 opacity-60" aria-hidden />
+            <span className="text-[13px]">{stage.done ? "ยังไม่มีปก" : `ขั้น${stage.label}`}</span>
           </div>
         )}
+        {v.langs.length > 0 && (
+          <span className="absolute right-2 top-2 rounded bg-background/85 px-1.5 text-[11px] font-medium uppercase leading-5">
+            {v.langs.join(" ")}
+          </span>
+        )}
       </div>
-      <div className="mt-2 space-y-0.5 px-0.5">
-        <p className="line-clamp-2 font-medium leading-snug">{v.title}</p>
-        <p className="flex items-center gap-2 text-xs">
-          <span className="font-mono">{v.current}</span>
-          <StageText pipeline={v.pipeline} />
-        </p>
-      </div>
+      <p className="mt-2 line-clamp-2 text-[15px] font-medium leading-snug group-hover:underline">{v.title}</p>
+      <p className="mt-0.5 truncate text-[13px]">
+        <StatusBadge group={v.group} />
+        {detail && <span className="text-muted-foreground"> · {detail}</span>}
+      </p>
     </Link>
   );
 }
