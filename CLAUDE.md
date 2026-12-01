@@ -97,6 +97,8 @@ failing check is the stage.
 - Future direction: the UI runs pipeline stages itself (jobs on top of `app/server/src/kit/run.ts`); `kit/` stays CLI + JSON.
 
 ## Conventions specific to this repo
+- This file is the main instruction file. `AGENTS.md` points other AI agents here and adds only what differs for
+  them; `.agents/skills` is a symlink to `.claude/skills` (one copy of the skills). Change rules here, not there.
 - Never print or copy values from `.env` (`ELEVENLABS_API_KEY`, `PAXA_API_KEY`/`PAXALABS_API_KEY`,
   `FREESOUND_API_KEY`).
 - Any reference media added under `references/` (frames, videos, transcripts) is private style-study material: keep it git-ignored, never publish or copy it.

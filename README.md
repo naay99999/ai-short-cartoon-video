@@ -45,6 +45,7 @@ shadcn/ui + TanStack Router/Query with a typed Eden client. It binds to `127.0.0
 ## Layout
 | Path | What it is |
 |---|---|
+| `AGENTS.md`, `.agents/skills` | For AI agents other than Claude Code: `AGENTS.md` points to `CLAUDE.md`; `.agents/skills` links to `.claude/skills` |
 | `.claude/skills/` | Phase skills: `cartoon-short` (router, `RULES.md`, `genres/`), `cartoon-setup`, `cartoon-account`, `cartoon-ideas`, `cartoon-produce` (`stages/`), `cartoon-publish`, `cartoon-learn` |
 | `kit/` | Engine, vendored libraries, worked example, tools (see `kit/README.md`) |
 | `app/server`, `app/web` | Gallery UI (Elysia API + React app) over `accounts/` |
