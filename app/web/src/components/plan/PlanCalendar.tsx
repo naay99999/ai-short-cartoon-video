@@ -3,56 +3,57 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import type { PlanView, Slot } from "@shorts/server/types";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useMoveSlot } from "@/lib/api";
 import {
   calendarWeeks,
-  KIND_CLASS,
   KIND_LABEL,
   PLATFORM_LABEL,
   slotsByDate,
   slotWhen,
-  STATE_CLASS,
+  STATE_TONE,
   STATE_LABEL,
   WEEKDAYS,
 } from "@/lib/plan";
 import { cn } from "@/lib/utils";
 
 const today = () => new Date().toLocaleDateString("sv-SE"); // local YYYY-MM-DD
+/** an empty day this close is urgent; later gaps stay quiet */
+const URGENT_DAYS = 3;
+const addDays = (d: string, n: number) => {
+  const x = new Date(`${d}T00:00:00Z`);
+  x.setUTCDate(x.getUTCDate() + n);
+  return x.toISOString().slice(0, 10);
+};
+const dayLabel = (d: string) => new Date(`${d}T00:00`).toLocaleDateString("th-TH", { day: "numeric", month: "short" });
 
-function SlotCard({ account, s, onDragStart }: { account: string; s: Slot; onDragStart: () => void }) {
+function SlotRow({ account, s, late, onDragStart }: { account: string; s: Slot; late: boolean; onDragStart: () => void }) {
+  const movable = s.state !== "posted";
+  const details = [s.note, s.test && `ทดสอบ: ${s.test}`, s.product && `สินค้า: ${s.product}`].filter(Boolean).join(" · ");
   return (
     <div
-      draggable={s.state !== "posted"}
+      draggable={movable}
       onDragStart={(e) => {
         e.dataTransfer.setData("text/plain", slotWhen(s));
         onDragStart();
       }}
-      className={cn(
-        "space-y-1 rounded-md border border-l-4 bg-card p-1.5 text-xs shadow-xs",
-        STATE_CLASS[s.state],
-        s.state !== "posted" && "cursor-grab active:cursor-grabbing",
-      )}
-      title={[s.note, s.test && `ทดสอบ: ${s.test}`, s.product && `สินค้า: ${s.product}`].filter(Boolean).join("\n")}
+      className={cn("space-y-0.5 rounded-md bg-muted/60 px-2 py-1.5 text-[13px]", movable && "cursor-grab active:cursor-grabbing")}
+      title={details || undefined}
     >
-      <div className="flex items-center gap-1">
-        <span className="font-medium tabular-nums">{s.time || "--:--"}</span>
-        <Badge variant="secondary" className={cn("h-4 border-transparent px-1.5 text-[10px]", KIND_CLASS[s.kind])}>
-          {KIND_LABEL[s.kind]}
-        </Badge>
-      </div>
+      <p className="flex items-baseline gap-1.5">
+        <span className="font-semibold tabular-nums">{s.time || "--:--"}</span>
+        <span className="text-muted-foreground">{KIND_LABEL[s.kind]}</span>
+      </p>
       {s.slug ? (
-        <Link to="/$account/$slug" params={{ account, slug: s.slug }} className="line-clamp-2 hover:underline">
+        <Link to="/$account/$slug" params={{ account, slug: s.slug }} className="line-clamp-2 leading-snug hover:underline">
           {s.title || s.slug}
         </Link>
       ) : (
-        <p className="line-clamp-2 text-muted-foreground">{s.title || "ยังไม่ได้เลือกคลิป"}</p>
+        <p className="line-clamp-2 leading-snug text-muted-foreground">{s.title || "ยังไม่ได้เลือกคลิป"}</p>
       )}
-      <p className="text-[10px] text-muted-foreground">
-        {STATE_LABEL[s.state]}
-        {s.state === "in production" && s.clip.stage ? ` · ${s.clip.stage}` : ""}
-        {s.platforms.length ? ` · ${s.platforms.map((p) => PLATFORM_LABEL[p] ?? p).join(" ")}` : ""}
+      <p className={late ? "text-warn" : STATE_TONE[s.state]}>
+        {late ? "เลยวันแล้ว ยังไม่ได้ลง" : STATE_LABEL[s.state]}
+        {s.platforms.length > 0 && <span className="text-muted-foreground"> · {s.platforms.map((p) => PLATFORM_LABEL[p] ?? p).join(" ")}</span>}
       </p>
     </div>
   );
@@ -89,29 +90,35 @@ export function PlanCalendar({
     );
   };
 
+  const urgentUntil = addDays(now, URGENT_DAYS);
+
   return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-2">
-        <Button size="icon" variant="outline" aria-label="สัปดาห์ก่อน" onClick={() => onShift(-1)}>
-          <ChevronLeftIcon />
-        </Button>
-        <Button size="icon" variant="outline" aria-label="สัปดาห์ถัดไป" onClick={() => onShift(1)}>
-          <ChevronRightIcon />
-        </Button>
-        <span className="text-sm text-muted-foreground">
-          {weeks[0]![0]} – {weeks.at(-1)!.at(-1)} · ลากการ์ดไปวางวันอื่นเพื่อย้าย (คลิปที่ลงแล้วย้ายไม่ได้)
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="flex gap-1">
+          <Button size="icon" variant="outline" aria-label="สัปดาห์ก่อน" onClick={() => onShift(-1)}>
+            <ChevronLeftIcon />
+          </Button>
+          <Button size="icon" variant="outline" aria-label="สัปดาห์ถัดไป" onClick={() => onShift(1)}>
+            <ChevronRightIcon />
+          </Button>
+        </div>
+        <span className="text-[15px] font-medium">
+          {dayLabel(weeks[0]![0]!)} – {dayLabel(weeks.at(-1)!.at(-1)!)}
         </span>
+        <span className="text-[13px] text-muted-foreground">ลากคลิปไปวางวันอื่นเพื่อย้าย ถ้าวันนั้นมีคลิปอยู่จะสลับกัน</span>
       </div>
       <div className="overflow-x-auto">
-        <div className="grid min-w-[840px] grid-cols-7 gap-1.5">
+        <div className="grid min-w-[880px] grid-cols-7 overflow-hidden rounded-lg border bg-card">
           {WEEKDAYS.map((d) => (
-            <div key={d} className="px-1 text-xs font-medium text-muted-foreground">
+            <div key={d} className="border-b px-2.5 py-2 text-[13px] text-muted-foreground">
               {d}
             </div>
           ))}
-          {weeks.flat().map((date) => {
+          {weeks.flat().map((date, i) => {
             const slots = by.get(date) ?? [];
             const past = date < now;
+            const urgent = !slots.length && !past && date <= urgentUntil;
             return (
               <div
                 key={date}
@@ -126,19 +133,32 @@ export function PlanCalendar({
                   if (!past) drop(date, e.dataTransfer.getData("text/plain"));
                 }}
                 className={cn(
-                  "min-h-28 space-y-1 rounded-lg border p-1.5",
+                  "min-h-32 space-y-1.5 p-2",
+                  i % 7 !== 6 && "border-r",
+                  i < 21 && "border-b",
                   past && "bg-muted/40",
-                  date === now && "ring-2 ring-primary",
-                  over === date && "bg-primary/10",
-                  !slots.length && !past && "border-dashed border-red-300 dark:border-red-900",
+                  over === date && "bg-selected",
                 )}
               >
-                <div className="flex justify-between text-[11px] text-muted-foreground">
-                  <span className={cn(date === now && "font-semibold text-foreground")}>{date.slice(5)}</span>
-                  {!slots.length && !past && <span className="text-red-500">ว่าง</span>}
+                <div className="flex items-baseline justify-between text-[13px]">
+                  <span
+                    className={cn(
+                      "tabular-nums",
+                      date === now ? "rounded bg-foreground px-1.5 font-semibold text-background" : past ? "text-muted-foreground" : "",
+                    )}
+                  >
+                    {Number(date.slice(8))}
+                  </span>
+                  {!slots.length && !past && <span className={urgent ? "font-semibold text-foreground" : "text-muted-foreground"}>ว่าง</span>}
                 </div>
                 {slots.map((s) => (
-                  <SlotCard key={slotWhen(s) + s.slug} account={account} s={s} onDragStart={() => setDragging(true)} />
+                  <SlotRow
+                    key={slotWhen(s) + s.slug}
+                    account={account}
+                    s={s}
+                    late={past && s.state === "ready"}
+                    onDragStart={() => setDragging(true)}
+                  />
                 ))}
               </div>
             );

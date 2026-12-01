@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T18:00:00Z",
+  "title": "Design System: Shorts",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Decision Blue",
+        "canonical": "oklch(0.546 0.215 262.9)",
+        "dark": "oklch(0.62 0.19 260)",
+        "tonalRamp": [
+          "oklch(0.15 0.043 262.9)",
+          "oklch(0.27 0.095 262.9)",
+          "oklch(0.39 0.146 262.9)",
+          "oklch(0.51 0.198 262.9)",
+          "oklch(0.63 0.181 262.9)",
+          "oklch(0.75 0.129 262.9)",
+          "oklch(0.87 0.077 262.9)",
+          "oklch(0.95 0.043 262.9)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "primary",
+        "displayName": "On Blue",
+        "canonical": "oklch(0.99 0 0)",
+        "tonalRamp": [
+          "oklch(0.145 0 0)",
+          "oklch(0.205 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.439 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.985 0 0)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Selection Mist",
+        "canonical": "oklch(0.97 0.014 262)",
+        "dark": "oklch(0.25 0.04 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 262)",
+          "oklch(0.27 0.018 262)",
+          "oklch(0.39 0.027 262)",
+          "oklch(0.51 0.037 262)",
+          "oklch(0.63 0.034 262)",
+          "oklch(0.75 0.024 262)",
+          "oklch(0.87 0.014 262)",
+          "oklch(0.95 0.008 262)"
+        ]
+      },
+      "warn": {
+        "role": "secondary",
+        "displayName": "Hold Amber",
+        "canonical": "oklch(0.53 0.14 52)",
+        "dark": "oklch(0.78 0.13 70)",
+        "tonalRamp": [
+          "oklch(0.15 0.028 52)",
+          "oklch(0.27 0.062 52)",
+          "oklch(0.39 0.095 52)",
+          "oklch(0.51 0.129 52)",
+          "oklch(0.63 0.118 52)",
+          "oklch(0.75 0.084 52)",
+          "oklch(0.87 0.050 52)",
+          "oklch(0.95 0.028 52)"
+        ]
+      },
+      "ok": {
+        "role": "secondary",
+        "displayName": "Passed Green",
+        "canonical": "oklch(0.5 0.12 155)",
+        "dark": "oklch(0.75 0.12 155)",
+        "tonalRamp": [
+          "oklch(0.15 0.024 155)",
+          "oklch(0.27 0.053 155)",
+          "oklch(0.39 0.082 155)",
+          "oklch(0.51 0.110 155)",
+          "oklch(0.63 0.101 155)",
+          "oklch(0.75 0.072 155)",
+          "oklch(0.87 0.043 155)",
+          "oklch(0.95 0.024 155)"
+        ]
+      },
+      "destructive": {
+        "role": "secondary",
+        "displayName": "Error Red",
+        "canonical": "oklch(0.55 0.2 27)",
+        "dark": "oklch(0.7 0.19 22)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 27)",
+          "oklch(0.27 0.088 27)",
+          "oklch(0.39 0.136 27)",
+          "oklch(0.51 0.184 27)",
+          "oklch(0.63 0.168 27)",
+          "oklch(0.75 0.120 27)",
+          "oklch(0.87 0.072 27)",
+          "oklch(0.95 0.040 27)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Paper Ground",
+        "canonical": "oklch(0.985 0 0)",
+        "dark": "oklch(0.155 0 0)",
+        "tonalRamp": [
+          "oklch(0.145 0 0)",
+          "oklch(0.205 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.439 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.985 0 0)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "White Sheet",
+        "canonical": "oklch(1 0 0)",
+        "dark": "oklch(0.185 0 0)",
+        "tonalRamp": [
+          "oklch(0.145 0 0)",
+          "oklch(0.205 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.439 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.985 0 0)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.145 0 0)",
+        "dark": "oklch(0.96 0 0)",
+        "tonalRamp": [
+          "oklch(0.145 0 0)",
+          "oklch(0.205 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.439 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.985 0 0)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Pencil Grey",
+        "canonical": "oklch(0.52 0 0)",
+        "dark": "oklch(0.7 0 0)",
+        "tonalRamp": [
+          "oklch(0.145 0 0)",
+          "oklch(0.205 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.439 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.985 0 0)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "canonical": "oklch(0.965 0 0)",
+        "dark": "oklch(0.23 0 0)",
+        "tonalRamp": [
+          "oklch(0.145 0 0)",
+          "oklch(0.205 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.439 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.985 0 0)"
+        ]
+      },
+      "accent": {
+        "role": "neutral",
+        "displayName": "Hover Fog",
+        "canonical": "oklch(0.96 0 0)",
+        "dark": "oklch(0.235 0 0)",
+        "tonalRamp": [
+          "oklch(0.145 0 0)",
+          "oklch(0.205 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.439 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.985 0 0)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.922 0 0)",
+        "dark": "oklch(1 0 0 / 10%)",
+        "tonalRamp": [
+          "oklch(0.145 0 0)",
+          "oklch(0.205 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.439 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.985 0 0)"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Field Line",
+        "canonical": "oklch(0.88 0 0)",
+        "dark": "oklch(1 0 0 / 16%)",
+        "tonalRamp": [
+          "oklch(0.145 0 0)",
+          "oklch(0.205 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.439 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.985 0 0)"
+        ]
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Sidebar Paper",
+        "canonical": "oklch(0.975 0 0)",
+        "dark": "oklch(0.135 0 0)",
+        "tonalRamp": [
+          "oklch(0.145 0 0)",
+          "oklch(0.205 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.439 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.985 0 0)"
+        ]
+      },
+      "sidebar-accent": {
+        "role": "neutral",
+        "displayName": "Sidebar Press",
+        "canonical": "oklch(0.94 0 0)",
+        "dark": "oklch(0.22 0 0)",
+        "tonalRamp": [
+          "oklch(0.145 0 0)",
+          "oklch(0.205 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.439 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.985 0 0)"
+        ]
+      },
+      "stage": {
+        "role": "neutral",
+        "displayName": "Stage Black",
+        "canonical": "oklch(0.2 0 0)",
+        "dark": "oklch(0.1 0 0)",
+        "tonalRamp": [
+          "oklch(0.145 0 0)",
+          "oklch(0.205 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.439 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.985 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles on account, clip and plan pages; the one headline figure in the week review panel."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The วันนี้ header, the clip title in the review pane, empty-state headlines."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Group headings, the selected row's title, the active tab and the filled primary button's label (list titles at rest, inactive tabs and other buttons stay 400)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Content text, list titles, outline and ghost buttons, the note field, the send-back note block."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Meta lines, counts, dates, hints and field labels."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "150ms ease (Tailwind transition-colors)",
+        "purpose": "Hover and selection fills on rows, nav items and buttons."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px)",
+        "purpose": "Buttons nudge down 1px while pressed."
+      },
+      {
+        "name": "fold",
+        "value": "rotate(90deg) on the chevron",
+        "purpose": "Folded groups open by rotating their chevron."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--ring); outline-offset: 2px",
+      "purpose": "Global keyboard focus on every interactive element."
+    },
+    "themes": {
+      "strategy": ".dark class on <html>, toggled from prefers-color-scheme in main.tsx; every token is redefined under .dark."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one decision per view (ผ่าน vN), with its key hint; the only button label at 600.",
+      "html": "<button class=\"ds-btn-primary\">ผ่าน v3 <kbd class=\"ds-kbd\">A</kbd></button>",
+      "css": ".ds-btn-primary{font-family:'Geist Variable','Anuphan',Thonburi,sans-serif;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 10px;min-width:160px;border:1px solid transparent;border-radius:8px;background:var(--primary);color:var(--primary-foreground);font-size:15px;font-weight:600;cursor:pointer;transition:background .15s}.ds-btn-primary:hover{background:color-mix(in oklch,var(--primary) 80%,transparent)}.ds-btn-primary:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-btn-primary:active{transform:translateY(1px)}.ds-kbd{margin-left:6px;border:1px solid color-mix(in oklch,currentColor 25%,transparent);border-radius:4px;padding:0 4px;font:inherit;font-size:11px;line-height:16px;opacity:.7}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions beside the decision (ส่งกลับ) and page links; label at 400.",
+      "html": "<button class=\"ds-btn-outline\">ส่งกลับ</button>",
+      "css": ".ds-btn-outline{font-family:'Geist Variable','Anuphan',Thonburi,sans-serif;height:40px;padding:0 10px;min-width:160px;border:1px solid var(--border);border-radius:8px;background:var(--background);color:var(--foreground);font-size:15px;font-weight:400;cursor:pointer;transition:background .15s}.ds-btn-outline:hover{background:var(--muted)}.ds-btn-outline:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-btn-outline:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Ghost Link Button",
+      "kind": "button",
+      "refersTo": "button-ghost-hover",
+      "description": "Tertiary actions: details, folder, copy.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">รายละเอียดคลิป <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
+      "css": ".ds-btn-ghost{font-family:'Geist Variable','Anuphan',Thonburi,sans-serif;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 8px;border-radius:6.4px;color:var(--muted-foreground);font-size:13px;text-decoration:none;transition:background .15s,color .15s}.ds-btn-ghost:hover{background:var(--accent);color:var(--foreground)}.ds-btn-ghost:focus-visible{outline:2px solid var(--ring);outline-offset:2px}"
+    },
+    {
+      "name": "Note Field",
+      "kind": "input",
+      "refersTo": "input-note",
+      "description": "The note to the agent, required when sending a clip back.",
+      "html": "<label class=\"ds-field\"><span>โน้ตถึง agent (ต้องมีเมื่อส่งกลับ)</span><textarea rows=\"3\" placeholder=\"เช่น ช็อต 3 สั้นไป, เพลงท้ายดังไป\"></textarea></label>",
+      "css": ".ds-field{font-family:'Geist Variable','Anuphan',Thonburi,sans-serif;display:block;width:280px}.ds-field span{display:block;margin-bottom:6px;font-size:13px;color:var(--muted-foreground)}.ds-field textarea{width:100%;resize:none;border:1px solid var(--input);border-radius:6.4px;background:var(--card);color:var(--foreground);padding:8px 12px;font:inherit;font-size:15px;outline:none;caret-color:var(--primary);transition:border-color .15s,box-shadow .15s}.ds-field textarea::placeholder{color:var(--muted-foreground)}.ds-field textarea:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklch,var(--ring) 20%,transparent)}"
+    },
+    {
+      "name": "Sidebar Nav",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Shell navigation with counts and the live-sync footer.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item is-active\" href=\"#\">วันนี้<span>4</span></a><p class=\"ds-nav-label\">ช่อง</p><a class=\"ds-nav-item\" href=\"#\">science-cat<span>4</span></a><a class=\"ds-nav-item\" href=\"#\">drama-th<span>18</span></a><p class=\"ds-nav-live\"><i></i>อัปเดตตามไฟล์อัตโนมัติ</p></nav>",
+      "css": ".ds-nav{font-family:'Geist Variable','Anuphan',Thonburi,sans-serif;width:220px;padding:12px;background:var(--sidebar);border-right:1px solid var(--sidebar-border)}.ds-nav-item{display:flex;align-items:center;height:32px;padding:0 10px;border-radius:6.4px;font-size:15px;color:color-mix(in oklch,var(--sidebar-foreground) 80%,transparent);text-decoration:none;transition:background .15s}.ds-nav-item span{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted-foreground)}.ds-nav-item:hover{background:var(--sidebar-accent);color:var(--sidebar-foreground)}.ds-nav-item.is-active{background:var(--sidebar-accent);color:var(--sidebar-foreground);font-weight:600}.ds-nav-item:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-nav-label{margin:20px 0 4px;padding:0 10px;font-size:13px;color:var(--muted-foreground)}.ds-nav-live{display:flex;align-items:center;gap:8px;margin-top:20px;padding:12px 8px 0;border-top:1px solid var(--sidebar-border);font-size:13px;color:var(--muted-foreground)}.ds-nav-live i{width:6px;height:6px;border-radius:9999px;background:var(--ok)}"
+    },
+    {
+      "name": "Today List Row",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "A clip in the today list: thumb, title, meta, side value (version, time or age in days); hover fog, selected mist and 600 title, amber meta only for a sent-back clip or unreadable stage.",
+      "html": "<ul class=\"ds-list\"><li><a class=\"ds-row is-sel\" href=\"#\"><span class=\"ds-thumb\"></span><span class=\"ds-row-t\"><b>เพื่อนบ้านตัวแสบ EP5</b><small>drama-th</small></span><em>v3</em></a></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-thumb\"></span><span class=\"ds-row-t\"><b>cat-test</b><small class=\"warn\">science-cat · ส่งกลับ: ช็อต 3 สั้นไป</small></span><em>4 วัน</em></a></li></ul>",
+      "css": ".ds-list{font-family:'Geist Variable','Anuphan',Thonburi,sans-serif;list-style:none;margin:0;padding:0;width:420px;background:var(--card)}.ds-row{display:flex;align-items:center;gap:12px;margin:0 8px;padding:8px 12px;border-radius:6.4px;color:var(--foreground);text-decoration:none;transition:background .15s}.ds-row:hover{background:var(--accent)}.ds-row.is-sel{background:var(--selected)}.ds-row:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-thumb{width:36px;aspect-ratio:9/16;border-radius:4px;background:var(--muted);flex-shrink:0}.ds-row-t{flex:1;min-width:0}.ds-row-t b{display:block;font-size:15px;font-weight:400}.ds-row.is-sel .ds-row-t b{font-weight:600}.ds-row-t small{display:block;font-size:13px;color:var(--muted-foreground)}.ds-row-t small.warn{color:var(--warn)}.ds-row em{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted-foreground)}"
+    },
+    {
+      "name": "Version Switch",
+      "kind": "custom",
+      "refersTo": "version-segment-active",
+      "description": "Segmented v1|v2|v3 control; active segment inverts to ink.",
+      "html": "<div class=\"ds-seg\" role=\"group\"><button aria-pressed=\"true\">v3</button><button aria-pressed=\"false\">v2</button><button aria-pressed=\"false\">v1</button></div>",
+      "css": ".ds-seg{font-family:'Geist Variable','Anuphan',Thonburi,sans-serif;display:inline-flex;gap:2px;padding:2px;border:1px solid var(--border);border-radius:6.4px}.ds-seg button{height:28px;padding:0 12px;border:0;border-radius:5px;background:transparent;color:var(--muted-foreground);font:inherit;font-size:13px;font-variant-numeric:tabular-nums;cursor:pointer;transition:color .15s}.ds-seg button:hover{color:var(--foreground)}.ds-seg button[aria-pressed=true]{background:var(--foreground);color:var(--background)}.ds-seg button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}"
+    },
+    {
+      "name": "Status Text",
+      "kind": "chip",
+      "refersTo": "",
+      "description": "Status as a word in weight and tone, never a pill.",
+      "html": "<p class=\"ds-status\"><span class=\"review\">รอตรวจ</span> · v3</p><p class=\"ds-status\"><span class=\"approved\">พร้อมโพสต์</span> · v2</p><p class=\"ds-status\"><span class=\"progress\">กำลังทำ</span> · ขั้นเสียงพากย์</p>",
+      "css": ".ds-status{font-family:'Geist Variable','Anuphan',Thonburi,sans-serif;margin:4px 0;font-size:13px;color:var(--muted-foreground)}.ds-status .review{font-weight:600;color:var(--foreground)}.ds-status .approved{font-weight:600;color:var(--ok)}.ds-status .progress{color:var(--muted-foreground)}"
+    },
+    {
+      "name": "Agent Prompt",
+      "kind": "card",
+      "refersTo": "",
+      "description": "The sentence to hand the AI agent, with a copy button.",
+      "html": "<div class=\"ds-prompt\"><span>ทำคลิป drama-th/cat-test ต่อ</span><button>คัดลอก</button></div>",
+      "css": ".ds-prompt{font-family:'Geist Variable','Anuphan',Thonburi,sans-serif;display:flex;align-items:center;gap:8px;width:360px;padding:6px 6px 6px 12px;border:1px solid var(--border);border-radius:6.4px;background:var(--card);color:var(--foreground)}.ds-prompt span{flex:1;font-size:15px}.ds-prompt button{height:28px;padding:0 10px;border:0;border-radius:6.4px;background:transparent;color:var(--foreground);font:inherit;font-size:13px;cursor:pointer;transition:background .15s}.ds-prompt button:hover{background:var(--muted)}.ds-prompt button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}"
+    },
+    {
+      "name": "Underline Tabs",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "The one tab language: plain words over a hairline; the active tab is ink 600 with a 2px ink underline.",
+      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab active\" href=\"#\">ทั้งหมด <span class=\"n\">12</span></a><a class=\"ds-tab\" href=\"#\">รอตรวจ <span class=\"n\">2</span></a><a class=\"ds-tab\" href=\"#\">โพสต์แล้ว <span class=\"n\">8</span></a></nav>",
+      "css": ".ds-tabs{font-family:'Geist Variable','Anuphan',Thonburi,sans-serif;display:flex;gap:24px;border-bottom:1px solid var(--border)}.ds-tab{margin-bottom:-1px;padding-bottom:10px;border-bottom:2px solid transparent;font-size:15px;color:var(--muted-foreground);text-decoration:none;transition:color 150ms ease}.ds-tab:hover{color:var(--foreground)}.ds-tab:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-tab.active{border-bottom-color:var(--foreground);color:var(--foreground);font-weight:600}.ds-tab .n{margin-left:6px;font-size:13px;font-weight:400;font-variant-numeric:tabular-nums;color:var(--muted-foreground)}"
+    },
+    {
+      "name": "Send-back Note",
+      "kind": "card",
+      "refersTo": "",
+      "description": "In the review pane above the actions when the clip was returned earlier: Fog fill, 15px ink, a 13px check line.",
+      "html": "<p class=\"ds-sendback\">ส่งกลับ v2 เมื่อ 2026-11-28: ช็อต 3 สั้นไป<span>ดูว่า v3 แก้ตามนี้แล้วหรือยัง</span></p>",
+      "css": ".ds-sendback{font-family:'Geist Variable','Anuphan',Thonburi,sans-serif;width:360px;margin:0;padding:8px 12px;border-radius:6.4px;background:var(--muted);color:var(--foreground);font-size:15px;line-height:1.5}.ds-sendback span{display:block;font-size:13px;color:var(--muted-foreground)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Review Desk",
+    "overview": "The gallery is a desk, not a dashboard. One list of what needs the creator today sits beside one pane where the clip plays and gets decided; everything else in the app is the same paper, ink and hairline arrangement at a different scale. The clip is the only saturated thing on screen, so the chrome stays monochrome and gets out of its way.\n\nDensity is calm and readable rather than packed: two text sizes carry almost every screen (15px for content, 13px for everything said about it), rows breathe at 8px by 12px, and the review pane holds a 32px margin around a tall 9:16 player. Structure comes from 1px hairlines and white-on-near-white surfaces, never from shadows, tinted cards or badges. Status is said in words, in the weight and tone of the text.\n\nThe system rejects the admin template the app replaced: no stat-tile grids, no coloured pills, no nested cards, no shadowed panels. It also stays clear of anything childish despite the cartoon content; the playfulness belongs to the videos, not the frame.",
+    "keyCharacteristics": [
+      "Near-white ground, white surfaces, ink text, 1px hairlines, no shadows.",
+      "One blue accent, spent only on the primary decision and the current selection.",
+      "Status as typography: weight and one of three text tones, never a filled pill.",
+      "A four-step type scale (13 / 15 / 20 / 28) in Geist with Anuphan for Thai.",
+      "List + preview (mail-client) structure; the video is the hero, metadata comes after.",
+      "Light and dark themes that follow the OS."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Blue appears on at most one control per view (the primary decision) plus the current selection. Secondary buttons are outlined in hairline, never blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Text-Only Signal Rule",
+        "body": "Amber, green and red colour words, small icons and dots only. They never fill a chip, a card or a row; red may at most draw the faint outline of an error box.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red-Means-Broken Rule",
+        "body": "Red is reserved for something that failed to load or failed a check. Lateness is amber; emptiness and gaps are said in ink weight, not colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Narrow Amber Rule",
+        "section": "colors",
+        "body": "Amber marks only what is already overdue or returned and owes a fix: a sent-back clip, an unreadable stage, an overdue plan slot, the stale-version warning, the offline dot. Something merely coming up (a short queue, an empty day in the next three) is ink at 600; plan slot states are pencil grey (posted, in production), green (ready) or ink (missing, open)."
+      },
+      {
+        "name": "The Two Sizes Rule",
+        "body": "A screen is built from 15px and 13px; 20px and 28px appear once per view as its title. If a third size seems needed, change weight or tone instead.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Primary Weight Rule",
+        "section": "typography",
+        "body": "Among buttons, 600 belongs to the filled primary alone; a screen has one. Outline, ghost and secondary labels are 400, so the decision is the only heavy control in view."
+      },
+      {
+        "name": "The Weight Ladder Rule",
+        "body": "Emphasis has one step, 400 → 600, and stops; a medium weight renders as 600. No bold 700, no all-caps or letter-spaced kickers above headings. Uppercase is reserved for short codes (language tags like TH/EN, comment option ids).",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-Not-Shadow Rule",
+        "body": "If two areas need separating, use a 1px `border` line or a step from ground to sheet. Never a drop shadow, never a card inside a card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the accent to the primary decision and the selection (One Blue Rule); make every other action outline or ghost.",
+      "**Do** say status in words with weight and tone (ink 600 for รอตรวจ, green for ready, pencil grey for the rest).",
+      "**Do** build each screen from 15px content and 13px meta, with one 20px or 28px title.",
+      "**Do** separate areas with 1px hairlines and the ground-to-sheet step.",
+      "**Do** show clips at 9:16 and put the player before metadata.",
+      "**Do** end a waiting state with the sentence to give the agent and a copy button.",
+      "**Do** keep amber for what is overdue or sent back, say upcoming gaps in ink 600, and keep red for things that failed.",
+      "**Do** give the 600 weight to the one filled primary button; every other button label is 400.",
+      "**Do** use tabular figures for counts, times and version numbers.",
+      "**Do** define every colour for both themes through the `:root` and `.dark` tokens."
+    ],
+    "donts": [
+      "**Don't** use shadows, nested cards, or corners above 8px.",
+      "**Don't** put status in coloured pills or badges, or fill a surface with amber, green or red.",
+      "**Don't** add stat-tile grids or dashboard chrome; one big number per plan panel at most.",
+      "**Don't** use uppercase or letter-spaced labels above headings, or weights above 600.",
+      "**Don't** introduce a second accent hue or a second type family."
+    ]
+  }
+}

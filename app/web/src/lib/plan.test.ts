@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { Slot } from "@shorts/server/types";
-import { barPct, calendarWeeks, fmtNum, mondayOf, plannedDates, slotWhen, slotsByDate } from "./plan";
+import { barPct, calendarWeeks, fmtNum, mondayOf, plannedDates, planWarnings, slotWhen, slotsByDate } from "./plan";
 
 const slot = (date: string, slug: string, time = "18:00") => ({ date, time, slug }) as Slot;
 
@@ -33,5 +33,24 @@ describe("plan helpers", () => {
     expect(fmtNum(null)).toBe("—");
     expect(fmtNum(489000)).toBe("489,000");
     expect(fmtNum(3.456, 1)).toBe("3.5");
+  });
+});
+
+describe("planWarnings", () => {
+  test("folds per-day gaps, drops lines the page shows elsewhere, keeps the rest", () => {
+    const w = planWarnings([
+      "buffer: 0 ready clip(s) scheduled ahead, target 3",
+      "2026-12-01: no slot",
+      "2026-12-02: no slot",
+      "2026-12-07: no slot",
+      "ready but not scheduled: a, b",
+      "mix: 2 sale clips, target 1",
+    ]);
+    expect(w).toHaveLength(2);
+    expect(w[0]).toStartWith("ยังไม่มีคลิปลง 3 วัน (");
+    expect(w[1]).toBe("mix: 2 sale clips, target 1"); // unknown lines pass through
+    expect(planWarnings([])).toEqual([]);
+    expect(planWarnings(["2026-12-03: story-ep2 is not ready (4 voice)"])[0]).toEndWith("story-ep2 ยังไม่พร้อม (ขั้นเสียงพากย์)");
+    expect(planWarnings(["next 7 days: 2 sale clips, target 1"])[0]).toBe("7 วันข้างหน้ามีขายของ 2 คลิป เกินเป้า 1");
   });
 });

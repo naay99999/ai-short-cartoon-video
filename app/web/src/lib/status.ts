@@ -9,11 +9,12 @@ export const GROUP_LABEL: Record<Group, string> = {
   posted: "โพสต์แล้ว",
 };
 
-export const GROUP_CLASS: Record<Group, string> = {
-  progress: "bg-secondary text-secondary-foreground",
-  review: "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200",
-  approved: "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200",
-  posted: "bg-sky-100 text-sky-900 dark:bg-sky-900/40 dark:text-sky-200",
+/** Status is typographic, not a coloured pill: only "ready" carries a hue; review reads as the strongest text. */
+export const GROUP_TEXT: Record<Group, string> = {
+  progress: "text-muted-foreground",
+  review: "font-semibold text-foreground",
+  approved: "font-medium text-ok",
+  posted: "text-muted-foreground",
 };
 
 export const STATUS_OF_GROUP: Record<Group, "script" | "review" | "approved" | "posted"> = {

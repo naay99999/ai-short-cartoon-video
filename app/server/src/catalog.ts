@@ -1,10 +1,10 @@
-import { readFile, stat } from "node:fs/promises";
+import { readdir, readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { parseAccountMd } from "./fs/account-md";
 import { parseComments, withChosen, type Comments } from "./fs/comments";
 import { videoDir, videoKey } from "./fs/paths";
 import { exists, listAccounts, listLangs, listVideos } from "./fs/scan";
-import { parseVideoMd, setStatusLines, writeAtomic } from "./fs/video-md";
+import { formatReview, parseReview, parseVideoMd, setFieldLines, setStatusLines, writeAtomic, type Review } from "./fs/video-md";
 import type { StatusService } from "./kit/status";
 import { checkTransition, statusGroup, type Group, type Status } from "./status-rules";
 import type { Pipeline, VersionEntry, VideoId } from "./types";
@@ -16,6 +16,8 @@ export type AccountSummary = {
   niche: string;
   videoCount: number;
   groups: Record<Group, number>;
+  /** ACCOUNT.md has a `Plan:` line (the plan page exists) */
+  hasPlan: boolean;
 };
 export type VideoCard = {
   account: string;
@@ -29,6 +31,12 @@ export type VideoCard = {
   pipeline: Pipeline;
   cover: string | null;
   langs: string[];
+  /** VIDEO.md `Review:` — the gallery's pass/send-back decision (null: none written) */
+  review: Review | null;
+  /** date of the newest `## Versions` entry (null: no version yet) */
+  updated: string | null;
+  /** local date of the newest change directly inside the video folder (any file or subfolder; null: unreadable) */
+  touched: string | null;
 };
 export type AccountDetail = { name: string; title: string; fields: Record<string, string>; notes: string; videos: VideoCard[] };
 export type VideoDetail = VideoCard & {
@@ -44,10 +52,23 @@ export type VideoDetail = VideoCard & {
   /** publish/comments.json: pinned-comment options and the chosen one (null: none written) */
   comments: Comments | null;
 };
+export type ReviewDecision = { decision: "passed" | "returned"; note?: string; today: string };
 export type SetStatusResult = { ok: true } | { ok: false; code: 404 | 409; reason: string };
 export type ChooseResult = SetStatusResult;
 
 const read = (p: string) => readFile(p, "utf8").catch(() => null);
+
+/** Newest mtime among the folder's direct entries, as a local YYYY-MM-DD (one level only: frames/ is never walked). */
+export async function lastTouched(dir: string): Promise<string | null> {
+  const names = await readdir(dir).catch(() => [] as string[]);
+  let newest = 0;
+  for (const n of names) {
+    if (n.startsWith(".")) continue;
+    const st = await stat(join(dir, n)).catch(() => null);
+    if (st && st.mtimeMs > newest) newest = st.mtimeMs;
+  }
+  return newest ? new Date(newest).toLocaleDateString("sv-SE") : null;
+}
 
 export function createCatalog(root: string, status: StatusService) {
   const accountDir = (a: string) => join(root, "accounts", a);
@@ -73,6 +94,9 @@ export function createCatalog(root: string, status: StatusService) {
       pipeline,
       cover: await fileUrl(id, "publish/cover.jpg"),
       langs: id.lang ? [] : await listLangs(root, id.account, id.slug),
+      review: parseReview(md.fields.Review),
+      updated: md.versions[0]?.date ?? null,
+      touched: await lastTouched(videoDir(root, id)),
     };
   }
 
@@ -93,7 +117,7 @@ export function createCatalog(root: string, status: StatusService) {
           groups[statusGroup(md.status)]++;
         }
         const f = (k: string) => a.fields[k] ?? "-";
-        out.push({ name, look: f("Look"), language: f("Language"), niche: f("Niche"), videoCount: slugs.length, groups });
+        out.push({ name, look: f("Look"), language: f("Language"), niche: f("Niche"), videoCount: slugs.length, groups, hasPlan: "Plan" in a.fields });
       }
       return out;
     },
@@ -134,6 +158,29 @@ export function createCatalog(root: string, status: StatusService) {
       if (!c || text === null) return { ok: false, code: 409, reason: "ยังไม่มีตัวเลือกคอมเมนต์ใน publish/" };
       if (!c.options.some((o) => o.id === option)) return { ok: false, code: 409, reason: "ไม่มีตัวเลือกนี้" };
       await writeAtomic(path, withChosen(text, option));
+      return { ok: true };
+    },
+
+    /**
+     * The review queue's decision on the current version. passed: writes `Review: passed vN DATE`, Status stays
+     * review (the agent builds publish/ and sets approved). returned: writes `Review: returned vN DATE — note` and
+     * Status: script, so the clip leaves the queue and the agent reads the note.
+     */
+    async setReview(id: VideoId, d: ReviewDecision): Promise<SetStatusResult> {
+      if (!(await isVideo(id))) return { ok: false, code: 404, reason: "not found" };
+      const path = join(videoDir(root, id), "VIDEO.md");
+      const text = (await read(path)) ?? "";
+      const md = parseVideoMd(text);
+      const version = /^v\d+$/.test(md.current) ? md.current : md.versions[0] ? `v${md.versions[0].n}` : null;
+      if (!version) return { ok: false, code: 409, reason: "ยังไม่มี version ให้ตรวจ" };
+      if (statusGroup(md.status) !== "review") return { ok: false, code: 409, reason: "คลิปนี้ไม่ได้อยู่ในสถานะรอตรวจ" };
+      const note = d.note?.trim() ?? "";
+      if (d.decision === "returned" && !note) return { ok: false, code: 409, reason: "เขียนโน้ตบอก agent ว่าต้องแก้อะไร" };
+      const line = formatReview({ decision: d.decision, version, date: d.today, note });
+      const set: [string, string | null][] = [["Review", line]];
+      if (d.decision === "returned") set.unshift(["Status", "script"]);
+      await writeAtomic(path, setFieldLines(text, set));
+      status.invalidate(videoKey(id));
       return { ok: true };
     },
 

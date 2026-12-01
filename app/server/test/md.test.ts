@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseAccountMd } from "../src/fs/account-md";
 import { leadingFields } from "../src/fs/md-fields";
-import { parseVideoMd, setFieldLines, setStatusLines } from "../src/fs/video-md";
+import { formatReview, parseReview, parseVideoMd, setFieldLines, setStatusLines } from "../src/fs/video-md";
 
 const VIDEO = readFileSync(join(import.meta.dir, "data/VIDEO.md"), "utf8");
 const ACCOUNT = readFileSync(join(import.meta.dir, "data/ACCOUNT.md"), "utf8");
@@ -40,6 +40,33 @@ describe("leadingFields", () => {
   test("end is the line after the last field", () => {
     const r = leadingFields("# T\n\nA: 1\nB: 2\n\nC: 3\n");
     expect(r).toEqual({ heading: "T", fields: { A: "1", B: "2" }, end: 4 });
+  });
+  test("indented lines continue the field above; fields after them still count", () => {
+    const r = leadingFields("# T\n\nName: x\nPlatform: TikTok /\n  Facebook page\nNiche: drama\nPlan: daily\n\nNotes\n");
+    expect(r.fields).toEqual({ Name: "x", Platform: "TikTok / Facebook page", Niche: "drama", Plan: "daily" });
+    expect(r.end).toBe(7);
+  });
+  test("an indented line before any field ends the block", () => {
+    expect(leadingFields("  stray\nA: 1\n").fields).toEqual({});
+  });
+});
+
+describe("Review line", () => {
+  test("parses passed and returned with a note", () => {
+    expect(parseReview("passed v2 2026-12-01")).toEqual({ decision: "passed", version: "v2", date: "2026-12-01", note: "" });
+    expect(parseReview("returned v3 2026-12-01 — แก้ช็อต 3")).toEqual({
+      decision: "returned",
+      version: "v3",
+      date: "2026-12-01",
+      note: "แก้ช็อต 3",
+    });
+    expect(parseReview("whatever")).toBeNull();
+    expect(parseReview(undefined)).toBeNull();
+  });
+  test("format round-trips and flattens newlines", () => {
+    const r = { decision: "returned" as const, version: "v2", date: "2026-12-01", note: "a\nb" };
+    expect(formatReview(r)).toBe("returned v2 2026-12-01 — a b");
+    expect(parseReview(formatReview(r))?.note).toBe("a b");
   });
 });
 
@@ -90,5 +117,10 @@ describe("setFieldLines", () => {
     expect(setFieldLines(base.replaceAll("\n", "\r\n"), [["Sponsor", "acme"]])).toBe(
       "Status: posted\r\nPosted: 2026-11-12\r\nSponsor: acme\r\n\r\n## Versions\r\n- v1 2026-11-12  a\r\n",
     );
+  });
+  test("replacing or removing a wrapped field drops its continuation lines", () => {
+    const t = "Status: review\nTodo: fix shot 3\n  and the music\nPosted: -\n\nbody\n";
+    expect(setFieldLines(t, [["Todo", "done"]])).toBe("Status: review\nTodo: done\nPosted: -\n\nbody\n");
+    expect(setFieldLines(t, [["Todo", null], ["Review", "x"]])).toBe("Status: review\nPosted: -\nReview: x\n\nbody\n");
   });
 });

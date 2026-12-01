@@ -12,6 +12,12 @@ const statusBody = t.Object({
 // "" = the video folder, else a path inside it; reveal() refuses anything that resolves outside the folder.
 const commentBody = t.Object({ id: t.String({ pattern: "^[a-z0-9-]{1,20}$" }) });
 
+const reviewBody = t.Object({
+  decision: t.Union([t.Literal("passed"), t.Literal("returned")]),
+  note: t.Optional(t.String({ maxLength: 500 })),
+  today: t.String({ pattern: "^\\d{4}-\\d{2}-\\d{2}$" }),
+});
+
 const revealBody = t.Object({ path: t.String({ pattern: "^[A-Za-z0-9._/-]{0,200}$" }) });
 
 export const videoRoutes = (catalog: Catalog, root: string, runner: Runner) =>
@@ -29,6 +35,14 @@ export const videoRoutes = (catalog: Catalog, root: string, runner: Runner) =>
         return r.ok ? { ok: true as const } : status(r.code, { error: r.reason });
       },
       { params: videoParams, query: langQuery, body: statusBody },
+    )
+    .post(
+      "/api/videos/:account/:slug/review",
+      async ({ params, query, body, status }) => {
+        const r = await catalog.setReview({ ...params, lang: query.lang }, body);
+        return r.ok ? { ok: true as const } : status(r.code, { error: r.reason });
+      },
+      { params: videoParams, query: langQuery, body: reviewBody },
     )
     .put(
       "/api/videos/:account/:slug/comment",

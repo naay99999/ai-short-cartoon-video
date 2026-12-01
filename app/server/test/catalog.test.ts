@@ -19,7 +19,7 @@ describe("catalog", () => {
   test("accounts() summarises from VIDEO.md", async () => {
     const { catalog, stub } = setup();
     expect(await catalog.accounts()).toEqual([
-      { name: "acc", look: "3d", language: "th", niche: "science", videoCount: 2, groups: { progress: 1, review: 0, approved: 1, posted: 0 } },
+      { name: "acc", look: "3d", language: "th", niche: "science", videoCount: 2, groups: { progress: 1, review: 0, approved: 1, posted: 0 }, hasPlan: false },
     ]);
     expect(stub.calls.length).toBe(0);
   });
@@ -106,5 +106,23 @@ describe("catalog", () => {
     const { catalog } = setup();
     expect(await catalog.setStatus({ account: "acc", slug: "two" }, "review")).toEqual({ ok: true });
     expect(await readFile(join(root, "accounts/acc/two/VIDEO.md"), "utf8")).toBe("Status: review\nPosted: -\n");
+  });
+});
+
+describe("lastTouched", () => {
+  test("newest direct entry as a local date; null for a missing folder", async () => {
+    const { mkdtemp, writeFile, utimes, mkdir } = await import("node:fs/promises");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const { lastTouched } = await import("../src/catalog");
+    const d = await mkdtemp(join(tmpdir(), "touched-"));
+    await writeFile(join(d, "a.txt"), "x");
+    await mkdir(join(d, "work"));
+    const old = new Date(2026, 10, 20, 12);
+    const newer = new Date(2026, 10, 28, 12);
+    await utimes(join(d, "a.txt"), old, old);
+    await utimes(join(d, "work"), newer, newer);
+    expect(await lastTouched(d)).toBe("2026-11-28");
+    expect(await lastTouched(join(d, "nope"))).toBeNull();
   });
 });

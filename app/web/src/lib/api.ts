@@ -1,6 +1,6 @@
 import { treaty } from "@elysiajs/eden";
 import type { App } from "@shorts/server";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 
 // parseDate: false — keep "2026-11-10" strings as strings (Eden turns date-like strings into Date by default).
 export const api = treaty<App>(location.origin, { parseDate: false });
@@ -59,5 +59,47 @@ export function useMoveSlot(account: string) {
   return useMutation({
     mutationFn: async (v: { from: string; to: string }) => unwrap(await api.api.plan({ account }).move.post(v)),
     onSettled: () => qc.invalidateQueries({ queryKey: keys.plan(account) }),
+  });
+}
+
+/** Every account's detail (videos) at once, for the cross-account วันนี้ page. */
+export const useAllAccounts = (names: string[]) =>
+  useQueries({
+    queries: names.map((name) => ({
+      queryKey: keys.account(name),
+      queryFn: async () => unwrap(await api.api.accounts({ account: name }).get()),
+    })),
+  });
+
+/** The plan view of every account that has one (same cache entries as the plan page's default view). */
+export const usePlans = (names: string[]) =>
+  useQueries({
+    queries: names.map((account) => ({
+      queryKey: [...keys.plan(account), "view", null] as const,
+      queryFn: async () => unwrap(await api.api.plan({ account }).get({ query: {} })),
+    })),
+  });
+
+export const localToday = () => new Date().toLocaleDateString("sv-SE");
+
+/** Pass (Review: passed vN) or send back with a note (Review: returned ..., Status: script). */
+export function useReview() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { id: VideoRef; decision: "passed" | "returned"; note?: string }) =>
+      unwrap(
+        await api.api
+          .videos({ account: v.id.account })({ slug: v.id.slug })
+          .review.post(
+            { decision: v.decision, note: v.note, today: localToday() },
+            { query: v.id.lang ? { lang: v.id.lang } : {} },
+          ),
+      ),
+    onSettled: (_d, _e, v) =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: keys.video(v.id.account, v.id.slug, v.id.lang) }),
+        qc.invalidateQueries({ queryKey: keys.account(v.id.account) }),
+        qc.invalidateQueries({ queryKey: keys.accounts() }),
+      ]),
   });
 }

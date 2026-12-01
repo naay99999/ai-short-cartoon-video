@@ -1,12 +1,12 @@
-import { Badge } from "@/components/ui/badge";
-import { GROUP_CLASS, GROUP_LABEL, type Group } from "@/lib/status";
+import { GROUP_LABEL, GROUP_TEXT, type Group } from "@/lib/status";
 import { cn } from "@/lib/utils";
 
+/** A status as a word in its tone (see GROUP_TEXT), with an optional count. */
 export function StatusBadge({ group, count, className }: { group: Group; count?: number; className?: string }) {
   return (
-    <Badge variant="secondary" className={cn("border-transparent", GROUP_CLASS[group], className)}>
+    <span className={cn("whitespace-nowrap", GROUP_TEXT[group], className)}>
       {GROUP_LABEL[group]}
-      {count !== undefined && ` ${count}`}
-    </Badge>
+      {count !== undefined && <span className="ml-1 tabular-nums">{count}</span>}
+    </span>
   );
 }

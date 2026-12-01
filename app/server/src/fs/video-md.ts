@@ -1,7 +1,7 @@
 import { rename, writeFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import type { VersionEntry } from "../types";
-import { leadingFields, splitLines } from "./md-fields";
+import { CONTINUATION, leadingFields, splitLines } from "./md-fields";
 
 export type VideoMd = {
   fields: Record<string, string>;
@@ -36,13 +36,18 @@ export function setFieldLines(text: string, set: [key: string, value: string | n
   let end = blockEnd;
   for (const [key, value] of set) {
     const idx = lines.slice(0, end).findIndex((l) => l.startsWith(`${key}:`));
+    // the field's own line plus its indented continuation lines
+    let span = 1;
+    while (idx >= 0 && idx + span < end && CONTINUATION.test(lines[idx + span]!)) span++;
     if (value === null) {
       if (idx >= 0) {
-        lines.splice(idx, 1);
-        end--;
+        lines.splice(idx, span);
+        end -= span;
       }
-    } else if (idx >= 0) lines[idx] = `${key}: ${value}`;
-    else lines.splice(end++, 0, `${key}: ${value}`);
+    } else if (idx >= 0) {
+      lines.splice(idx, span, `${key}: ${value}`);
+      end -= span - 1;
+    } else lines.splice(end++, 0, `${key}: ${value}`);
   }
   return lines.join(eol);
 }
@@ -56,4 +61,19 @@ export async function writeAtomic(path: string, text: string): Promise<void> {
   const tmp = join(dirname(path), `.${basename(path)}.tmp`);
   await writeFile(tmp, text, "utf8");
   await rename(tmp, path);
+}
+
+/** The gallery's review decision on the current version, kept as one `Review:` line in VIDEO.md. */
+export type Review = { decision: "passed" | "returned"; version: string; date: string; note: string };
+
+const REVIEW = /^(passed|returned)\s+(v\d+)\s+(\d{4}-\d{2}-\d{2})(?:\s+[—-]\s+(.*))?$/;
+
+export function parseReview(raw: string | undefined): Review | null {
+  const m = raw?.trim().match(REVIEW);
+  return m ? { decision: m[1] as Review["decision"], version: m[2]!, date: m[3]!, note: (m[4] ?? "").trim() } : null;
+}
+
+export function formatReview(r: Review): string {
+  const note = r.note.replace(/[\r\n]+/g, " ").trim();
+  return `${r.decision} ${r.version} ${r.date}${note ? ` — ${note}` : ""}`;
 }

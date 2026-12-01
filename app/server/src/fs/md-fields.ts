@@ -1,5 +1,6 @@
 const FIELD = /^([A-Z][A-Za-z ]*):\s*(.*)$/;
 const HEADING = /^#\s+(.+)$/;
+export const CONTINUATION = /^[ \t]+\S/;
 
 export type Leading = { fields: Record<string, string>; end: number; heading: string | null };
 
@@ -25,10 +26,17 @@ export function leadingFields(text: string): Leading {
     skipBlank();
   }
   let end = 0;
+  let last: string | null = null;
   for (; i < lines.length; i++) {
-    const m = lines[i]!.match(FIELD);
-    if (!m) break;
-    fields[m[1]!.trim()] = m[2]!.trim();
+    const line = lines[i]!;
+    const m = line.match(FIELD);
+    if (m) {
+      last = m[1]!.trim();
+      fields[last] = m[2]!.trim();
+    } else if (last !== null && CONTINUATION.test(line)) {
+      // an indented line continues the field above (long values wrapped by hand)
+      fields[last] = `${fields[last]} ${line.trim()}`.trim();
+    } else break;
     end = i + 1;
   }
   return { fields, end, heading };
