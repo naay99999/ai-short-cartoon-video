@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """tts.py without the network: speaker lines, voices.json, per-speaker calls, who in words/phrases, subs skip.
 
-  $PY kit/tools/test_tts.py -v
+  $PY kit/tools/tests/test_tts.py -v
 The TTS providers are replaced by a fake that returns a tone (ffmpeg) and an even per-character alignment."""
 import json, os, shutil, subprocess, sys, tempfile, unittest
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # kit/tools
 sys.path.insert(0, HERE)
 import tts  # noqa: E402
 

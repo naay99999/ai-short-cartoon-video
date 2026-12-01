@@ -9,7 +9,7 @@ Rules: `.claude/skills/cartoon-short/RULES.md` (read it first). The account must
 
 First read `accounts/<account>/ideas.csv` if it exists: rows with `status` `open` are ideas already offered and fact-checked; offer the best of them again alongside new ones (never repeat `picked`/`done`/`dropped` rows).
 
-If the account has `metrics.csv`, read `$PY kit/tools/metrics.py compare <account>` and `metrics.py votes <account>` first (which hooks, lengths and votes worked; see `cartoon-learn`), and the `## Rules` / `## Testing` (or Notes) of `ACCOUNT.md`, and favour what retained or converted best.
+If the account has `metrics.csv`, read `$PY kit/ops/metrics.py compare <account>` and `metrics.py votes <account>` first (which hooks, lengths and votes worked; see `cartoon-learn`), and the `## Rules` / `## Testing` (or Notes) of `ACCOUNT.md`, and favour what retained or converted best.
 
 Pick the genre: the `Genre:` line of `ACCOUNT.md` (see `.claude/skills/cartoon-short/genres/README.md`; no line → ask once and write it). Read that genre file (`.claude/skills/cartoon-short/genres/<id>.md`): its `## Premise` says what each idea must name and its `## Lessons` what has worked. The general rules below apply to every genre; the genre file wins where it is more specific.
 

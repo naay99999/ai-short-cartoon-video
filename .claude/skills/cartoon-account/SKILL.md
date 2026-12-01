@@ -8,7 +8,7 @@ description: Use when creating a new social account (channel) for cartoon shorts
 Rules: `.claude/skills/cartoon-short/RULES.md` (read it first). An account is one social channel:
 `accounts/<account>/` (kebab-case name, e.g. `science-cat`). Its `ACCOUNT.md` holds the defaults every video of the
 account inherits (intake only asks what it leaves open), and its `## Rules` / `## Testing` collect what the numbers
-taught (`cartoon-learn`). Existing accounts: `ls accounts/`, `$PY kit/tools/status.py --all`.
+taught (`cartoon-learn`). Existing accounts: `ls accounts/`, `$PY kit/ops/status.py --all`.
 
 ## 1. Ask (one AskUserQuestion batch, skip what the user already said)
 - **Niche and audience**: what the channel is about, who watches, platforms (TikTok / Reels / Shorts / Facebook).
@@ -68,7 +68,7 @@ For a host or a cast that appears in every clip:
 3. `setup.sh` copies `cast/cast.js` into every new video's `web/cast.js`.
 
 Sets the account reuses go into `accounts/<account>/sets/` after the first short; once it has `sets/main.js`, new
-videos link to it as one shared engine (`kit/tools/acct_engine.py`, `cartoon-produce` `stages/5-build.md`).
+videos link to it as one shared engine (`kit/ops/acct_engine.py`, `cartoon-produce` `stages/5-build.md`).
 
 ## 4. Changing an account
 Edit only the lines the user changes. A new look or host affects new videos only; a finished short is re-made through

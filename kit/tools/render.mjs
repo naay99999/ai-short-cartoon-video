@@ -9,7 +9,7 @@ fs.mkdirSync(outdir, { recursive: true });
 let frames = [];
 for (const part of spec.split(',')) { if (part.includes('-')) { const [a, b] = part.split('-').map(Number); for (let f = a; f <= b; f += +step) frames.push(f); } else frames.push(+part); }
 const root = process.env.WEB || path.resolve('web');
-// a video linked to its account engine (kit/tools/acct_engine.py): cast.js/roman.js are symlinks, so rebuild toon.js
+// a video linked to its account engine (kit/ops/acct_engine.py): cast.js/roman.js are symlinks, so rebuild toon.js
 // when either changed since it was concatenated. Legacy and frozen videos (plain files) are never touched.
 { const parts = ['toonbase.js', 'roman.js', 'cast.js'].map((n) => path.join(root, n)), toon = path.join(root, 'toon.js');
   const linked = parts.slice(1).some((p) => fs.existsSync(p) && fs.lstatSync(p).isSymbolicLink());

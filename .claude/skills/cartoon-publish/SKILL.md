@@ -25,7 +25,7 @@ Inside `accounts/<account>/<slug>/` (`R=$(git rev-parse --show-toplevel)`, `PY=$
    `{"options": [{"id": "a", "text": "...", "why": "...", "recommended": true}], "chosen": null}`. The gallery's post
    tab lets the user pick one and saves it as `chosen`.
 5. `VIDEO.md` `Status: approved`. A video linked to an account engine (`web/ENGINE` says linked):
-   `$PY kit/tools/acct_engine.py freeze <account>/<slug>` so later engine changes never alter it.
+   `$PY kit/ops/acct_engine.py freeze <account>/<slug>` so later engine changes never alter it.
 6. Optional, to save space: delete `frames/`, `out/` and `stills/` (versions/ and publish/ keep the result;
    `status.py` then reports `done (cleared)`; re-render frames before any later change).
 
@@ -34,7 +34,7 @@ Do not commit unless asked.
 ## 2. Plan the calendar (accounts with a `Plan:` line)
 `Plan:` in `ACCOUNT.md`, e.g. `Plan: daily 18:00 ig,tiktok; week series 4, standalone 2, sale 1; buffer 3`
 (`sale` = sponsor + basket clips; `buffer` = approved clips ready ahead). The slots live in `accounts/<account>/plan.csv`.
-- `$PY kit/tools/plan.py check <account>`: buffer, empty days, mix against `Plan:`, warnings. `plan.py show <account>`
+- `$PY kit/ops/plan.py check <account>`: buffer, empty days, mix against `Plan:`, warnings. `plan.py show <account>`
   for the calendar with each clip's state.
 - Fill empty slots from approved clips first, then from `ideas.csv` (`queued`, then `open`):
   `plan.py add <account> --date D [--time T] --kind series|standalone|sponsor|basket [--slug S] [--title ..]
@@ -43,9 +43,9 @@ Do not commit unless asked.
 - Too few ready clips for the buffer → offer `cartoon-ideas` / `cartoon-produce` for the open slots, oldest first.
 
 ## 3. Post day ("วันนี้ลงอะไร")
-1. `$PY kit/tools/plan.py today <account>` gives the file, caption, chosen pinned comment and the checklist. Give
+1. `$PY kit/ops/plan.py today <account>` gives the file, caption, chosen pinned comment and the checklist. Give
    them to the user; no plan → give `publish/<slug>.mp4`, `caption.txt`, `cover.jpg` and the chosen comment.
-2. When the user says it is up: `$PY kit/tools/plan.py posted <account>/<slug> --at "YYYY-MM-DD HH:MM"
+2. When the user says it is up: `$PY kit/ops/plan.py posted <account>/<slug> --at "YYYY-MM-DD HH:MM"
    [--platforms ig,tiktok]` (sets `Status: posted` + `Posted:`, freezes the engine). Without `plan.py`: set
    `Status: posted` and `Posted: 2026-11-25 18:00 Instagram, TikTok` in `VIDEO.md` by hand.
 

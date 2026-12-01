@@ -43,7 +43,7 @@ export function idFromPath(root: string, abs: string): LiveEvent | null {
   const p = rel.split(sep);
   const [account, slug] = p;
   if (!account || !isSegment(account)) return null;
-  // ACCOUNT.md and the account's plan and numbers (kit/tools/plan.py, metrics.py) change the account page and its plan.
+  // ACCOUNT.md and the account's plan and numbers (kit/ops/plan.py, metrics.py) change the account page and its plan.
   // The tools write <file>.tmp and rename it, and macOS may report only the .tmp name.
   if (p.length === 2 && slug && ACCOUNT_FILES.test(slug)) return { type: "account.changed", account };
   if (p.length < 3 || !slug || !isSegment(slug)) return null;

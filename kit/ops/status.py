@@ -5,9 +5,9 @@ Video folders: accounts/<account>/<slug>/ (one per video), its language variants
 and tests in _sandbox/<slug>/. Each keeps versions/vN.mp4 (finish.sh) and VIDEO.md (Status / Current / Posted / Versions).
 
 Usage (from the repo root):
-  .venv/bin/python kit/tools/status.py <video>    one video: a check per line, then NEXT: <stage file>
+  .venv/bin/python kit/ops/status.py <video>    one video: a check per line, then NEXT: <stage file>
         <video> = <account>/<slug>, <account>/<slug>/lang/en, _sandbox/<slug>, a path, or a bare <slug> if unique
-  .venv/bin/python kit/tools/status.py --all      every account and video, one line each (VIDEO.md status + pipeline stage)
+  .venv/bin/python kit/ops/status.py --all      every account and video, one line each (VIDEO.md status + pipeline stage)
   add --json to either form for machine output: {path, title, status, current, stage, done, next, checks[{ok, label}]}
 
 The first unmet check decides the stage. Stage files live in .claude/skills/cartoon-produce/stages/.

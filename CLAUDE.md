@@ -21,33 +21,35 @@ Package manager is **bun** (root `bun.lock`, workspaces `app/*`). Python is alwa
 # setup (once): bun install; bunx playwright install chromium;
 #   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt; cp .env.example .env
 
-$PY kit/tools/status.py --all                 # every account/video: VIDEO.md status, current version, pipeline stage
-$PY kit/tools/status.py <account>/<slug>      # ✓/✗ per stage artifact + NEXT stage file (add --json for machine output)
-$PY kit/tools/metrics.py compare <account>    # IG/TikTok/FB readings vs the benchmark (metrics.csv); `votes`, `add`, `show`
-$PY kit/tools/plan.py check <account>          # daily posting plan (plan.csv): buffer, gaps, mix; show/add/move/today/posted/due/week
-$PY kit/tools/acct_engine.py status <account>  # account engine (sets/main.js): videos linked / frozen / legacy; `link`, `freeze`, `diff`
+$PY kit/ops/status.py --all                 # every account/video: VIDEO.md status, current version, pipeline stage
+$PY kit/ops/status.py <account>/<slug>      # ✓/✗ per stage artifact + NEXT stage file (add --json for machine output)
+$PY kit/ops/metrics.py compare <account>    # IG/TikTok/FB readings vs the benchmark (metrics.csv); `votes`, `add`, `show`
+$PY kit/ops/plan.py check <account>          # daily posting plan (plan.csv): buffer, gaps, mix; show/add/move/today/posted/due/week
+$PY kit/ops/acct_engine.py status <account>  # account engine (sets/main.js): videos linked / frozen / legacy; `link`, `freeze`, `diff`
 bash kit/tools/setup.sh <account>/<slug>      # new video folder (--style <2d style> for a 2D piece)
 
 # Gallery UI
 bun run app          # dev: web http://localhost:47311 (Vite, proxies /api,/media) + API 127.0.0.1:47310
 bun run app:start    # build web, serve everything on http://127.0.0.1:47310
 
-# Tests / checks
+# Tests / checks (CI: .github/workflows/test.yml runs `bun run check` + `bun run test`)
+bun run test                                       # everything: app tests + kit Python tests (needs .venv, fonts, ffmpeg)
+bun run check                                      # typecheck (server + web) + lint
 bun run app:test                                   # server (bun test) + web unit tests
 cd app/server && bun test test/media.test.ts       # one file;  bun test -t "range a-b"  for one test
 cd app/web && bun test src                          # web unit tests only
 cd app/server && bun run typecheck
 cd app/web && bun run typecheck && bun run lint    # typecheck runs `tsr generate` first; lint = oxlint
-$PY kit/tools/test_status.py -v                    # status.py: text output byte-identical to golden + --json
-$PY kit/tools/test_subs.py -v                      # subtitles (needs kit/tools/get_fonts.sh fonts + ffmpeg)
-$PY kit/tools/test_tts.py -v                       # tts.py offline (fake provider): speakers, voices.json, cache
-$PY kit/tools/test_metrics.py -v                   # metrics.py: readings, benchmark, weakest part, votes
-$PY kit/tools/test_plan.py -v                      # plan.py: slots, check warnings, post kit, posted, due readings, week
-$PY kit/tools/test_acct_engine.py -v               # acct_engine.py: link / freeze / status of an account engine
-$PY kit/tools/test_status.py StatusText.test_text_unchanged   # one unittest (Class.method)
+$PY kit/ops/tests/test_status.py -v                    # status.py: text output byte-identical to golden + --json
+$PY kit/tools/tests/test_subs.py -v                      # subtitles (needs kit/tools/get_fonts.sh fonts + ffmpeg)
+$PY kit/tools/tests/test_tts.py -v                       # tts.py offline (fake provider): speakers, voices.json, cache
+$PY kit/ops/tests/test_metrics.py -v                   # metrics.py: readings, benchmark, weakest part, votes
+$PY kit/ops/tests/test_plan.py -v                      # plan.py: slots, check warnings, post kit, posted, due readings, week
+$PY kit/ops/tests/test_acct_engine.py -v               # acct_engine.py: link / freeze / status of an account engine
+$PY kit/ops/tests/test_status.py StatusText.test_text_unchanged   # one unittest (Class.method)
 ```
-`kit/tools/testdata/status_golden.json` is the golden text of `status.py`; regenerate it only on purpose with
-`$PY kit/tools/test_status.py --write-golden` (the skill parses that text, so changes must be deliberate).
+`kit/ops/tests/testdata/status_golden.json` is the golden text of `status.py`; regenerate it only on purpose with
+`$PY kit/ops/tests/test_status.py --write-golden` (the skill parses that text, so changes must be deliberate).
 
 ## Architecture
 
@@ -60,7 +62,7 @@ $PY kit/tools/test_status.py StatusText.test_text_unchanged   # one unittest (Cl
 - `VIDEO.md`: leading `Status:` / `Current:` / `Posted:` (+ Sponsor, Todo, `Series:` …) lines and a `## Versions` log
   (`- vN YYYY-MM-DD  note`). `finish.sh` appends versions; the skill and the gallery set Status.
 - Account engine: an account with `sets/main.js` shares one 3D engine; new videos link `web/` to it
-  (`kit/tools/acct_engine.py`, symlinks; `story.js` exports `SETS`), posted ones are frozen to copies, older ones are legacy copies.
+  (`kit/ops/acct_engine.py`, symlinks; `story.js` exports `SETS`), posted ones are frozen to copies, older ones are legacy copies.
 - `archive/<account>/` (optional) holds accounts set aside (same layout and git rules): not shown in the gallery or `status.py --all`; move a folder back to `accounts/` to work on it again.
 - `_sandbox/` holds tests and showcase clips, never shown as accounts. Paths inside a video folder use
   `R=$(git rev-parse --show-toplevel)` because folders sit at different depths.
@@ -76,7 +78,7 @@ failing check is the stage.
 
 ### Gallery app (`app/`)
 - `app/server` (Elysia on Bun, binds 127.0.0.1): reads the files directly; **the only pipeline coupling is
-  `kit/tools/status.py --json`**, spawned through `src/kit/run.ts` (the single place that spawns processes;
+  `kit/ops/status.py --json`**, spawned through `src/kit/run.ts` (the single place that spawns processes;
   SIGKILL on timeout) and cached per video in `src/kit/status.ts` (in-flight dedupe, generation guard, max 4
   parallel). `src/catalog.ts` assembles accounts/videos; `src/fs/video-md.ts` rewrites only the `Status:`/`Posted:`
   lines (atomic, keeps CRLF). `src/live/watch.ts` (recursive fs.watch on `accounts/`, 1 s debounce per video) →
@@ -92,8 +94,7 @@ failing check is the stage.
   `["accounts"]`) and reconnects itself.
 - Media URLs carry `?t=<mtime>` so re-renders bypass the browser cache. The PATCH status union in
   `routes/videos.ts` is written out by hand and must match `STATUSES` in `status-rules.ts`.
-- Design and plan: `docs/superpowers/specs/2026-11-10-gallery-ui-design.md`, `docs/superpowers/plans/2026-11-10-gallery-ui.md`.
-  Future direction: the UI runs pipeline stages itself (jobs on top of `app/server/src/kit/run.ts`); `kit/` stays CLI + JSON.
+- Future direction: the UI runs pipeline stages itself (jobs on top of `app/server/src/kit/run.ts`); `kit/` stays CLI + JSON.
 
 ## Conventions specific to this repo
 - Never print or copy values from `.env` (`ELEVENLABS_API_KEY`, `PAXA_API_KEY`/`PAXALABS_API_KEY`,

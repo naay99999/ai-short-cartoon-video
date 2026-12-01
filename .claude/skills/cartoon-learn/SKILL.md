@@ -6,11 +6,11 @@ description: Use after a cartoon short from this repo is posted, to record and r
 # Cartoon short: learn from the numbers
 
 Rules: `.claude/skills/cartoon-short/RULES.md` (read it first). Readings are due ~24 h, ~72 h and ~7 d after
-posting: `$PY kit/tools/plan.py due <account>` lists which clips need one now (accounts with `plan.csv`).
+posting: `$PY kit/ops/plan.py due <account>` lists which clips need one now (accounts with `plan.csv`).
 
 ## Readings (Instagram / TikTok / Facebook / YouTube)
 Numbers live in `accounts/<account>/metrics.csv` (git-tracked, one row = one video × platform × reading) through
-`kit/tools/metrics.py`; vote options and winners in each part's `VIDEO.md` (`Vote: A / B`, `Vote won: A -> <next slug>`).
+`kit/ops/metrics.py`; vote options and winners in each part's `VIDEO.md` (`Vote: A / B`, `Vote won: A -> <next slug>`).
 Readings: at ~24 h, ~72 h and ~7 d after posting; retention is noisy before 24 h.
 
 1. **Get the numbers.** Ask the user for screenshots of each platform's insights for the clip, and read them yourself
@@ -24,12 +24,12 @@ Readings: at ~24 h, ~72 h and ~7 d after posting; retention is noisy before 24 h
 2. **Count the vote.** The comment count for each of the two words (`Vote:` line) per platform: from screenshots of the
    comments, or counts the user gives. Say how they were counted (all comments, or the first N). Then
    `--vote-a` / `--vote-b` in the same reading.
-3. **Save**: `$PY kit/tools/metrics.py add <account>/<slug> --platform ig|tiktok|facebook|youtube --checked "YYYY-MM-DD HH:MM"
+3. **Save**: `$PY kit/ops/metrics.py add <account>/<slug> --platform ig|tiktok|facebook|youtube --checked "YYYY-MM-DD HH:MM"
    --views … --at3s … --at10s … --at1m … --avg-watch <s> --skip <%> --vote-a … --vote-b … --source screenshot`.
    Percent as percent (73, not 0.73). Age is computed from the `Posted:` date and time; without a time give `--age-h`.
    Length comes from the `Current:` version; if another version was posted, pass `--length`.
    Set `Posted:` with the time (`2026-11-25 18:00 Instagram, TikTok`) when the user says when it went up.
-4. **Read**: `$PY kit/tools/metrics.py compare <account>` (one row per video × platform: retention vs the
+4. **Read**: `$PY kit/ops/metrics.py compare <account>` (one row per video × platform: retention vs the
    `Benchmark:` of `ACCOUNT.md`, average watch %, skip, votes per 1 000 views, and the **weakest part**: hook 0-3 s,
    hook 3-10 s or ladder 10 s-1 m) and `metrics.py votes <account>` (each part's options, counts, the winner the next
    part followed; `!!` when the next part did not follow the comments). Map the weakest part onto `work/phrases.json`
@@ -49,8 +49,8 @@ Readings: at ~24 h, ~72 h and ~7 d after posting; retention is noisy before 24 h
    stage 4 costs credits: confirm first).
 
 ## Week review ("สรุปสัปดาห์")
-1. `$PY kit/tools/plan.py week <account> --last` (done vs plan, ER per clip, what each slot's `test` was meant to show)
-   and `$PY kit/tools/metrics.py compare <account>`.
+1. `$PY kit/ops/plan.py week <account> --last` (done vs plan, ER per clip, what each slot's `test` was meant to show)
+   and `$PY kit/ops/metrics.py compare <account>`.
 2. Name the best and the lowest clip by ER and retention, and what each `test` showed (or that it needs more clips).
 3. Lessons as in step 5 above. Then offer next week's slots (`cartoon-publish` → plan) and ideas that use the
    lessons (`cartoon-ideas`).

@@ -3,7 +3,7 @@
 import contextlib, io, json, os, sys, tempfile, unittest
 import datetime as dt
 
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import plan  # noqa: E402
 import metrics  # noqa: E402
 

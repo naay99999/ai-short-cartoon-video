@@ -18,7 +18,7 @@ afterEach(() => rm(root, { recursive: true, force: true }));
 
 const post = (p: string, body: unknown) =>
   app.handle(new Request(`http://localhost${p}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
-const opens = () => calls.filter((c) => !c.includes("kit/tools/status.py"));
+const opens = () => calls.filter((c) => !c.includes("kit/ops/status.py"));
 
 describe("reveal", () => {
   test("opens the video folder, a subfolder, or selects a file", async () => {

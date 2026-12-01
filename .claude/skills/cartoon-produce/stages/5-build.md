@@ -50,7 +50,7 @@ Render stills at each shot's middle plus the transitions and key actions, then a
 ```
 node $K/render.mjs stills/a "5,40,..." && $PY $K/sheet.py stills/a stills/sheet_a.jpg
 ```
-- Compare against the numbers in `references/LOOK.md` (ink weight, colour, DOF, characters). Fix what is clearly off.
+- Compare against the numbers in `.claude/skills/cartoon-produce/reference/look.md` (ink weight, colour, DOF, characters). Fix what is clearly off.
 - **Narrow vertical frame**: horizontal half-width = d·tan(hfov/2), with hfov = 2·atan(tan(vfov/2)·0.5625). At 4 m and fov 40 that is ±0.8 m, so stage characters in depth.
 - Railings or posts across faces (camera inside the rail or ~2.5 m up). The camera path through houses, roofs or bushes. Foreground props under ~2 m away. The hero hidden behind a pillar.
 - Language: `node $K/langcheck.mjs` lists every string drawn (cards, signs, painted and carved textures) and FAILS on Latin words in a Thai short. The kit's example painters are English (`P.banner()` = "SPQR", `P.helmetInside()` = "THE BRIDGE IS NOT SAFE"): don't reuse them in a Thai short; write Thai painters like `sign()` in `kit/example/sugar-gate/paint.js`.
@@ -93,7 +93,7 @@ Send the sheet to the user with a one-line shot summary, then continue (don't wa
   from the previous short of the account and replace only the world section. Upgrades to a set go back into
   `accounts/<account>/sets/` with new options that default to the old behaviour.
 - **Accounts with their own engine** (`accounts/<account>/sets/main.js`, e.g. a story account): `setup.sh` links `web/` to
-  it (`kit/tools/acct_engine.py`): never copy or hand-wire `main.js`. The story names its places in `story.js`
+  it (`kit/ops/acct_engine.py`): never copy or hand-wire `main.js`. The story names its places in `story.js`
   (`export const SETS = ['rentroom', 'market', 'house']`, plus `'can'` for the sponsor can) and a re-voiced story is
   picked up from `web/storyWarp.js` automatically. A fix or a new option goes into `sets/` (it reaches every linked
   video, so keep the old behaviour as the default); a change only this video needs: make that one file a local copy

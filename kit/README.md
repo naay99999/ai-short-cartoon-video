@@ -16,9 +16,11 @@ Based on cartoon-short-kit (three.js in headless Chromium, no Remotion) and the 
   used by `cartoon-produce/stages/5-build-2d.md`. `tools/animate_voice.py` turns our voice into a 2D piece's `voice.json`.
 - `showcase/` one 9 s story in every look, `1-3d-toon` … `9-isometric-dark`; `render-all.sh` writes `_sandbox/styles/*.mp4` (not in git)
 - `tools/` `setup.sh <account>/<slug>` (new video folder; `--style <2d style>` for a 2D piece), `tts.py` (ElevenLabs or Paxa voice + timings),
-  `pauses.py` (silence after chosen phrases, timings shifted), `timing.py` (timings for uploaded voices), `status.py` (every account and video),
+  `pauses.py` (silence after chosen phrases, timings shifted), `timing.py` (timings for uploaded voices),
   `render.mjs` (frames, Metal GPU with CPU fallback), `sheet.py` (contact sheets), `mix.py` (level-locked mix),
-  `finish.sh` (loudness, encode, QA; overlays `work/subs.mov`; keeps `versions/vN.mp4` + logs `VIDEO.md`), `subs.py` (burned-in subtitles), `get_fonts.sh` (subtitle fonts)
+  `finish.sh` (loudness, encode, QA; overlays `work/subs.mov`; keeps `versions/vN.mp4` + logs `VIDEO.md`), `subs.py` (burned-in subtitles), `get_fonts.sh` (subtitle fonts); tests in `tools/tests/`
+- `ops/` account work on top of the video folders: `status.py` (stage of every account and video), `plan.py` (posting plan,
+  `plan.csv`), `metrics.py` (platform numbers, `metrics.csv`), `acct_engine.py` (one shared 3D engine per account); tests in `ops/tests/`
 - `subs/` subtitles synced to the voice, drawn with Pillow (raqm) into a transparent `work/subs.mov` that `finish.sh`
   overlays in its one encode (no libass needed). Timing from `work/words.json`; Thai chunks are cut into words with
   pythainlp and share the chunk's time by grapheme count; lines break only between words.
@@ -47,4 +49,4 @@ two lines; a long clause splits into even pieces. Thai keeps one spoken chunk li
 - **Fonts:** `--font` takes a name (`"Kanit Bold"`), a file name or a path. Search order: `--font-dir`, `kit/fonts/`
   (`bash kit/tools/get_fonts.sh` fills it with free Thai fonts), `~/Library/Fonts`, `/Library/Fonts`, system fonts.
   A Thai short refuses a font without Thai glyphs. `subs.py --list-fonts --thai` shows what is usable.
-- **Tests:** `.venv/bin/python kit/tools/test_subs.py -v` (needs the fonts and ffmpeg; no network).
+- **Tests:** `.venv/bin/python kit/tools/tests/test_subs.py -v` (needs the fonts and ffmpeg; no network).

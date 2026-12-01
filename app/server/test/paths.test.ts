@@ -45,7 +45,7 @@ describe("idFromPath", () => {
   test("lang variant", () =>
     expect(idFromPath("/r", "/r/accounts/a/s/lang/en/voice.mp3")).toEqual({ type: "video.changed", id: "a/s/lang/en" }));
   test("outside accounts → null", () => {
-    expect(idFromPath("/r", "/r/kit/tools/status.py")).toBeNull();
+    expect(idFromPath("/r", "/r/kit/ops/status.py")).toBeNull();
     expect(idFromPath("/r", "/r/accounts/.DS_Store")).toBeNull();
   });
 });

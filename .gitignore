@@ -47,9 +47,5 @@ kit/soundpacks/
 app/web/dist/
 app/web/src/routeTree.gen.ts
 
-# transcripts of other creators (private study only)
-references/scripts/
-references/flat/
-# measured study of another creator's videos (private; LOOK.md keeps the values the engine uses)
-references/STYLE_BIBLE.md
-references/reports/
+# private style-study material: other creators' frames, videos, transcripts and measurements
+references/

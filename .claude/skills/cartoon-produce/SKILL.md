@@ -27,7 +27,7 @@ blocked. Engine internals (shader passes, ink, DOF) are in `reference/engine.md`
 `kit/engine/` or the passes in `main.js`. When the user approves a version for posting → `cartoon-publish`.
 
 ## Resume or change an existing short
-Run `$PY kit/tools/status.py <account>/<slug>`: it prints the stage and `NEXT: <stage file>`. Start there, skipping
+Run `$PY kit/ops/status.py <account>/<slug>`: it prints the stage and `NEXT: <stage file>`. Start there, skipping
 intake. When the user names a change, go straight to the stage that owns it, then re-run every later stage it
 invalidates. For a 2D project (`piece.json` in it) every picture, sound and render change goes to `5-build-2d.md`
 (its steps 2D.3-2D.7):

@@ -78,7 +78,7 @@ describe("catalog", () => {
     await status.get(id);
     await status.get(id);
     expect(stub.calls.length).toBe(1);
-    expect(stub.calls[0]!.slice(1)).toEqual(["kit/tools/status.py", "--json", "accounts/acc/one"]);
+    expect(stub.calls[0]!.slice(1)).toEqual(["kit/ops/status.py", "--json", "accounts/acc/one"]);
     status.invalidate("acc/one");
     await status.get(id);
     expect(stub.calls.length).toBe(2);

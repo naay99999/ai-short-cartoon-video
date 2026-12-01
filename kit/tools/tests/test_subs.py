@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Tests for the subtitle tools (kit/subs/, kit/tools/subs.py, finish.sh overlay).
 
-  .venv/bin/python kit/tools/test_subs.py -v
+  .venv/bin/python kit/tools/tests/test_subs.py -v
 No network, no TTS. Needs the fonts from kit/tools/get_fonts.sh and ffmpeg on PATH."""
 import json, os, shutil, sys, tempfile, unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 sys.path.insert(0, os.path.join(ROOT, "kit"))
 
 from subs import fonts  # noqa: E402
@@ -528,7 +528,7 @@ class FinishTests(unittest.TestCase):
 
 
 def status_module():
-    spec = importlib.util.spec_from_file_location("status_mod", os.path.join(ROOT, "kit", "tools", "status.py"))
+    spec = importlib.util.spec_from_file_location("status_mod", os.path.join(ROOT, "kit", "ops", "status.py"))
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m

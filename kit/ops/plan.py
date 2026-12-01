@@ -9,19 +9,19 @@ Account settings: the `Plan:` line of ACCOUNT.md, e.g.
     Plan: daily 18:00 ig,tiktok; week series 4, standalone 2, sale 1; buffer 3
     (sale = sponsor + basket; buffer = approved clips that must be ready ahead)
 Whether a clip is made, ready or posted comes from its VIDEO.md and publish/ (never stored twice).
-Numbers come from metrics.csv (kit/tools/metrics.py); readings are due at 24 h, 72 h and 7 d after posting.
+Numbers come from metrics.csv (kit/ops/metrics.py); readings are due at 24 h, 72 h and 7 d after posting.
 
 Usage (from the repo root, PY=.venv/bin/python; dates YYYY-MM-DD, Bangkok time):
-    $PY kit/tools/plan.py show   my-account [--from DATE] [--days 14 | --all] [--json]   calendar with each clip's state
-    $PY kit/tools/plan.py check  my-account [--today DATE] [--json]              buffer, gaps, mix, warnings
-    $PY kit/tools/plan.py add    my-account --date D [--time T] --kind K [--slug S] [--title ..] [--series ..]
+    $PY kit/ops/plan.py show   my-account [--from DATE] [--days 14 | --all] [--json]   calendar with each clip's state
+    $PY kit/ops/plan.py check  my-account [--today DATE] [--json]              buffer, gaps, mix, warnings
+    $PY kit/ops/plan.py add    my-account --date D [--time T] --kind K [--slug S] [--title ..] [--series ..]
                                  [--platforms ig,tiktok] [--product ..] [--test ..] [--note ..] [--replace]
-    $PY kit/tools/plan.py move   my-account "D[ T]" "D2[ T2]" [--swap]
-    $PY kit/tools/plan.py remove my-account "D[ T]"
-    $PY kit/tools/plan.py today  my-account [--date D] [--json]                  the post kit: file, caption, comment, checklist
-    $PY kit/tools/plan.py posted my-account/<slug> --at "D T" [--platforms ig,tiktok]   VIDEO.md posted + engine freeze
-    $PY kit/tools/plan.py due    my-account [--now "D T"] [--json]               readings to ask the user for
-    $PY kit/tools/plan.py week   my-account [--date D | --last] [--json]         one week (Mon-Sun): done vs plan, ER, next
+    $PY kit/ops/plan.py move   my-account "D[ T]" "D2[ T2]" [--swap]
+    $PY kit/ops/plan.py remove my-account "D[ T]"
+    $PY kit/ops/plan.py today  my-account [--date D] [--json]                  the post kit: file, caption, comment, checklist
+    $PY kit/ops/plan.py posted my-account/<slug> --at "D T" [--platforms ig,tiktok]   VIDEO.md posted + engine freeze
+    $PY kit/ops/plan.py due    my-account [--now "D T"] [--json]               readings to ask the user for
+    $PY kit/ops/plan.py week   my-account [--date D | --last] [--json]         one week (Mon-Sun): done vs plan, ER, next
 """
 import argparse, csv, datetime as dt, json, os, re, subprocess, sys
 

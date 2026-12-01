@@ -12,11 +12,11 @@ Engagement (the account's goal: an audience for sponsors and the shop basket): c
 orders from the shop's own stats.
 
 Usage (from the repo root, PY=.venv/bin/python):
-    $PY kit/tools/metrics.py add my-account/story-ep2 --platform ig --checked "2026-11-25 20:00" \\
+    $PY kit/ops/metrics.py add my-account/story-ep2 --platform ig --checked "2026-11-25 20:00" \\
         --views 12000 --at3s 75 --at10s 60 --at1m 45 --avg-watch 50 --skip 25 --vote-a 80 --vote-b 40 --source screenshot
-    $PY kit/tools/metrics.py compare my-account [--platform ig] [--json]
-    $PY kit/tools/metrics.py votes my-account [--json]
-    $PY kit/tools/metrics.py show my-account/story-ep2 [--json]
+    $PY kit/ops/metrics.py compare my-account [--platform ig] [--json]
+    $PY kit/ops/metrics.py votes my-account [--json]
+    $PY kit/ops/metrics.py show my-account/story-ep2 [--json]
 
 Percentages are written as percent (73, not 0.73). Empty = unknown, never 0.
 The same video + platform + checked time replaces the earlier row (fix a typo by adding it again).

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Tests for kit/tools/status.py: the text output stays byte-identical, --json reports the same result.
+"""Tests for kit/ops/status.py: the text output stays byte-identical, --json reports the same result.
 
-  .venv/bin/python kit/tools/test_status.py -v
-  .venv/bin/python kit/tools/test_status.py --write-golden   (record the golden text from the current status.py)
+  .venv/bin/python kit/ops/tests/test_status.py -v
+  .venv/bin/python kit/ops/tests/test_status.py --write-golden   (record the golden text from the current status.py)
 No network, no renders. Fixture video folders live in a temp dir."""
 import json, os, re, subprocess, sys, tempfile, time, unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 PY = sys.executable
-STATUS = os.path.join(ROOT, "kit", "tools", "status.py")
-GOLDEN = os.path.join(ROOT, "kit", "tools", "testdata", "status_golden.json")
+STATUS = os.path.join(ROOT, "kit", "ops", "status.py")
+GOLDEN = os.path.join(ROOT, "kit", "ops", "tests", "testdata", "status_golden.json")
 
 
 def put(path, text="x", t=None):

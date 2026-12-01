@@ -50,4 +50,4 @@ The style's score is the default. To use the sound kit (`kit/sound/README.md`; r
 ### 2D.7 Finish
 `node $K/langcheck.mjs` must PASS. Subtitles (`Subs:` in `SCRIPT.md` or asked): `$PY $K/subs.py --preview`, then `$PY $K/subs.py --preset <p>` (it reads 24 fps from `piece.json`; options in `7-render.md` → Subtitles). Then `FPS=24 bash $K/finish.sh "<Title>"` → `out/<Title>.mp4` kept as the next `versions/vN.mp4` (logged in `VIDEO.md`), loudness, QA. Look at `out/qa_sheet.jpg`. A pixel morph passes through its near-black paper for a few frames, so QA may flag a ~0.25 s `black_start` at each morph. That one is expected; any other black or frozen span is a bug.
 
-`$PY $K/status.py <account>/<slug>` tracks these steps for 2D projects (it sees `piece.json`).
+`$PY $R/kit/ops/status.py <account>/<slug>` tracks these steps for 2D projects (it sees `piece.json`).

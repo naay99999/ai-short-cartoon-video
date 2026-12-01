@@ -28,7 +28,7 @@ Open Claude Code in this folder and say, for example:
 
 The skills in `.claude/skills/` (one per phase: setup → account → ideas → produce → publish → learn; start at
 `cartoon-short/SKILL.md`) set up the channel, give you 10 ideas, write the script, and **stop once for your approval**. Then it generates the voice, builds and renders the video, mixes the sound and writes
-`accounts/<account>/<slug>/versions/vN.mp4`. `.venv/bin/python kit/tools/status.py --all` shows every account and video with its status, current version and pipeline stage.
+`accounts/<account>/<slug>/versions/vN.mp4`. `.venv/bin/python kit/ops/status.py --all` shows every account and video with its status, current version and pipeline stage.
 
 ## Gallery UI
 A local web app over `accounts/`: every account, its videos with status and pipeline stage, versions, caption and
@@ -39,9 +39,8 @@ bun run app          # dev: http://localhost:47311 (Vite) + API on 127.0.0.1:473
 bun run app:start    # build the web app, then serve everything on http://127.0.0.1:47310
 bun run app:test     # server tests
 ```
-`app/server` (Elysia) reads the files and calls `kit/tools/status.py --json` for the stage; `app/web` is Vite + React +
-shadcn/ui + TanStack Router/Query with a typed Eden client. It binds to `127.0.0.1` only. Design:
-`docs/superpowers/specs/2026-11-10-gallery-ui-design.md`.
+`app/server` (Elysia) reads the files and calls `kit/ops/status.py --json` for the stage; `app/web` is Vite + React +
+shadcn/ui + TanStack Router/Query with a typed Eden client. It binds to `127.0.0.1` only.
 
 ## Layout
 | Path | What it is |
@@ -52,7 +51,7 @@ shadcn/ui + TanStack Router/Query with a typed Eden client. It binds to `127.0.0
 | `accounts/<account>/ACCOUNT.md` | One folder per social account: niche, look, voice, subs, hashtags (tracked) |
 | `accounts/<account>/<slug>/` | One folder per video: work files, `versions/vN.mp4`, `publish/`, `lang/<xx>/` variants (local only; `VIDEO.md` with status and version log is tracked) |
 | `_sandbox/` | Tests and style showcase clips (local only) |
-| `references/` | Look values (`LOOK.md`); put your own reference media in git-ignored subfolders |
+| `references/` | Your own reference media for style study (git-ignored); the look values live in `.claude/skills/cartoon-produce/reference/look.md` |
 | `config.json` | TTS provider per language, models, voices and settings |
 
 ## License

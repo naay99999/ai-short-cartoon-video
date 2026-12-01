@@ -24,7 +24,7 @@ levels, API keys and paid calls). Every `cartoon-*` skill follows it.
 Learn feeds back into ideas (the next pitch reads the lessons). Each phase skill ends by naming the next one.
 
 ## Where is a short at?
-`$PY kit/tools/status.py <account>/<slug>` prints one ✓/✗ line per stage artifact, the title for `finish.sh`, and
+`$PY kit/ops/status.py <account>/<slug>` prints one ✓/✗ line per stage artifact, the title for `finish.sh`, and
 `NEXT: <stage file>` (a file in `.claude/skills/cartoon-produce/stages/`). `--all` lists every account and video with
 its `VIDEO.md` status. A short with `Status: approved` or `posted` belongs to `cartoon-publish` / `cartoon-learn`.
 

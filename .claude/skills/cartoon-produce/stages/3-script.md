@@ -30,7 +30,7 @@ benchmark, not a law).
   deadline, each option with its consequence, the one-line ask over the vote card, 2-3 s hold), ~10-15 s after the
   cliff line. A reveal followed only by "คิดว่าใคร คอมเมนต์มาคำเดียว" felt rushed (a story EP1, user 2026-11-25).
 - **Vote bookkeeping** (a part that ends on a vote): write `Vote: <word A> / <word B>` into its `VIDEO.md` (the exact
-  two words the narrator says). Before writing the next part, check the counts (`kit/tools/metrics.py votes <account>`,
+  two words the narrator says). Before writing the next part, check the counts (`kit/ops/metrics.py votes <account>`,
   the `cartoon-learn` skill); the next part follows the winner, says so in its opening in words (what the two options were and which one won, never the bare number or word, which a new viewer cannot place), and the previous part gets
   `Vote won: <word> -> <next slug>`.
 

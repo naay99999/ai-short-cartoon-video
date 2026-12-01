@@ -12,17 +12,18 @@ kit/example/soldier/  story.js shot plan (the starting point of every new short)
 kit/sound/         sound kit: audio_template.py (every new audio.py), music.py (FluidSynth styles + cues), sfxlib.py (SFX
                  library: ElevenLabs/Freesound/own files), music_ai.py (Eleven Music), stingers.py (FluidSynth cartoon cues), get_soundpacks.sh (Kenney CC0),
                  soundkit.py (sfx, fx, place), synth.py
-sounds/            the shared SFX library (sounds/sfx/<name>/takes + meta.json, git-tracked); accounts/<account>/sounds/ overrides
+sounds/            the shared SFX library (sounds/sfx/<name>/takes + meta.json, git-tracked; empty in a fresh clone, see sounds/README.md); accounts/<account>/sounds/ overrides
 .claude/skills/   cartoon-short (router, this RULES.md, genres/), cartoon-setup, cartoon-account, cartoon-ideas,
                  cartoon-produce (stages/), cartoon-publish, cartoon-learn
 .claude/skills/cartoon-short/genres/  script genres: README.md (index, how to add one, learning loop), knowledge.md,
                  whatif.md, story.md, dilemma.md, challenge.md; ACCOUNT.md `Genre:` picks one
 kit/example/sugar-gate/  a finished multi-set Thai short to borrow sets, cast and cameras from
-kit/tools/         setup.sh tts.py pauses.py timing.py render.mjs sheet.py mix.py finish.sh status.py animate_voice.py subs.py get_fonts.sh
+kit/tools/         pipeline: setup.sh tts.py pauses.py timing.py render.mjs sheet.py mix.py finish.sh animate_voice.py subs.py get_fonts.sh
+kit/ops/           account work: status.py (stage of a video) plan.py (posting plan) metrics.py (numbers) acct_engine.py (shared engine)
 kit/showcase/      one 9 s story in every look (1-3d-toon … 9-isometric-dark); render-all.sh → _sandbox/styles/*.mp4
 kit/subs/          subtitle presets (presets/*.json), font finder, Thai word timing; kit/fonts/ = downloaded OFL fonts (git-ignored)
 kit/animate/       2D engine + 7 styles (cth9191/animate, MIT; local changes in LOCAL.md)
-references/        LOOK.md (look values; the measured study behind them stays local)
+references/        private style-study material (git-ignored; never published). Look values: cartoon-produce/reference/look.md
 accounts/<account>/ACCOUNT.md  one folder per social account: niche, look, voice, subs, language, hashtags (git-tracked)
 accounts/<account>/cast/  the account's recurring characters (git-tracked): cast.js (outfits on kit/engine/roman.js; setup.sh
                  copies it to web/cast.js), CAST.md (character bible: look, personality, gestures, do/don't), sheet.png

@@ -47,7 +47,7 @@ cat "$P/web/toonbase.js" "$P/web/roman.js" "$P/web/cast.js" > "$P/web/toon.js"
 # an account with its own engine (accounts/<account>/sets/main.js): link web/ to it instead of copies (acct_engine.py)
 if [ -n "${ACC:-}" ] && [ -f "$ACC/sets/main.js" ]; then
   [ -f "$ACC/sets/tour.story.js" ] && cp "$ACC/sets/tour.story.js" "$P/web/story.js"
-  "$ROOT/.venv/bin/python" "$KIT/tools/acct_engine.py" link "${SLUG}"
+  "$ROOT/.venv/bin/python" "$KIT/ops/acct_engine.py" link "${SLUG}"
   echo "engine: linked to accounts/$(basename "$ACC")/sets (freeze it when posting: acct_engine.py freeze ${SLUG})"
 fi
 echo "ready: ${P#$ROOT/}"

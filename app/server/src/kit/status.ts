@@ -41,7 +41,7 @@ export function createStatusService(root: string, runner: Runner): StatusService
   async function run(key: string, timeoutMs: number): Promise<Pipeline> {
     let r;
     try {
-      r = await limit(() => runner([PYTHON, "kit/tools/status.py", "--json", `accounts/${key}`], { cwd: root, timeoutMs }));
+      r = await limit(() => runner([PYTHON, "kit/ops/status.py", "--json", `accounts/${key}`], { cwd: root, timeoutMs }));
     } catch (e) {
       return { error: String(e).slice(0, 300) };
     }

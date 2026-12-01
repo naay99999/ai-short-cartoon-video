@@ -7,11 +7,11 @@ video reaches the next. When a video is posted it is FROZEN (the symlinks become
 never alter a posted video. Videos made before 2026-11-25 are LEGACY (their own edited copies): leave them as they are.
 
 Usage (from the repo root, PY=.venv/bin/python):
-    $PY kit/tools/acct_engine.py link   <account>/<slug> [--force]   after setup.sh (setup.sh does it for accounts with sets/main.js)
-    $PY kit/tools/acct_engine.py freeze <account>/<slug>              when the video is approved for posting
-    $PY kit/tools/acct_engine.py toon   <account>/<slug>              rebuild web/toon.js (render.mjs does it for linked videos)
-    $PY kit/tools/acct_engine.py status <account> [--json]            linked / frozen / legacy per video, broken links, local edits
-    $PY kit/tools/acct_engine.py diff   <account>/<slug>              a legacy/frozen video's files vs the current engine
+    $PY kit/ops/acct_engine.py link   <account>/<slug> [--force]   after setup.sh (setup.sh does it for accounts with sets/main.js)
+    $PY kit/ops/acct_engine.py freeze <account>/<slug>              when the video is approved for posting
+    $PY kit/ops/acct_engine.py toon   <account>/<slug>              rebuild web/toon.js (render.mjs does it for linked videos)
+    $PY kit/ops/acct_engine.py status <account> [--json]            linked / frozen / legacy per video, broken links, local edits
+    $PY kit/ops/acct_engine.py diff   <account>/<slug>              a legacy/frozen video's files vs the current engine
 
 Story-only files stay real files in web/: story.js, storyWarp.js, label.png, lib/, toonbase.js, toon.js, index.html.
 A file the story needs to change for one video: don't edit the symlink (it edits the shared engine); either change the

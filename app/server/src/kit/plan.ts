@@ -1,7 +1,7 @@
 import { PYTHON } from "../config";
 import type { Runner } from "./run";
 
-/** Posting plan and engagement numbers: the server only runs kit/tools/plan.py and metrics.py (`--json`) and passes
+/** Posting plan and engagement numbers: the server only runs kit/ops/plan.py and metrics.py (`--json`) and passes
  *  their output on; the files (plan.csv, metrics.csv, VIDEO.md) stay the single source. */
 
 export const PLAN_TIMEOUT_MS = 30_000;
@@ -99,7 +99,7 @@ export function createPlanService(root: string, runner: Runner) {
       return { ok: false, code: 500, reason: "bad json" };
     }
   }
-  const plan = (cmd: string, account: string, ...rest: string[]) => ["kit/tools/plan.py", cmd, account, ...rest];
+  const plan = (cmd: string, account: string, ...rest: string[]) => ["kit/ops/plan.py", cmd, account, ...rest];
 
   return {
     async view(account: string, from: string, days: number): Promise<Result<PlanView>> {
@@ -115,7 +115,7 @@ export function createPlanService(root: string, runner: Runner) {
     },
     week: (account: string, date: string | undefined, last: boolean) =>
       py<Week>(plan("week", account, ...(date ? ["--date", date] : []), ...(last ? ["--last"] : []), "--json")),
-    engagement: (account: string) => py<Engagement>(["kit/tools/metrics.py", "compare", account, "--json"]),
+    engagement: (account: string) => py<Engagement>(["kit/ops/metrics.py", "compare", account, "--json"]),
     move: (account: string, from: string, to: string) => py<string>(plan("move", account, from, to, "--swap"), false),
   };
 }

@@ -1,5 +1,5 @@
 {
-  "name": "claude-animated-shorts",
+  "name": "ai-short-cartoon-video",
   "private": true,
   "type": "module",
   "devDependencies": {
@@ -11,6 +11,9 @@
   "scripts": {
     "app": "bun run --filter '@shorts/*' dev",
     "app:start": "bun run --filter @shorts/web build && bun app/server/src/index.ts --static",
-    "app:test": "bun run --filter '@shorts/*' test"
+    "app:test": "bun run --filter '@shorts/*' test",
+    "test:kit": ".venv/bin/python -m unittest discover -s kit/ops/tests -p 'test_*.py' && .venv/bin/python -m unittest discover -s kit/tools/tests -p 'test_*.py'",
+    "check": "bun run --filter '@shorts/*' typecheck && bun run --filter @shorts/web lint",
+    "test": "bun run app:test && bun run test:kit"
   }
 }

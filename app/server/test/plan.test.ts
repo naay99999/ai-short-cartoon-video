@@ -36,9 +36,9 @@ describe("plan routes", () => {
     expect(r.status).toBe(200);
     expect(await r.json()).toEqual({ calendar: CAL, all: CAL, check: CHECK });
     expect(calls.map(args).sort()).toEqual([
-      "kit/tools/plan.py check acc --json",
-      "kit/tools/plan.py show acc --all --json",
-      "kit/tools/plan.py show acc --from 2026-11-16 --days 28 --json",
+      "kit/ops/plan.py check acc --json",
+      "kit/ops/plan.py show acc --all --json",
+      "kit/ops/plan.py show acc --from 2026-11-16 --days 28 --json",
     ]);
   });
 
@@ -53,7 +53,7 @@ describe("plan routes", () => {
   test("move: --swap, and plan.py's refusal becomes 409 with its last stderr line", async () => {
     const r = await post("/api/plan/acc/move", { from: "2026-11-26 18:00", to: "2026-11-27" });
     expect(r.status).toBe(200);
-    expect(args(calls[0]!)).toBe("kit/tools/plan.py move acc 2026-11-26 18:00 2026-11-27 --swap");
+    expect(args(calls[0]!)).toBe("kit/ops/plan.py move acc 2026-11-26 18:00 2026-11-27 --swap");
     reply = () => ({ code: 1, stdout: "", stderr: "Traceback...\nno slot on 2026-11-30", timedOut: false });
     const bad = await post("/api/plan/acc/move", { from: "2026-11-30", to: "2026-12-01" });
     expect(bad.status).toBe(409);
@@ -65,9 +65,9 @@ describe("plan routes", () => {
     await get("/api/plan/acc/week?date=2026-11-20");
     expect((await get("/api/engagement/acc")).status).toBe(200);
     expect(calls.map(args)).toEqual([
-      "kit/tools/plan.py week acc --last --json",
-      "kit/tools/plan.py week acc --date 2026-11-20 --json",
-      "kit/tools/metrics.py compare acc --json",
+      "kit/ops/plan.py week acc --last --json",
+      "kit/ops/plan.py week acc --date 2026-11-20 --json",
+      "kit/ops/metrics.py compare acc --json",
     ]);
   });
 
