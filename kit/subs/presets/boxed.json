@@ -1,0 +1,13 @@
+{
+  "kind": "boxed", "about": "the whole phrase on rounded boxes hugging each line (TikTok's own caption look); --box dark for white on black",
+  "mode": "phrase", "words": 4, "max_chars": 26, "max_lines": 2,
+  "y": 1250, "size": 64,
+  "fonts_th": ["Prompt SemiBold", "Kanit Medium"],
+  "fonts_en": ["Prompt SemiBold"],
+  "color": "#111111", "hl": ["#FFE14D"], "hl_every": 0,
+  "stroke": 0, "stroke_color": "#000000",
+  "shadow": null,
+  "box": {"fill": "#FFFFFF", "alpha": 1.0, "radius": 18, "pad_x": 22, "pad_y": 6},
+  "upper_en": false, "strip_punct": false,
+  "anim": {"type": "rise", "frames": 4, "dy": 12, "peak": 1.0}
+}

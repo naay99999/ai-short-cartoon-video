@@ -1,0 +1,13 @@
+{
+  "kind": "minimal", "about": "the whole phrase low on the frame, plain white with a soft shadow (documentary / storytelling)",
+  "mode": "phrase", "words": 4, "max_chars": 26, "max_lines": 2,
+  "y": 1380, "size": 58,
+  "fonts_th": ["Sarabun Medium", "Sarabun SemiBold"],
+  "fonts_en": ["Sarabun Medium"],
+  "color": "#FFFFFF", "hl": ["#FFE14D"], "hl_every": 0,
+  "stroke": 0, "stroke_color": "#000000",
+  "shadow": {"blur": 6, "alpha": 0.6, "dy": 3},
+  "box": null,
+  "upper_en": false, "strip_punct": false,
+  "anim": {"type": "fade", "frames": 3, "peak": 1.0}
+}

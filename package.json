@@ -1,0 +1,16 @@
+{
+  "name": "claude-animated-shorts",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.65.0"
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "scripts": {
+    "app": "bun run --filter '@shorts/*' dev",
+    "app:start": "bun run --filter @shorts/web build && bun app/server/src/index.ts --static",
+    "app:test": "bun run --filter '@shorts/*' test"
+  }
+}

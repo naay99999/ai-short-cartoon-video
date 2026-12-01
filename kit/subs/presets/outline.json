@@ -1,0 +1,13 @@
+{
+  "kind": "outline", "about": "the boxed layout without the box: white text with a dark outline and a soft shadow (reads on any background, e.g. product close-ups)",
+  "mode": "phrase", "words": 4, "max_chars": 26, "max_lines": 2,
+  "y": 1370, "size": 64,
+  "fonts_th": ["Prompt SemiBold", "Kanit Medium"],
+  "fonts_en": ["Prompt SemiBold"],
+  "color": "#FFFFFF", "hl": ["#FFE14D"], "hl_every": 0,
+  "stroke": 7, "stroke_color": "#2b2430",
+  "shadow": {"blur": 8, "alpha": 0.45, "dy": 3},
+  "box": null,
+  "upper_en": false, "strip_punct": false,
+  "anim": {"type": "rise", "frames": 4, "dy": 12, "peak": 1.0}
+}

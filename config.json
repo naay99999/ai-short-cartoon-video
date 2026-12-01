@@ -1,0 +1,29 @@
+{
+  "tts": {
+    "provider": {
+      "en": "elevenlabs",
+      "th": "paxa"
+    },
+    "model": "eleven_multilingual_v2",
+    "voices": {
+      "en": "JBFqnCBsd6RMkjVDRZzb",
+      "th": "jucSqawHKM1rUNf78oZQ"
+    },
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0.0,
+      "use_speaker_boost": true,
+      "speed": 1.07
+    },
+    "paxa": {
+      "model": "paxa-tts-flash-v2",
+      "voices": {
+        "en": "espresso",
+        "th": "khanomkrok"
+      },
+      "speed": 1.0,
+      "temperature": 0.5
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "karaoke", "about": "2-4 words, bold white with a black outline; the spoken word turns yellow and grows (CapCut-style)",
+  "mode": "words", "words": 3, "max_chars": 22, "max_lines": 2,
+  "y": 1180, "size": 84,
+  "fonts_th": ["Kanit Bold", "Kanit SemiBold"],
+  "fonts_en": ["Kanit Bold"],
+  "color": "#FFFFFF", "hl": ["#FFE14D"], "hl_every": 0,
+  "stroke": 10, "stroke_color": "#000000",
+  "shadow": {"blur": 8, "alpha": 0.55, "dy": 6},
+  "box": null,
+  "upper_en": true, "strip_punct": true,
+  "anim": {"type": "hl", "frames": 0, "peak": 1.08}
+}

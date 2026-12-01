@@ -1,0 +1,7 @@
+# build outputs (rebuild with the commands in README.md)
+*/index.html
+!1-3d-toon/web/index.html
+*/renders/
+*/frames/
+*/stills/
+1-3d-toon/web/toon.js

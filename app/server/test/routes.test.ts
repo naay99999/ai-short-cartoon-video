@@ -1,0 +1,59 @@
+import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import { readFile, rm } from "node:fs/promises";
+import { join } from "node:path";
+import { createApp } from "../src/app";
+import { makeTree, stubRunner } from "./fixture";
+
+let root = "";
+let app: ReturnType<typeof createApp>;
+beforeEach(async () => {
+  root = await makeTree();
+  app = createApp({ root, runner: stubRunner({}).runner });
+});
+afterEach(() => rm(root, { recursive: true, force: true }));
+
+const get = (p: string) => app.handle(new Request(`http://localhost${p}`));
+const patch = (p: string, body: unknown) =>
+  app.handle(new Request(`http://localhost${p}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
+
+describe("routes", () => {
+  test("GET /api/accounts", async () => {
+    const r = await get("/api/accounts");
+    expect(r.status).toBe(200);
+    expect((await r.json())[0]).toMatchObject({ name: "acc", videoCount: 2 });
+  });
+
+  test("bad id → 400, unknown → 404", async () => {
+    expect((await get("/api/accounts/Acc")).status).toBe(400);
+    expect(await (await get("/api/accounts/Acc")).json()).toEqual({ error: "bad id" });
+    expect((await get("/api/accounts/nope")).status).toBe(404);
+    expect((await get("/api/videos/acc/nope")).status).toBe(404);
+    expect((await get("/api/videos/acc/one?lang=EN")).status).toBe(400);
+  });
+
+  test("GET account and video", async () => {
+    expect((await (await get("/api/accounts/acc")).json()).videos.length).toBe(2);
+    const v = await (await get("/api/videos/acc/one")).json();
+    expect(v).toMatchObject({ slug: "one", lang: null, current: "v2" });
+    const en = await (await get("/api/videos/acc/one?lang=en")).json();
+    expect(en).toMatchObject({ lang: "en", status: "review" });
+  });
+
+  test("PATCH status rules", async () => {
+    const r = await patch("/api/videos/acc/two/status", { status: "approved" });
+    expect(r.status).toBe(409);
+    expect(await r.json()).toEqual({ error: "เตรียม publish/ กับ Claude ก่อน" });
+    const ok = await patch("/api/videos/acc/one/status", { status: "posted", posted: "2026-11-11" });
+    expect(ok.status).toBe(200);
+    expect((await (await get("/api/videos/acc/one")).json()).status).toBe("posted");
+    expect((await patch("/api/videos/acc/one/status", { status: "nope" })).status).toBe(400);
+  });
+
+  test("rejects multi-line posted", async () => {
+    const path = join(root, "accounts/acc/one/VIDEO.md");
+    const before = await readFile(path, "utf8");
+    const r = await patch("/api/videos/acc/one/status", { status: "posted", posted: "2026-11-11\nStatus: review" });
+    expect(r.status).toBe(400);
+    expect(await readFile(path, "utf8")).toBe(before);
+  });
+});

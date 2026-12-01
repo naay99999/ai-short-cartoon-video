@@ -1,0 +1,13 @@
+{
+  "kind": "pop", "about": "one big word at a time in the middle, bouncing in; every 4th word yellow or green",
+  "mode": "words", "words": 1, "max_chars": 14, "max_lines": 2,
+  "y": 960, "size": 120,
+  "fonts_th": ["Kanit Black", "Kanit Bold"],
+  "fonts_en": ["Kanit Black", "Kanit Bold"],
+  "color": "#FFFFFF", "hl": ["#FFE14D", "#4DFF88"], "hl_every": 4,
+  "stroke": 12, "stroke_color": "#000000",
+  "shadow": {"blur": 10, "alpha": 0.5, "dy": 8},
+  "box": null,
+  "upper_en": true, "strip_punct": true,
+  "anim": {"type": "pop", "frames": 5, "from": 0.6, "peak": 1.12}
+}

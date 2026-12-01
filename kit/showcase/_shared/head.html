@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style showcase</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1714; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 16 / 9)); width: auto; aspect-ratio: 9 / 16; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  STYLE SHOWCASE — one 9s story drawn in every style, so the styles compare side by side.
+//  "ปลูกเมล็ด -> ต้นไม้ใหญ่": the hero tosses a seed, rain, a sprout, a beat of silence, the tree bursts up with fruit.
+//  Shared by every piece in kit/showcase/*: the clock, the cues, the camera and the choreography helpers (SC_*).
+//  Each piece adds src/fonts.js (HAND, CX, STYLE_TH, ...) and src/scenes.js (sceneMain + ERA_BG).
+// =====================================================================
+const FPS = 24, W = 1080, H = 1920;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 9.0;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+
+const ERA_LIST = [[0, DURATION, () => sceneMain()]];
+const CUE = {
+  hop: 1.0,      // the hero hops and tosses the seed
+  land: 1.75,    // the seed lands
+  mound: 2.0,    // a little mound of soil pops up
+  cloud: 2.5,    // a rain cloud slides in
+  rain0: 3.0, rain1: 4.5,
+  sprout: 4.0,   // two leaves
+  leaves: 4.75,  // the leaves open
+  tilt: 5.0,     // the hero leans in, waiting
+  hush: 6.0,     // silence
+  grow: 6.5,     // THE PAYOFF: the tree bursts up
+  fruit: 7.0,    // fruit pops, one by one
+  cheer: 7.0,    // the hero jumps
+  cap: 7.0,      // caption "ค่อย ๆ โต"
+  title: 8.0,    // the style's name, big
+};
+const SHOTS = [['grow', 0, 0.0, DURATION, 'a seed becomes a tree']];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'morph-chain',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [], morphs: [],
+  cues: CUE,
+  acts: [
+    { name: '1 Plant', role: 'build', t0: 0.0, t1: 3.0 },
+    { name: '2 Wait',  role: 'turn',  t0: 3.0, t1: 6.5 },
+    { name: '3 Grow',  role: 'gift',  t0: 6.5, t1: 9.0 },
+  ],
+  board: [
+    { t: 1.4, title: 'the seed is tossed', sound: 'a pluck, a blip', next: 'rain' },
+    { t: 4.9, title: 'a sprout in the rain', sound: 'drops, a chime', next: 'silence' },
+    { t: 7.6, title: 'the tree with fruit', sound: 'the big hit, a chord', next: 'the title' },
+    { t: 8.7, title: 'the style name', sound: 'a chime', next: 'loops' },
+  ],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;
+
+// ---- the stage (world coords; keep content in x 60-940, y 250-1500)
+const SC = { ground: 1250, heroX: 270, seedX: 640, crownY: 640, crownR: 285, trunkW: 84 };
+const CAP_TH = 'ค่อย ๆ โต';
+
+// ---- choreography: pure functions of TT, shared by every style
+// the hero: hop + toss at CUE.hop, leans in at CUE.tilt, cheers (two jumps) at CUE.cheer
+function SC_hero() {
+  const hop = (t0, h) => { const u = (TT - t0) / 0.45; return u > 0 && u < 1 ? -h * 4 * u * (1 - u) : 0; };
+  const dy = hop(CUE.hop, 70) + hop(CUE.cheer, 130) + hop(CUE.cheer + 0.55, 90);
+  const squash = 1 + 0.12 * (Math.exp(-Math.max(0, TT - CUE.hop - 0.45) * 12) * (TT > CUE.hop + 0.45 ? 1 : 0) + Math.exp(-Math.max(0, TT - CUE.grow) * 10) * (TT > CUE.grow ? 1 : 0));
+  const lean = 0.18 * smooth(CUE.tilt, CUE.tilt + 0.6, TT) * (1 - smooth(CUE.grow, CUE.grow + 0.3, TT));
+  const mood = TT >= CUE.grow ? (TT >= CUE.cheer ? 'happy' : 'wow') : TT >= CUE.sprout && TT < CUE.sprout + 0.6 ? 'wow' : 'smile';
+  return { x: SC.heroX, y: SC.ground + dy, squash, lean, mood };
+}
+// the seed in the air: from the hero's hand to the soil
+function SC_seed() {
+  const u = seg(TT, CUE.hop + 0.2, CUE.land);
+  if (TT < CUE.hop + 0.2 || TT >= CUE.land) return null;
+  const x0 = SC.heroX + 60, y0 = SC.ground - 220, x1 = SC.seedX, y1 = SC.ground - 10;
+  return { x: lerp(x0, x1, u), y: lerp(y0, y1, u) - 260 * 4 * u * (1 - u), a: u * 9 };
+}
+const SC_mound = () => popS(CUE.mound);                              // 0..1 (overshoots)
+const SC_cloud = () => EZ.o3(seg(TT, CUE.cloud, CUE.cloud + 0.5)) * (1 - EZ.io(seg(TT, CUE.rain1 + 0.3, CUE.rain1 + 1.0)));
+// rain drops: [{x, y, k}] in world coords while it rains
+function SC_rain(n = 14) {
+  const out = []; if (TT < CUE.rain0 || TT > CUE.rain1 + 0.4) return out;
+  for (let i = 0; i < n; i++) {
+    const R = RNG('rain', i), per = 0.45, ph = R.f() * per, t = TT - CUE.rain0 + ph;
+    const k = mod(t, per) / per, cyc = Math.floor(t / per);
+    if (CUE.rain0 + cyc * per - ph > CUE.rain1) continue;
+    out.push({ x: SC.seedX - 170 + R.f() * 340, y: lerp(SC.crownY - 140, SC.ground - 10, k), k, i });
+  }
+  return out;
+}
+const SC_sprout = () => springMove(CUE.sprout, 0, 1, SPRING.playful) * (TT >= CUE.sprout ? 1 : 0);   // the sprout's height 0..1
+const SC_leaves = () => (TT < CUE.leaves ? 0 : springMove(CUE.leaves, 0, 1, SPRING.playful));
+const SC_grow = () => (TT < CUE.grow ? 0 : springMove(CUE.grow, 0, 1, SPRING.playful));              // the tree 0..1 (overshoots)
+const SC_fruit = (i) => popS(CUE.fruit + i * 0.12);
+const SC_FRUIT = [[-150, -40], [120, -110], [-40, -170], [170, 40], [-170, 90], [40, 20], [-80, 150], [110, 150]];   // around the crown centre, x crownR/250
+const SC_title = () => popS(CUE.title);
+const SC_capFrac = () => (TT < CUE.cap || TT >= CUE.title ? 0 : ev(CUE.cap, 0.4));
+// the tree's geometry at growth g: trunk top, crown centre and radius
+function SC_tree(g) {
+  const gg = Math.max(0, g);
+  const top = lerp(SC.ground, SC.crownY + 60, Math.min(gg, 1.1));
+  return { x: SC.seedX, base: SC.ground, top, cy: lerp(SC.ground - 60, SC.crownY, Math.min(gg, 1.1)), r: SC.crownR * gg, w: SC.trunkW * (0.3 + 0.7 * Math.min(gg, 1)) };
+}
+
+// ---- the camera: a slow push toward the sprout while we wait, a kick back out on the payoff
+function pieceCam(era, t) {
+  const p = [SC.seedX - 80, SC.ground - 260];
+  const inn = EZ.io(seg(t, CUE.rain0, CUE.hush)) * (1 - EZ.o3(seg(t, CUE.grow, CUE.grow + 0.5)));
+  const kick = t >= CUE.grow ? 0.05 * Math.exp(-(t - CUE.grow) * 6) : 0;
+  const z = 1 + 0.14 * inn + kick;
+  if (z === 1) return null;
+  return camOf({ z, p, to: [lerp(p[0], 470, inn), p[1]] });
+}
+// roots under the soil (a cutaway): 0..1, a little with the sprout, the rest with the tree
+const SC_roots = () => 0.3 * clamp(SC_sprout()) + 0.7 * clamp(SC_grow());
+// root paths from the seed (world coords), each drawn to subPath(P, SC_roots())
+const SC_ROOTS = [[[0, 40], [-30, 110], [-90, 170], [-180, 210]], [[0, 40], [10, 130], [-10, 230], [20, 330]], [[0, 40], [40, 100], [120, 150], [210, 170]], [[0, 40], [-20, 90], [-60, 120]], [[0, 40], [30, 160], [90, 240]]];
+const SC_rootPts = (i) => SC_ROOTS[i].map(([x, y]) => [SC.seedX + x, SC.ground + y]);
