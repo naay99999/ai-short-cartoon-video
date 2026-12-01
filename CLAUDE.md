@@ -18,8 +18,8 @@ posting plan) and `cartoon-learn` (numbers, lessons). TTS calls cost the user cr
 Package manager is **bun** (root `bun.lock`, workspaces `app/*`). Python is always `.venv/bin/python` (`$PY`).
 
 ```bash
-# setup (once): bun install; bunx playwright install chromium;
-#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt; cp .env.example .env
+# setup (once; full list in .claude/skills/cartoon-setup): bun install; bunx playwright install chromium;
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt; bash kit/tools/get_fonts.sh; cp .env.example .env
 
 $PY kit/ops/status.py --all                 # every account/video: VIDEO.md status, current version, pipeline stage
 $PY kit/ops/status.py <account>/<slug>      # ✓/✗ per stage artifact + NEXT stage file (add --json for machine output)
@@ -40,12 +40,8 @@ cd app/server && bun test test/media.test.ts       # one file;  bun test -t "ran
 cd app/web && bun test src                          # web unit tests only
 cd app/server && bun run typecheck
 cd app/web && bun run typecheck && bun run lint    # typecheck runs `tsr generate` first; lint = oxlint
-$PY kit/ops/tests/test_status.py -v                    # status.py: text output byte-identical to golden + --json
-$PY kit/tools/tests/test_subs.py -v                      # subtitles (needs kit/tools/get_fonts.sh fonts + ffmpeg)
-$PY kit/tools/tests/test_tts.py -v                       # tts.py offline (fake provider): speakers, voices.json, cache
-$PY kit/ops/tests/test_metrics.py -v                   # metrics.py: readings, benchmark, weakest part, votes
-$PY kit/ops/tests/test_plan.py -v                      # plan.py: slots, check warnings, post kit, posted, due readings, week
-$PY kit/ops/tests/test_acct_engine.py -v               # acct_engine.py: link / freeze / status of an account engine
+bun run test:kit                                   # all Python tests: kit/ops/tests + kit/tools/tests (unittest discover)
+$PY kit/ops/tests/test_plan.py -v                  # one file (each test file runs standalone; test_subs needs fonts + ffmpeg)
 $PY kit/ops/tests/test_status.py StatusText.test_text_unchanged   # one unittest (Class.method)
 ```
 `kit/ops/tests/testdata/status_golden.json` is the golden text of `status.py`; regenerate it only on purpose with
@@ -59,8 +55,10 @@ $PY kit/ops/tests/test_status.py StatusText.test_text_unchanged   # one unittest
   `work/` (phrases.json/words.json timing, PLAN.md, subs.mov), `web/` (the 3D project: `story.js` shot plan +
   copied engine) or `piece.json` + `src/` (2D), `frames/`, `music.wav`/`sfx.wav`/`mix_raw.wav`, `versions/vN.mp4`,
   `publish/` (`<slug>.mp4`, `caption.txt`, `cover.jpg`), and `lang/<xx>/` language variants with the same layout.
-- `VIDEO.md`: leading `Status:` / `Current:` / `Posted:` (+ Sponsor, Todo, `Series:` …) lines and a `## Versions` log
-  (`- vN YYYY-MM-DD  note`). `finish.sh` appends versions; the skill and the gallery set Status.
+- `VIDEO.md`: leading `Status:` / `Current:` / `Posted:` (+ Sponsor, Todo, `Series:`, `Review:` …) lines and a `## Versions` log
+  (`- vN YYYY-MM-DD  note`). `finish.sh` appends versions; the skill and the gallery set Status. Indented lines continue
+  the field above. `Review:` is the gallery's review-queue decision: `passed vN DATE` (Status stays review until
+  `cartoon-publish`) or `returned vN DATE — note` (with `Status: script`; the note is the change to make).
 - Account engine: an account with `sets/main.js` shares one 3D engine; new videos link `web/` to it
   (`kit/ops/acct_engine.py`, symlinks; `story.js` exports `SETS`), posted ones are frozen to copies, older ones are legacy copies.
 - `archive/<account>/` (optional) holds accounts set aside (same layout and git rules): not shown in the gallery or `status.py --all`; move a folder back to `accounts/` to work on it again.
@@ -68,18 +66,25 @@ $PY kit/ops/tests/test_status.py StatusText.test_text_unchanged   # one unittest
   `R=$(git rev-parse --show-toplevel)` because folders sit at different depths.
 
 ### Pipeline (`kit/`)
+`kit/tools/` is the per-video pipeline; `kit/ops/` holds the account-level scripts that only read video folders
+(`status.py`, `plan.py`, `metrics.py`, `acct_engine.py`). `kit/engine/` is the 3D renderer, `kit/animate/` the vendored
+2D engine, `kit/sound/` and `kit/subs/` the audio and subtitle libraries.
 `tts.py` (ElevenLabs/Paxa per `config.json`, writes timings; several voices per clip via `@speaker:` lines + `voices.json`) → `pauses.py` → build `web/story.js` on `kit/engine/`
 (`main.js` renderer and shader passes, `paint.js`, `roman.js` cast, `motion.js`, `warp.js` to re-drive a finished
-story with a new/translated take) → `render.mjs` (Playwright + Metal GPU, `RESUME=1`) → `mix.py` (level-locked) →
+story with a new/translated take) → `render.mjs` (Playwright; `GL=metal` default, `GL=swiftshader` for CPU; `RESUME=1`) → `mix.py` (level-locked) →
 `subs.py` (Pillow → transparent `work/subs.mov`) → `langcheck.mjs` → `finish.sh` (one loudness gain + limiter, single
 encode with subs overlay, QA, version + VIDEO.md log). 2D pieces use `kit/animate/` and `cartoon-produce/stages/5-build-2d.md`
 instead of stages 5-7. `status.py` decides the stage purely from which files exist and their mtimes; the first
 failing check is the stage.
 
+Skills and code are coupled in one place: `status.py` (`STAGES`) prints `NEXT: .claude/skills/cartoon-produce/stages/<file>`
+and `--json` returns the file name, which the gallery shows (`PipelineChecklist`). Renaming or moving a stage file
+means updating `status.py` and regenerating the golden file.
+
 ### Gallery app (`app/`)
-- `app/server` (Elysia on Bun, binds 127.0.0.1): reads the files directly; **the only pipeline coupling is
-  `kit/ops/status.py --json`**, spawned through `src/kit/run.ts` (the single place that spawns processes;
-  SIGKILL on timeout) and cached per video in `src/kit/status.ts` (in-flight dedupe, generation guard, max 4
+- `app/server` (Elysia on Bun, binds 127.0.0.1): reads the files directly; its only pipeline coupling is the
+  `kit/ops/` scripts run with `--json` (`status.py`; `plan.py`/`metrics.py` for the plan page), spawned through
+  `src/kit/run.ts` (the single place that spawns processes; SIGKILL on timeout) and cached per video in `src/kit/status.ts` (in-flight dedupe, generation guard, max 4
   parallel). `src/catalog.ts` assembles accounts/videos; `src/fs/video-md.ts` rewrites only the `Status:`/`Posted:`
   lines (atomic, keeps CRLF). `src/live/watch.ts` (recursive fs.watch on `accounts/`, 1 s debounce per video) →
   invalidates the cache → bus → SSE `/api/events`. `/media` serves only `versions/` and `publish/` (realpath

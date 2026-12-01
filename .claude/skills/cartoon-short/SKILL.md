@@ -21,12 +21,27 @@ levels, API keys and paid calls). Every `cartoon-*` skill follows it.
 | 4 publish | `cartoon-publish` | the user approves a version; "พร้อมลง", "วันนี้ลงอะไร", "วางแผน" | `publish/` kit, `Status: approved` → `posted` |
 | 5 learn | `cartoon-learn` | ~24 h / 72 h / 7 d after posting; "ดูสถิติ", "สรุปสัปดาห์" | `metrics.csv` readings, lessons in `ACCOUNT.md` / genres |
 
-Learn feeds back into ideas (the next pitch reads the lessons). Each phase skill ends by naming the next one.
+Learn feeds back into ideas (the next pitch reads the lessons). Each phase skill and each stage file ends with a `Next:` line; at the end of every phase tell the user what
+comes next and what to type (`RULES.md` → End of every phase).
 
 ## Where is a short at?
 `$PY kit/ops/status.py <account>/<slug>` prints one ✓/✗ line per stage artifact, the title for `finish.sh`, and
 `NEXT: <stage file>` (a file in `.claude/skills/cartoon-produce/stages/`). `--all` lists every account and video with
 its `VIDEO.md` status. A short with `Status: approved` or `posted` belongs to `cartoon-publish` / `cartoon-learn`.
+
+## No short named ("ทำต่อ", "วันนี้ทำอะไรดี", "มีอะไรค้าง", a new session)
+The agent does not remember earlier sessions; the files do. Build the picture before choosing:
+1. `$PY kit/ops/status.py --all`: every account and video with its `VIDEO.md` status and pipeline stage.
+2. For each account with `plan.csv`: `$PY kit/ops/plan.py due <account>` (number readings due now) and
+   `$PY kit/ops/plan.py check <account>` (empty slots, too few ready clips).
+3. No account at all → `cartoon-setup` check, then `cartoon-account`.
+
+Summarise in a short list, most urgent first, each with the skill it goes to and what to type:
+readings due (`cartoon-learn`) → today's post or approved clips not posted yet (`cartoon-publish`) → shorts waiting
+for review (`Status: review`, the user watches `versions/vN.mp4`; a `Review: passed vN` line means the user already
+passed it in the gallery → `cartoon-publish` for that version) → shorts sent back from the gallery (`Review: returned vN
+DATE — note`, `Status: script`: the note is the change to make, `cartoon-produce` change table) → unfinished shorts (`cartoon-produce` at the stage
+`status.py` names) → empty plan slots or no open ideas (`cartoon-ideas`). Recommend one and ask which to do.
 
 ## Request → skill
 
@@ -36,7 +51,8 @@ its `VIDEO.md` status. A short with `Status: approved` or `posted` belongs to `c
 | "สร้าง account", "ช่องใหม่", "เปลี่ยน niche/look/เสียงประจำช่อง", "ออกแบบตัวละครประจำช่อง" | `cartoon-account` |
 | "หาไอเดีย", "ทำคลิปอะไรดี", "เรื่องสั้นจบในตอน", "1 ep", "ทำภาค 2" | `cartoon-ideas` |
 | "เพิ่มแนว", "แนวใหม่", "ปรับสูตรการเล่า", study another channel's storytelling | `genres/README.md` here (add or edit a genre) |
-| "ทำต่อ", "ทำคลิป X ต่อ" | what `status.py` says (usually `cartoon-produce`) |
+| "ทำคลิป X ต่อ" | what `status.py <account>/<slug>` says (usually `cartoon-produce`) |
+| "ทำต่อ", "วันนี้ทำอะไรดี", "มีอะไรค้าง" (no short named) | the overview above |
 | a topic, a script, a voice file, "ทำคลิปเรื่อง X" | `cartoon-produce` (stage 1 intake) |
 | "render ใหม่", "แก้ช็อต", "แก้เสียง", "เปลี่ยนเสียง", "ใส่ซับ", "แก้เพลง", "แก้ SFX", "ทำภาษาอังกฤษ", "ให้คลิปวนลูป" | `cartoon-produce` → its change table |
 | "พร้อมลง", "อนุมัติ", "วันนี้ลงอะไร", "ลงคลิปแล้ว", "วางแผน", "แผนสัปดาห์", "คลิปพอไหม" | `cartoon-publish` |
