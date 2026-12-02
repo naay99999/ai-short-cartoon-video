@@ -11,7 +11,7 @@ First read `accounts/<account>/ideas.csv` if it exists: rows with `status` `open
 
 If the account has `metrics.csv`, read `$PY kit/ops/metrics.py compare <account>` and `metrics.py votes <account>` first (which hooks, lengths and votes worked; see `cartoon-learn`), and the `## Rules` / `## Testing` (or Notes) of `ACCOUNT.md`, and favour what retained or converted best.
 
-Pick the genre: the `Genre:` line of `ACCOUNT.md` (see `.claude/skills/cartoon-short/genres/README.md`; no line → ask once and write it). Read that genre file (`.claude/skills/cartoon-short/genres/<id>.md`): its `## Premise` says what each idea must name and its `## Lessons` what has worked. The general rules below apply to every genre; the genre file wins where it is more specific.
+Pick the genre: the `Genre:` line of `ACCOUNT.md` (see `.claude/skills/cartoon-script/genres/README.md`; no line → ask once and write it). Read that genre file (`.claude/skills/cartoon-script/genres/<id>.md`): its `## Premise` says what each idea must name, its `## Hooks` the hook options, and its `## Lessons` what has worked. The general rules below apply to every genre; the genre file wins where it is more specific.
 
 Give exactly 10 ideas in one reply, numbered, and ask the user to reply with a number (or "more"). Each idea gets what its genre's `## Premise` asks for; by default:
 - **Title** (5-8 words, curiosity-driven, e.g. "The Soldier Who Never Left").
@@ -21,12 +21,13 @@ Give exactly 10 ideas in one reply, numbered, and ask the user to reply with a n
 - **True or legend**: say plainly whether it is documented history, a disputed account or folklore.
 - **Device** (when `ACCOUNT.md` lists show devices): the one that fits the answer, and never the device of the account's last clip (its `Devices used` note / the last `done` rows of `ideas.csv`).
 
-Every idea, in any genre, also names its spine (`cartoon-produce` `stages/3-script.md` → Structure), in one line each:
-- **Hook**: the hardest line or image, for the first 3 s, and the bigger-than-its-cause consequence that follows by 10 s.
+Every idea, in any genre, also names its spine (`.claude/skills/cartoon-script/craft.md` → Structure), in one line each:
+- **Hook**: the hardest line or image, for the first 3 s, and the bigger-than-its-cause consequence that follows by 10 s,
+  with the genre's hook id it uses (`## Hooks`).
 - **Ladder**: 5+ countable rungs for the build-up (clock times, days, money, a circle closing in). An idea that cannot
   name five rungs is dropped, not pitched.
 - **Payoff**: the turn that answers the hook, and the question it opens next.
-- For a standalone (one-part) account or clip, also (`.claude/skills/cartoon-short/genres/story.md` → Standalone one-shot): the **share beat**
+- For a standalone (one-part) account or clip, also (`.claude/skills/cartoon-script/genres/story.md` → Standalone one-shot): the **share beat**
   (who the viewer would send it to), the **open-ending line**, and the **sequel premise** in one line. An idea whose
   main question cannot be answered inside one clip is dropped.
 
@@ -40,4 +41,4 @@ What makes an idea right for this format:
 
 After the user picks, save every idea to `accounts/<account>/ideas.csv` (git-tracked; columns `id,status,added,title,hook,answer,visual,device,reuse,truth,sources`): the chosen one `picked` (later `done:<slug>`), ones the user wants made later `queued`, the rest `open`, so they can be chosen later.
 
-Next: `cartoon-produce`. The picked idea is the starting point: intake (`stages/1-intake.md`) skips what the account already sets, then `stages/3-script.md`.
+Next: `cartoon-produce`. The picked idea is the starting point: intake (`stages/1-intake.md`) skips what the account already sets, then `stages/3-script.md` (the `cartoon-script` skill). To only write the script now: `cartoon-script`.

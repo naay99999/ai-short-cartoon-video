@@ -6,6 +6,9 @@ must be something only an insider would know. Studied from three reels with 42K-
 `references/scripts/`, private study: learn the moves, never reuse their lines or types) and a TikTok study of
 what-if animation (2026-11-15).
 
+Status: in use
+Source: three what-if reels (42K-270K likes) and a TikTok study (2026-11-15), plus user feedback on our own clips.
+
 ## Premise
 Pick one shape:
 | shape | formula | the comedy comes from |
@@ -14,7 +17,7 @@ Pick one shape:
 | Type takes over | ถ้าพรุ่งนี้ทั้งประเทศตื่นมาเป็น [type] 100% | everyday life rebuilt by the type's habits |
 | Type gets power | ถ้า [type] ได้เป็น [นายก / ผู้ว่า / ครูใหญ่ / CEO] | laws, ranks, budgets set by the type's values |
 | Type meets mundane | ถ้า [type สายเท่ / สายดราม่า] เจอ [แฟนนอกใจ / โดนเท / ต่อคิว] | the type's over-the-top style vs a small problem |
-| Survival | a situation + a stake + a choice | a counter that moves every step; ends on A หรือ B (the second-person horror version is its own genre: `dilemma.md`; series craft: `story.md`) |
+| Survival | a situation + a stake + a choice | a counter that moves every step; ends on A หรือ B (series craft: `story.md`) |
 
 **Type** = a group Thai viewers recognise on sight and tag friends for: a region (คนคอน, คนเหนือ), a subculture
 (วัยรุ่นทรงเอ, สายมู, สายฝอ, แก๊งแม่บ้านกรุ๊ปไลน์), a job (วินมอไซค์, เซลส์ประกัน), or an original edgy-hero archetype.
@@ -39,8 +42,20 @@ Each pitched idea names: the shape, the type or rule, the hook line, 3 insider d
 8. **CTA that extends the world:** ask viewers to add a law/item/reaction or compare themselves
    ("กฎหมายแปลกๆ อะไรอีก", "ของคุณขึ้นว่าอะไร") → "คอมเมนต์บอกกันหน่อย".
 
+## Hooks
+- `premise`: the premise sentence + "อะไรจะเกิดขึ้น" (or straight into the first event), the type or rule named and
+  shown at frame 0. (default in Beats 1)
+- `result-first`: frame 0 shows the payoff as an open loop ("วันเดียว 20,850 บาท" + "หมดตัว"), then rewinds.
+  (fixed a rejected 101 s cut, user feedback 2026-11-17, 1 clip)
+
+## Endings
+- `extend-world`: ask viewers to add a law, an item or their own reaction ("กฎหมายแปลกๆ อะไรอีก คอมเมนต์บอกกันหน่อย").
+  (default in Beats 8)
+- `punchline`: an in-world line with a double meaning, or the type's motto said dead serious, as the last line. (untested alone)
+- `vote`: survival shape, ends on A หรือ B (`story.md` Beats 7 for the decision beat). (untested here)
+
 ## Length and pace
-60-110 s, ~12-14 Thai characters/s, almost no pauses inside a beat (the account's `Pauses:` line sets the gaps).
+55-65 s, ~12-14 Thai characters/s, almost no pauses inside a beat (the account's `Pauses:` line sets the gaps).
 
 ## Checklist
 - [ ] Can a viewer name a friend who is this type (or picture their own reaction to the rule)?
@@ -68,3 +83,8 @@ Each pitched idea names: the shape, the type or rule, the hook line, 3 insider d
   was "ยาว ไม่มีแรงดึงดูด ทนดูไม่จบ". Fixed to 62 s: frame 0 shows the payoff number as an open loop ("วันเดียว
   20,850 บาท" + "หมดตัว"), then rewinds; only the 4 strongest beats kept; gaps 0.3 s; a camera kick and a big
   slam on every gag. Write what-ifs at 55-65 s, open on the result, and drop any beat that repeats an earlier one's shape.
+  (Length now in the recipe, Changelog 2026-12-02.)
+
+## Changelog
+- 2026-12-02: moved into `cartoon-script`; Status, Source, Hooks and Endings written from the existing recipe and lessons (no recipe change). The `dilemma` genre was removed from the starting set.
+- 2026-12-02: Length and pace: 60-110 s → 55-65 s (lesson 2026-11-17, user feedback on a 101 s cut). Approved by the user.

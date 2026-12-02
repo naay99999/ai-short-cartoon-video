@@ -5,6 +5,7 @@ watches for HOW, loves an underdog narrator, hates a villain who hurts the weak,
 tension, and is left on a hard cliffhanger. The picture can be simple; the narration carries everything. Plots,
 characters and lines are always our own (`RULES.md`).
 
+Status: in use
 Source: a study of a Thai TikTok storytelling channel (2026-11-17, 12 episodes in two series, each 0.4-5.1 M views,
 EP1 5.1 M / 560 k likes / 86 k shares; episodes 3.5-10 min, eight parts posted in six days; bean/stick characters on
 painted rooms).
@@ -27,7 +28,7 @@ crowd judges the hero in seconds, which hurts more than a private fight. The sys
 complaints in the bottom drawer): the hero has to win alone.
 
 ## Beats
-1. **Cold open (the hook; timing targets in `.claude/skills/cartoon-produce/stages/3-script.md` → Structure).** Default, proven on a test account:
+1. **Cold open (the hook; timing targets in `.claude/skills/cartoon-script/craft.md` → Structure).** Default, proven on a test account:
    the part's hardest line in a character's own voice (≤ 3 s), then one line with a consequence far bigger than the
    cause ("คุณพูดประโยคนี้แค่ครั้งเดียว แต่เช้าวันต่อมา คนทั้งประเทศเกลียดคุณ"), then straight into the ladder; that line
    is never repeated later. Alternative for a new series' EP1, not yet measured on our
@@ -118,6 +119,20 @@ because it was the hero's own thing inside the plot from EP1, and the sale was t
   every part, varied at its end: "ฉันจับได้คาหนังคาเขา ว่าหัวหน้าแอบขโมยข้าวกล่องฉัน แต่คนที่ [โดนเรียก / ต้องลาออก]
   ดันเป็นฉันค่ะ" (≤ 8 s): a new viewer gets the whole series in one line.
 
+## Hooks
+- `own-voice`: the part's hardest line in a character's own voice (≤ 3 s), then a consequence far bigger than its
+  cause. (default; the best-retaining part on a test account, 1 clip, benchmark; did not hold when the viewer did
+  not know the shouting villain yet, 2 clips 2026-11-25)
+- `promised-reversal`: show the ending, then rewind (Beats 1, steps 1-4). (untested on our channels)
+- `payoff-picture`: frame 0 = the payoff picture, one narrator line saying it, then "สิบนาทีก่อนหน้านั้น". (next to
+  measure, Lessons 2026-11-25)
+- `premise-line`: the series' premise sentence opening every part, varied at its end (Selling inside a series). (other channel only)
+
+## Endings
+- `cliffhanger`: stop mid-action on a sound, a knock, an arrival, or what the hero does not know yet (Beats 6).
+- `vote`: the decision beat, two one-word options, ~10-15 s after the cliff line (Beats 7).
+- `open-ending`: standalone: the story is finished, one line opens a bigger question for a part 2 (Standalone one-shot 5).
+
 ## Length and pace
 2-10 min a part is fine when every ≤ 8 s brings something new and every 15-20 s a kicker (Instagram: keep a part
 under 3:00). Burned subtitles on. Release:
@@ -140,7 +155,7 @@ series tag and a character tag.
       a share beat + a tag-a-friend caption; a `Sequel:` line in `SCRIPT.md`; no "EP1" anywhere.
 - [ ] Sponsored series: the product is the hero's own and plays a part in the plot before it is named (Selling
       inside a series); the name, label facts and the ask come once, in the part where the story makes it the answer.
-- [ ] The retention map (`3-script.md`) has no beat without an open question.
+- [ ] The retention map (`craft.md` → Show the script) has no beat without an open question.
 
 ## Mistakes
 | mistake | fix |
@@ -155,13 +170,13 @@ series tag and a character tag.
   cliffhangers held 0.4-5.1 M views per part at 3.5-10 min; EP1 had the most, later parts 1.2-2.9 M.
 - 2026-11-17 (another channel, 40 clips): its 3-8 part horror series (85-100 s parts) got 0.8-14 K, its standalone
   one-offs 0.3-3.4 M. On a new channel a series needs a hit first: start with standalone clips (or a strong EP1 that
-  works alone), and turn what takes off into parts. See `dilemma.md`.
+  works alone), and turn what takes off into parts.
 - 2026-11-17 (another channel, 7 days): a one-word vote ("คอมเมนต์คำเดียว ผม หรือ พุง") drew 1.3-7.5 K comments a
   clip. If a part ends on a choice, make it two one-word options and have the next part say what the comments chose.
 - 2026-11-23 (1 clip, Instagram, a benchmark not a law): the best-retaining part on a test account. Shape: the shout as cold open → "พูดแค่ครั้งเดียว แต่คนทั้งประเทศ
   เกลียดคุณ" → a clock ladder (ตีหนึ่ง to บ่ายโมงห้าสิบเก้า) with a kicker ending nearly every beat, a widening circle
   against the hero, "คืนสุดท้ายที่ชีวิตคุณยังปกติ" at 39 s, a deadline (บ่ายสอง), the villain's own line as the turn,
-  a one-word vote at once. Written into `.claude/skills/cartoon-produce/stages/3-script.md` → Structure.
+  a one-word vote at once. Written into `.claude/skills/cartoon-script/craft.md` → Structure.
 - 2026-11-25 (test account, Instagram): a two-part lottery story held clearly below that benchmark, EP1 worst at
   10 s. Both opened on the villain shouting at คุณ (a stranger's abstract claim, "เงินของตระกูล"),
   then EP1 spent 5-17 s on narrated facts and a rewind: the big 10 s drop. EP2 cut to a dialogue face-off at 12 s and
@@ -173,3 +188,6 @@ series tag and a character tag.
   ledger, HR email, CCTV frame, receipt, label); short key-phrase subtitles; every part ends on the decision beat
   (Beats 7) with a 2-option card. The parts where the can is only a prop did best; the part that named and sold it
   did least (ages not matched; EP4 was under a day old).
+
+## Changelog
+- 2026-12-02: moved into `cartoon-script`; Status, Hooks and Endings written from the existing recipe and lessons (no recipe change).
