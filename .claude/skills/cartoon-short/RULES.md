@@ -13,10 +13,10 @@ kit/sound/         sound kit: audio_template.py (every new audio.py), music.py (
                  library: ElevenLabs/Freesound/own files), music_ai.py (Eleven Music), stingers.py (FluidSynth cartoon cues), get_soundpacks.sh (Kenney CC0),
                  soundkit.py (sfx, fx, place), synth.py
 sounds/            the shared SFX library (sounds/sfx/<name>/takes + meta.json, git-tracked; empty in a fresh clone, see sounds/README.md); accounts/<account>/sounds/ overrides
-.claude/skills/   cartoon-short (router, this RULES.md, genres/), cartoon-setup, cartoon-account, cartoon-ideas,
+.claude/skills/   cartoon-short (router, this RULES.md), cartoon-setup, cartoon-account, cartoon-ideas, cartoon-script,
                  cartoon-produce (stages/), cartoon-publish, cartoon-learn
-.claude/skills/cartoon-short/genres/  script genres: README.md (index, how to add one, learning loop), knowledge.md,
-                 whatif.md, story.md, dilemma.md, challenge.md; ACCOUNT.md `Genre:` picks one
+.claude/skills/cartoon-script/genres/  script genres (recipes): README.md (index, adding and changing one, learning loop),
+                 _template.md, knowledge.md, story.md, whatif.md; ACCOUNT.md `Genre:` picks one
 kit/example/sugar-gate/  a finished multi-set Thai short to borrow sets, cast and cameras from
 kit/tools/         pipeline: setup.sh tts.py pauses.py timing.py render.mjs sheet.py mix.py finish.sh animate_voice.py subs.py get_fonts.sh
 kit/ops/           account work: status.py (stage of a video) plan.py (posting plan) metrics.py (numbers) acct_engine.py (shared engine)

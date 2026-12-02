@@ -9,7 +9,9 @@ idea → script → TTS voice → picture (three.js in headless Chromium, or a 2
 
 **Making or changing a short always goes through the project skills** in `.claude/skills/`, one per phase:
 `cartoon-short` (router; `RULES.md` = content rules: originality, sponsors, Thai-only on-screen text, audio levels,
-never re-timing the voice; `genres/` = script genres), `cartoon-setup`, `cartoon-account`, `cartoon-ideas`,
+never re-timing the voice), `cartoon-setup`, `cartoon-account`, `cartoon-ideas`, `cartoon-script` (writes and revises
+scripts, also on a reference clip's shape; owns `genres/` = script recipes, whose recipe sections change only with the
+user's yes, logged in each genre's `## Changelog`; `SCRIPT.md` records `Genre:`/`Hook:`/`Ending:` for `cartoon-learn`),
 `cartoon-produce` (intake → script → voice → picture → sound → render, one `stages/*.md` file at a time, plus a change
 table that maps "render ใหม่", "แก้เสียง", "ใส่ซับ" to the stage to start from), `cartoon-publish` (publish kit,
 posting plan) and `cartoon-learn` (numbers, lessons). TTS calls cost the user credits: one take per approved script.
@@ -89,6 +91,9 @@ means updating `status.py` and regenerating the golden file.
   lines (atomic, keeps CRLF). `src/live/watch.ts` (recursive fs.watch on `accounts/`, 1 s debounce per video) →
   invalidates the cache → bus → SSE `/api/events`. `/media` serves only `versions/` and `publish/` (realpath
   containment, Range). Status rules live in `src/status-rules.ts` (approved needs `publish/<slug>.mp4`). `publish/comments.json` holds the pinned-comment options (`src/fs/comments.ts`); the post tab picks one and `PUT /api/videos/:a/:s/comment` saves it as `chosen`. `Series:` in VIDEO.md groups the parts of one story on the account page (`web/src/lib/series.ts`).
+- Docs page `/docs` (คู่มือ): every workflow in short Thai with prompts to copy, the look gallery and the genres. Its content
+  is `web/src/lib/docs.ts`; keep it in step with the skills and README when a phase, trigger phrase, 2D style or genre
+  changes. Look images come from `GET /api/samples/3d|2d/<name>` (`kit/example/<name>/stills.jpg`, `kit/animate/styles/<name>/sample.png`).
 - Plan page `/<account>/plan` (accounts with a `Plan:` line): calendar (drag a slot to move it; `plan.py move --swap`),
   pipeline board, engagement table, week review. Server `src/kit/plan.ts` + `routes/plan.ts` only run `plan.py` /
   `metrics.py --json` through the runner; `plan.csv`/`metrics.csv` changes (also their `.tmp` renames) emit `account.changed`.

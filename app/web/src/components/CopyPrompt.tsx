@@ -6,7 +6,10 @@ import { Button } from "@/components/ui/button";
 export function CopyPrompt({ text }: { text: string }) {
   return (
     <div className="flex items-center gap-2 rounded-md border bg-card py-1.5 pl-3 pr-1.5">
-      <span className="min-w-0 flex-1 text-[15px] [overflow-wrap:anywhere]">{text}</span>
+      <span className="min-w-0 flex-1 text-[15px] [overflow-wrap:anywhere]">
+        {/* [placeholders] are for the user to fill in after pasting */}
+        {text.split(/(\[[^\]]+\])/).map((part, i) => (i % 2 ? <span key={i} className="text-muted-foreground">{part}</span> : part))}
+      </span>
       <Button
         size="sm"
         variant="ghost"

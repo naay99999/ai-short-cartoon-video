@@ -4,6 +4,9 @@ One everyday question, shown and answered in 20-40 s. It spreads when the questi
 daily life, the answer is something the viewer can see (not just hear), and the ending gives a reason to replay or
 comment. Facts are real and sourced. An episode shape with a recurring host (a prop, show devices) is this genre too.
 
+Status: in use
+Source: a test account's own clips and analytics (2026-11, 7 clips).
+
 ## Premise
 Each idea names: the everyday object or moment, the hook question, the one-line answer, the twist that reframes the
 hook, how it will be **shown** (the account's device, if any), and the closing question. Fact-check before pitching.
@@ -22,6 +25,18 @@ two things compared with an abstract answer, answers that are mostly numbers or 
 5. **Twist / payoff**: short, ironic, reframes the hook.
 6. **Closer**: a question the viewer answers in a second about their OWN habit, ideally a number ("หักนิ้ววันละกี่ครั้ง"),
    or a try-it-yourself line. Then the loop back to frame 0 if the account loops.
+
+## Hooks
+- `own-experience`: the viewer's own experience with a feeling in it, as a question ("ทำไมหักนิ้วแล้วมีเสียง").
+  (default; best at 3 s on the test account, 7 clips, hunch)
+- `animal-motion`: an animal doing something surprising, shown at frame 0. (second best, 7 clips, hunch)
+- `paradox`: an absurd fact stated flat, with a villain or a paradox in it. (untested)
+
+## Endings
+- `habit-number`: a question the viewer answers with a number from their own day ("หักนิ้ววันละกี่ครั้ง").
+  (default; drew many comments, 1 clip, hunch)
+- `try-it`: a try-it-yourself line. (untested)
+- `loop`: the last line hands back to the first (accounts with `Loop:`). (untested)
 
 ## Length and pace
 20-40 s (best results 30-35 s). Thai about 9-10 characters/s. A ~1.2 s pause after an opening question, ~0.8 s between
@@ -48,3 +63,6 @@ sections (`pauses.py`).
 - 2026-11-16 (7 clips): best hooks = own experience with a feeling, then an animal in motion; mid-clip
   drops land on numbers and invisible things.
 - 2026-11-16 (1 clip): a number question about a daily habit drew many comments; knowledge questions drew almost none.
+
+## Changelog
+- 2026-12-02: moved into `cartoon-script`; Status, Source, Hooks and Endings written from the existing recipe and lessons (no recipe change).

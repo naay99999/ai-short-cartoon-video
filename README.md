@@ -74,8 +74,9 @@ to `CLAUDE.md` and the same skills (`.agents/skills` is a symlink to `.claude/sk
 | 1 | `cartoon-account` | creates a channel: niche, genre, look (3D or a 2D style), voice, subtitles, music, hashtags, recurring characters, posting plan → `accounts/<account>/ACCOUNT.md` | "Create a new account for a Thai science-facts channel" |
 | 2 | `cartoon-ideas` | pitches 10 fact-checked ideas in the account's genre → `ideas.csv` | "Give me ideas for the next clip" |
 | 3 | `cartoon-produce` | intake → script → **you approve the script** → voice → picture → music and SFX → render → `versions/vN.mp4` | "Make idea 3", "Make a 30 s short about the man who sold the Eiffel Tower" |
+| (3) | `cartoon-script` | the script stage of `cartoon-produce`, also on its own: write scripts ahead, rewrite one, write on the shape of a reference clip you like, add or change a genre (script recipe) | "Write 3 scripts for later", "Write it like this clip", "Add a ranking genre" |
 | 4 | `cartoon-publish` | after you approve a version: `publish/` kit (mp4, caption, cover, pinned-comment options), posting calendar, marks a clip as posted | "Approve v2 for posting", "What do I post today?" |
-| 5 | `cartoon-learn` | reads platform numbers from your screenshots into `metrics.csv`, compares clips, writes lessons back into the account and genre files | "Here are the 24 h insights for clip X", "Weekly review" |
+| 5 | `cartoon-learn` | reads platform numbers from your screenshots into `metrics.csv`, compares clips (also by genre, hook and ending), writes lessons into the account and genre files, and proposes genre recipe changes for you to approve | "Here are the 24 h insights for clip X", "Weekly review" |
 
 The router skill `cartoon-short` picks the phase from the request, so you can also just say what you want. Requests
 work in English or Thai (e.g. "สร้าง account ใหม่", "หาไอเดียคลิปถัดไป", "ทำคลิปการ์ตูน short ภาษาไทย 30 วิ").
@@ -115,7 +116,7 @@ flowchart TD
     I["cartoon-ideas<br/>10 ideas → ideas.csv"] -->|user picks one| P
     subgraph P["cartoon-produce"]
       direction TB
-      P1["1 intake<br/>language, look, voice, subs, length"] --> P3["3 script<br/>SCRIPT.md"]
+      P1["1 intake<br/>language, look, voice, subs, length"] --> P3["3 script (cartoon-script)<br/>SCRIPT.md + genre, hook, ending"]
       P3 -->|"user approves<br/>(only stop)"| P4["4 voice<br/>voice.mp3 + timings (paid TTS)"]
       P4 --> P5["5 build<br/>3D web/story.js or 2D piece"]
       P5 --> P6["6 sound<br/>music.wav, sfx.wav, mix"]
@@ -124,6 +125,8 @@ flowchart TD
     P -->|user approves a version| U["cartoon-publish<br/>publish/ kit, plan.csv, Status: posted"]
     U -->|"24 h, 72 h, 7 d after posting"| L["cartoon-learn<br/>metrics.csv, lessons"]
     L -->|lessons shape the next pitch| I
+    L -->|"recipe changes<br/>(you approve each)"| G["cartoon-script genres/<br/>script recipes"]
+    G --> P3
 ```
 Rules for every hand-off:
 - No account yet → `cartoon-account` runs first, then the skill that was asked for continues.
@@ -154,7 +157,10 @@ Rules for every hand-off:
 ```
 .claude/skills/
   cartoon-short/     SKILL.md (router), RULES.md (shared rules: originality, sponsors, on-screen text, audio levels,
-                     paid calls), genres/ (how each kind of clip is pitched and written, plus learned lessons)
+                     paid calls)
+  cartoon-script/    SKILL.md (modes), write.md, revise.md, reference.md, craft.md (pace, read-back, retention map),
+                     genres/ (script recipes: how each kind of clip is pitched and written, its hook and ending
+                     options, lessons and changelog; _template.md for a new one)
   cartoon-setup/     SKILL.md
   cartoon-account/   SKILL.md
   cartoon-ideas/     SKILL.md
@@ -167,13 +173,17 @@ Rules for every hand-off:
   phrases (English and Thai) in it.
 - Edit skills only in `.claude/skills/` (`.agents/skills` is a link to it). Project facts and conventions belong in
   `CLAUDE.md`; `AGENTS.md` only adds what other agents need.
-- New kind of clip (ranking, news, comparison, ...): follow `cartoon-short/genres/README.md` → "Adding a genre", then
+- New kind of clip (ranking, news, comparison, ...): ask the agent ("เพิ่มแนวจัดอันดับ") or follow
+  `cartoon-script/genres/README.md` → "Adding a genre" (from reference clips or a description, `Status: testing`), then
   set `Genre:` in the accounts that use it.
 - A stage file in `cartoon-produce/stages/` is renamed or added: update `STAGES` and the stage names in
   `kit/ops/status.py`, then `.venv/bin/python kit/ops/tests/test_status.py --write-golden` (the golden text is what
   the skills and the gallery read).
 - Lessons learned from posted clips are written by `cartoon-learn` into the genre file (`## Lessons`) or the
-  account's `ACCOUNT.md` (`## Rules` / `## Testing`), so the next pitch uses them.
+  account's `ACCOUNT.md` (`## Rules` / `## Testing`), so the next pitch and script use them. Every script records its
+  genre, hook and ending (`SCRIPT.md`), so clips can be compared by recipe. A change to the recipe itself (Beats,
+  Hooks, Length, Checklist, Status) is always proposed first and made only after you say yes; it is logged in the
+  genre's `## Changelog`.
 
 ## Gallery UI
 A local web app over `accounts/`: every account, its videos with status and pipeline stage, versions, caption and
@@ -191,7 +201,7 @@ shadcn/ui + TanStack Router/Query with a typed Eden client. It binds to `127.0.0
 | Path | What it is |
 |---|---|
 | `AGENTS.md`, `.agents/skills` | For AI agents other than Claude Code: `AGENTS.md` points to `CLAUDE.md`; `.agents/skills` links to `.claude/skills` |
-| `.claude/skills/` | Phase skills: `cartoon-short` (router, `RULES.md`, `genres/`), `cartoon-setup`, `cartoon-account`, `cartoon-ideas`, `cartoon-produce` (`stages/`), `cartoon-publish`, `cartoon-learn` |
+| `.claude/skills/` | Phase skills: `cartoon-short` (router, `RULES.md`), `cartoon-setup`, `cartoon-account`, `cartoon-ideas`, `cartoon-script` (`genres/`), `cartoon-produce` (`stages/`), `cartoon-publish`, `cartoon-learn` |
 | `kit/` | Engine, vendored libraries, worked example, tools (see `kit/README.md`) |
 | `app/server`, `app/web` | Gallery UI (Elysia API + React app) over `accounts/` |
 | `accounts/<account>/ACCOUNT.md` | One folder per social account: niche, look, voice, subs, hashtags (tracked) |

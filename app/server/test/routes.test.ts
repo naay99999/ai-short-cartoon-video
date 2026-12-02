@@ -17,6 +17,18 @@ const patch = (p: string, body: unknown) =>
   app.handle(new Request(`http://localhost${p}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
 
 describe("routes", () => {
+  test("GET /api/samples serves a tracked look sample, rejects other paths", async () => {
+    const { mkdir, writeFile } = await import("node:fs/promises");
+    await mkdir(join(root, "kit/animate/styles/flat"), { recursive: true });
+    await writeFile(join(root, "kit/animate/styles/flat/sample.png"), "png");
+    const r = await get("/api/samples/2d/flat");
+    expect(r.status).toBe(200);
+    expect(await r.text()).toBe("png");
+    expect((await get("/api/samples/3d/flat")).status).toBe(404);
+    expect((await get("/api/samples/2d/..%2Fx")).status).toBe(400);
+    expect((await get("/api/samples/4d/flat")).status).toBe(400);
+  });
+
   test("GET /api/accounts", async () => {
     const r = await get("/api/accounts");
     expect(r.status).toBe(200);

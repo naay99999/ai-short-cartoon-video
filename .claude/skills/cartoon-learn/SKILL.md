@@ -1,6 +1,6 @@
 ---
 name: cartoon-learn
-description: Use after a cartoon short from this repo is posted, to record and read its numbers (Instagram, TikTok, Facebook, YouTube insights from the user's screenshots, comment votes), compare clips against the account's benchmark, review a week, and write lessons into ACCOUNT.md and the genre files. Triggers include "ดูสถิติ", "วิเคราะห์คลิป X", "คลิปไหนได้ผลดี", "ยอดวิว", "สรุปสัปดาห์", "weekly review", "อ่านตัวเลข".
+description: Use after a cartoon short from this repo is posted, to record and read its numbers (Instagram, TikTok, Facebook, YouTube insights from the user's screenshots, comment votes), compare clips against the account's benchmark and against each other by script recipe (genre, hook, ending), review a week, write lessons into ACCOUNT.md and the genre files, and propose genre recipe changes for the user to approve. Triggers include "ดูสถิติ", "วิเคราะห์คลิป X", "คลิปไหนได้ผลดี", "ยอดวิว", "สรุปสัปดาห์", "weekly review", "อ่านตัวเลข".
 ---
 
 # Cartoon short: learn from the numbers
@@ -34,25 +34,35 @@ Readings: at ~24 h, ~72 h and ~7 d after posting; retention is noisy before 24 h
    hook 3-10 s or ladder 10 s-1 m) and `metrics.py votes <account>` (each part's options, counts, the winner the next
    part followed; `!!` when the next part did not follow the comments). Map the weakest part onto `work/phrases.json`
    and the shot in `work/PLAN.md`.
-   - **Read drops by part** (`cartoon-produce` `stages/3-script.md` → Structure): at 3 s = the first line/picture, 3-10 s = the hook's
+   - **Read drops by part** (`.claude/skills/cartoon-script/craft.md` → Structure): at 3 s = the first line/picture, 3-10 s = the hook's
      consequence, 10 s-1 m = the ladder's pace, the end = the payoff. Compare with the account's benchmark (a
      `Benchmark:` note in `ACCOUNT.md`, e.g. `Benchmark: <slug> ig`: that clip's latest reading is the yardstick)
      and name the weakest part, not only the weakest phrase.
-   - Look for patterns across clips (hook type, length, topic, music style), not single clips.
+   - Look for patterns across clips, not single clips. Group the clips by their script fingerprint (the leading
+     `Genre:` / `Hook:` / `Ending:` / `Target:` / `Shape:` lines of each `SCRIPT.md`) and compare within one genre:
+     hook ids at 3 s and 10 s, ending ids by comments and votes per 1 000 views, length by average watch %. Also
+     topic and music style. A clip without a fingerprint (older scripts): infer the hook and ending from its
+     narration and say so.
 5. Write 2-5 dated, concrete lessons. About the kind of clip (hook, length, ending, pacing) → the genre's `## Lessons`
-   in `.claude/skills/cartoon-short/genres/<id>.md` (see `.claude/skills/cartoon-short/genres/README.md` → Learning loop); about this account only →
+   in `.claude/skills/cartoon-script/genres/<id>.md`, naming the hook or ending ids it is about (see
+   `.claude/skills/cartoon-script/genres/README.md` → Learning loop); about this account only →
    `accounts/<account>/ACCOUNT.md`: `## Rules` when proven (several clips agree), `## Testing` when one clip or a
    hunch, with what will prove or kill it (accounts without those sections: `## Notes`), e.g.
    `2026-11-20: question hooks keep 3 s retention 85 % vs 62 % for statement hooks (<slug-a> vs <slug-b>)`. No secrets.
    Say how sure it is (few clips = a hunch).
-6. Offer to apply a lesson to the next idea (`cartoon-ideas`) or to fix the weakest phrase of this clip (`cartoon-produce`
-   stage 4 costs credits: confirm first).
+6. **Propose recipe changes, never apply them alone.** When a genre's lessons now point the same way (3 or more clips
+   agree, none against) or the user's feedback says a recipe line is wrong, propose the change as in
+   `.claude/skills/cartoon-script/genres/README.md` → Changing a genre: one change per question, before → after, the
+   evidence and how sure. Apply only what the user says yes to, with a `## Changelog` line. Same for a genre's
+   `Status:` (testing → in use → dropped).
+7. Offer to apply a lesson to the next idea (`cartoon-ideas`) or to fix the weakest phrase of this clip (`cartoon-script`
+   `revise.md`; a new voice take costs credits: confirm first).
 
 ## Week review ("สรุปสัปดาห์")
 1. `$PY kit/ops/plan.py week <account> --last` (done vs plan, ER per clip, what each slot's `test` was meant to show)
    and `$PY kit/ops/metrics.py compare <account>`.
 2. Name the best and the lowest clip by ER and retention, and what each `test` showed (or that it needs more clips).
-3. Lessons as in step 5 above. Then offer next week's slots (`cartoon-publish` → plan) and ideas that use the
+3. Lessons and proposals as in steps 5-6 above. Then offer next week's slots (`cartoon-publish` → plan) and ideas that use the
    lessons (`cartoon-ideas`).
 
-Next: `cartoon-ideas` (the next pitch reads these lessons).
+Next: `cartoon-ideas` (the next pitch reads these lessons) or `cartoon-script` (the next script does).

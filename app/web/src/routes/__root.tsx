@@ -1,6 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { CalendarDaysIcon, InboxIcon } from "lucide-react";
+import { BookOpenIcon, CalendarDaysIcon, InboxIcon } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 import { useAccounts } from "@/lib/api";
 import { useLive } from "@/lib/live";
@@ -35,6 +35,10 @@ function Sidebar({ live }: { live: "online" | "offline" }) {
               {reviewCount}
             </span>
           )}
+        </Link>
+        <Link to="/docs" className={`${navItem} -mt-5`} activeProps={{ className: navActive }}>
+          <BookOpenIcon className="size-4 opacity-70" aria-hidden />
+          คู่มือ
         </Link>
 
         <div className="space-y-1">

@@ -1,6 +1,6 @@
 ---
 name: cartoon-short
-description: Use first for any work on vertical animated cartoon shorts in this repo (Thai or English; 3D toon or a 2D style), when the user's request does not clearly belong to one phase, or to continue a short ("ทำคลิป X ต่อ", "ทำต่อ", "ทำ short", "ทำคลิปการ์ตูน", "make a short about ..."). Routes to the phase skills cartoon-setup, cartoon-account, cartoon-ideas, cartoon-produce, cartoon-publish and cartoon-learn, and holds the shared rules (RULES.md) and script genres (genres/).
+description: Use first for any work on vertical animated cartoon shorts in this repo (Thai or English; 3D toon or a 2D style), when the user's request does not clearly belong to one phase, or to continue a short ("ทำคลิป X ต่อ", "ทำต่อ", "ทำ short", "ทำคลิปการ์ตูน", "make a short about ..."). Routes to the phase skills cartoon-setup, cartoon-account, cartoon-ideas, cartoon-script, cartoon-produce, cartoon-publish and cartoon-learn, and holds the shared rules (RULES.md).
 ---
 
 # Cartoon short: the router
@@ -18,10 +18,11 @@ levels, API keys and paid calls). Every `cartoon-*` skill follows it.
 | 1 account | `cartoon-account` | no account yet, a new channel, or changing an account's niche, look, voice, cast or plan | `accounts/<account>/ACCOUNT.md` (+ `cast/`, `Plan:`) |
 | 2 ideas | `cartoon-ideas` | "หาไอเดีย", "ทำคลิปอะไรดี", the user has no topic | the user picks one idea → `ideas.csv` |
 | 3 produce | `cartoon-produce` | a picked idea, a topic, a script or a voice file; any change to a short | `versions/vN.mp4`, `Status: review` |
+| (3) script | `cartoon-script` | called by produce for its script stage; on its own: write or fix a script, write scripts ahead, a reference clip's shape, add or change a genre | `SCRIPT.md` approved; `genres/` |
 | 4 publish | `cartoon-publish` | the user approves a version; "พร้อมลง", "วันนี้ลงอะไร", "วางแผน" | `publish/` kit, `Status: approved` → `posted` |
-| 5 learn | `cartoon-learn` | ~24 h / 72 h / 7 d after posting; "ดูสถิติ", "สรุปสัปดาห์" | `metrics.csv` readings, lessons in `ACCOUNT.md` / genres |
+| 5 learn | `cartoon-learn` | ~24 h / 72 h / 7 d after posting; "ดูสถิติ", "สรุปสัปดาห์" | `metrics.csv` readings, lessons in `ACCOUNT.md` / genres, proposed genre changes |
 
-Learn feeds back into ideas (the next pitch reads the lessons). Each phase skill and each stage file ends with a `Next:` line; at the end of every phase tell the user what
+Learn feeds back into ideas and scripts (the next pitch and the next script read the lessons; recipe changes need the user's yes). Each phase skill and each stage file ends with a `Next:` line; at the end of every phase tell the user what
 comes next and what to type (`RULES.md` → End of every phase).
 
 ## Where is a short at?
@@ -50,7 +51,8 @@ DATE — note`, `Status: script`: the note is the change to make, `cartoon-produ
 | "ติดตั้ง", setup, a tool fails | `cartoon-setup` |
 | "สร้าง account", "ช่องใหม่", "เปลี่ยน niche/look/เสียงประจำช่อง", "ออกแบบตัวละครประจำช่อง" | `cartoon-account` |
 | "หาไอเดีย", "ทำคลิปอะไรดี", "เรื่องสั้นจบในตอน", "1 ep", "ทำภาค 2" | `cartoon-ideas` |
-| "เพิ่มแนว", "แนวใหม่", "ปรับสูตรการเล่า", study another channel's storytelling | `genres/README.md` here (add or edit a genre) |
+| "เขียนบท", "แก้บท", "เขียนบทแบบคลิปนี้", "เขียนบทเก็บไว้" | `cartoon-script` |
+| "เพิ่มแนว", "แนวใหม่", "ปรับสูตรการเล่า", study another channel's storytelling | `cartoon-script` → `genres/README.md` (add or change a genre) |
 | "ทำคลิป X ต่อ" | what `status.py <account>/<slug>` says (usually `cartoon-produce`) |
 | "ทำต่อ", "วันนี้ทำอะไรดี", "มีอะไรค้าง" (no short named) | the overview above |
 | a topic, a script, a voice file, "ทำคลิปเรื่อง X" | `cartoon-produce` (stage 1 intake) |

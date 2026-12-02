@@ -12,9 +12,10 @@ taught (`cartoon-learn`). Existing accounts: `ls accounts/`, `$PY kit/ops/status
 
 ## 1. Ask (one AskUserQuestion batch, skip what the user already said)
 - **Niche and audience**: what the channel is about, who watches, platforms (TikTok / Reels / Shorts / Facebook).
-- **Genre**: one or more from `.claude/skills/cartoon-short/genres/README.md` (knowledge, whatif, story, dilemma,
-  challenge). Read the table to the user in one line each; a new kind of clip → add a genre first (that README →
-  Adding a genre). New channels: standalone clips before series (`genres/story.md` → Lessons).
+- **Genre**: one or more from `.claude/skills/cartoon-script/genres/README.md` (knowledge, story, whatif, and any the
+  user added). Read the table to the user in one line each; a new kind of clip → add a genre first (`cartoon-script`,
+  that README → Adding a genre). New channels: standalone clips before series (`genres/story.md` → Lessons).
+  Write the bare id (`Genre: story`); skills find `genres/<id>.md` themselves.
 - **Language**: Thai or English (variants in other languages are made per video later).
 - **Look**: 3D toon (default) or a 2D style. Show them before asking: the 2D gallery
   `node kit/animate/tools/gallery.mjs <scratchpad>/styles.png` (one frame per style; look at it with the user), and
