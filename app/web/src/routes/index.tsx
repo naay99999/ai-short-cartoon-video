@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { ErrorBox } from "@/components/ErrorBox";
 import { ReviewPane } from "@/components/today/ReviewPane";
@@ -140,7 +140,12 @@ function FirstRun() {
         แต่ละช่องคือโฟลเดอร์ใน <code className="rounded bg-muted px-1 text-[13px]">accounts/</code> เปิด agent ที่ root ของ repo แล้วพิมพ์:
       </p>
       <p className="rounded-md border bg-background px-3 py-2 text-[15px]">สร้าง account ใหม่สำหรับช่อง…</p>
-      <p className="text-[13px] text-muted-foreground">หน้านี้จะอัปเดตเองเมื่อมีไฟล์ใหม่</p>
+      <p className="text-[13px] text-muted-foreground">
+        หน้านี้จะอัปเดตเองเมื่อมีไฟล์ใหม่ ·{" "}
+        <Link to="/docs" className="underline decoration-border underline-offset-4 hover:decoration-foreground">
+          อ่านคู่มือการใช้งาน
+        </Link>
+      </p>
     </div>
   );
 }

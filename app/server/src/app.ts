@@ -9,6 +9,7 @@ import { accountRoutes } from "./routes/accounts";
 import { eventRoutes } from "./routes/events";
 import { mediaRoutes } from "./routes/media";
 import { planRoutes } from "./routes/plan";
+import { sampleRoutes } from "./routes/samples";
 import { staticRoutes } from "./routes/static";
 import { videoRoutes } from "./routes/videos";
 
@@ -49,6 +50,7 @@ export function createApp(opts: AppOptions) {
     .use(videoRoutes(catalog, opts.root, runner))
     .use(planRoutes(opts.root, createPlanService(opts.root, runner)))
     .use(mediaRoutes(opts.root))
+    .use(sampleRoutes(opts.root))
     .use(eventRoutes(bus));
   if (opts.staticDir) app.use(staticRoutes(opts.staticDir));
   return Object.assign(app, { stopWatch: watcher ? () => watcher.close() : undefined });
