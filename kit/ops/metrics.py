@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Post numbers for Instagram / TikTok / Facebook (and YouTube by hand) and the comment votes of each part.
 
-Data: accounts/<account>/metrics.csv (git-tracked). One row = one reading of one video on one platform at one time.
+Data: accounts/<account>/metrics.csv (local only, never in git). One row = one reading of one video on one platform at one time.
 Vote options and the winner live in the video's VIDEO.md:
     Vote: ไล่ / ทน              the two one-word options the part ends on (option A / option B)
     Vote won: ไล่ -> story-ep2   the option the next part followed, and that part's slug

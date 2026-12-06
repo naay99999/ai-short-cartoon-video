@@ -39,6 +39,6 @@ What makes an idea right for this format:
 - Verify the key facts of anything presented as true with a web search before offering it. Don't present a viral legend as fact; frame it as "legend says".
 - No real living people as the butt of a joke, nothing graphic and nothing political.
 
-After the user picks, save every idea to `accounts/<account>/ideas.csv` (git-tracked; columns `id,status,added,title,hook,answer,visual,device,reuse,truth,sources`): the chosen one `picked` (later `done:<slug>`), ones the user wants made later `queued`, the rest `open`, so they can be chosen later.
+After the user picks, save every idea to `accounts/<account>/ideas.csv` (local only, never in git; columns `id,status,added,title,hook,answer,visual,device,reuse,truth,sources`): the chosen one `picked` (later `done:<slug>`), ones the user wants made later `queued`, the rest `open`, so they can be chosen later.
 
 Next: `cartoon-produce`. The picked idea is the starting point: intake (`stages/1-intake.md`) skips what the account already sets, then `stages/3-script.md` (the `cartoon-script` skill). To only write the script now: `cartoon-script`.

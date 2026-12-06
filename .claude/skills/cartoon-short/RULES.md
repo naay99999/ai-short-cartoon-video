@@ -24,12 +24,12 @@ kit/showcase/      one 9 s story in every look (1-3d-toon … 9-isometric-dark);
 kit/subs/          subtitle presets (presets/*.json), font finder, Thai word timing; kit/fonts/ = downloaded OFL fonts (git-ignored)
 kit/animate/       2D engine + 7 styles (cth9191/animate, MIT; local changes in LOCAL.md)
 references/        private style-study material (git-ignored; never published). Look values: cartoon-produce/reference/look.md
-accounts/<account>/ACCOUNT.md  one folder per social account: niche, look, voice, subs, language, hashtags (git-tracked)
-accounts/<account>/cast/  the account's recurring characters (git-tracked): cast.js (outfits on kit/engine/roman.js; setup.sh
+accounts/<account>/ACCOUNT.md  one folder per social account: niche, look, voice, subs, language, hashtags (local only)
+accounts/<account>/cast/  the account's recurring characters (local only): cast.js (outfits on kit/engine/roman.js; setup.sh
                  copies it to web/cast.js), CAST.md (character bible: look, personality, gestures, do/don't), sheet.png
                  (reference, kit/tools/castsheet.mjs). sets/: the account's reusable sets. ideas.csv: offered ideas (cartoon-ideas)
                  plan.csv: posting plan (cartoon-publish). metrics.csv: readings (cartoon-learn)
-accounts/<account>/<slug>/   one folder per video (local only; its VIDEO.md is git-tracked):
+accounts/<account>/<slug>/   one folder per video (local only, like all of accounts/, archive/ and sponsors/: never in git):
     VIDEO.md       Status (idea|script|voice|picture|review|approved|posted), Current vN, Posted, version log
     versions/vN.mp4  every finish.sh result (NOTE="what changed" logs it; unchanged = no new version)
     publish/       when approved: the mp4 to post + caption.txt + cover.jpg

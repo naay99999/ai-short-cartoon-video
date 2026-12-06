@@ -8,29 +8,11 @@ node_modules/
 .DS_Store
 __pycache__/
 
-# accounts/<account>/<slug>/: video folders stay local; only the small notes are tracked
-accounts/**
-!accounts/**/
-!accounts/**/ACCOUNT.md
-!accounts/**/VIDEO.md
-!accounts/*/cast/**
-!accounts/*/sets/**
-!accounts/*/sounds/**
-!accounts/*/ideas.csv
-!accounts/*/metrics.csv
-!accounts/*/plan.csv
-
-# archive/<account>/: accounts set aside (not shown in the gallery or status.py --all); same tracking rules
-archive/**
-!archive/**/
-!archive/**/ACCOUNT.md
-!archive/**/VIDEO.md
-!archive/*/cast/**
-!archive/*/sets/**
-!archive/*/sounds/**
-!archive/*/ideas.csv
-!archive/*/metrics.csv
-!archive/*/plan.csv
+# channel data: accounts/, archive/ (accounts set aside) and sponsors/ live only on your machine and are never tracked.
+# main is the public tool; .githooks/pre-push refuses pushes that touch these folders.
+accounts/
+archive/
+sponsors/
 
 # tests and style showcase clips (local only)
 _sandbox/*

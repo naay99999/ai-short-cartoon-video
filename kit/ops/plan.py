@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Posting plan for a daily account: calendar, buffer of ready clips, today's post kit, number readings due, week review.
 
-Data: accounts/<account>/plan.csv (git-tracked). One row = one posting slot:
+Data: accounts/<account>/plan.csv (local only, never in git). One row = one posting slot:
     date,time,platforms,slug,kind,series,title,product,test,note
     kind: series | standalone | sponsor | basket   (sponsor = a paid placement; basket = a clip with a shop basket/link)
     slug: the video folder (empty = slot still open); product: the sponsor or basket product; test: what this post tests

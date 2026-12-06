@@ -9,7 +9,7 @@ Rules: `.claude/skills/cartoon-short/RULES.md` (read it first). Readings are due
 posting: `$PY kit/ops/plan.py due <account>` lists which clips need one now (accounts with `plan.csv`).
 
 ## Readings (Instagram / TikTok / Facebook / YouTube)
-Numbers live in `accounts/<account>/metrics.csv` (git-tracked, one row = one video × platform × reading) through
+Numbers live in `accounts/<account>/metrics.csv` (local only, never in git; one row = one video × platform × reading) through
 `kit/ops/metrics.py`; vote options and winners in each part's `VIDEO.md` (`Vote: A / B`, `Vote won: A -> <next slug>`).
 Readings: at ~24 h, ~72 h and ~7 d after posting; retention is noisy before 24 h.
 

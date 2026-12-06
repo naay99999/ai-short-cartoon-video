@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Guards the public repo. Enable once per clone:  git config core.hooksPath .githooks
+#  1. Only branches listed in `git config shorts.pushBranches` (space-separated, default "main") may be pushed;
+#     every other branch (e.g. your daily `local` branch) stays on this machine.
+#  2. No pushed commit may touch channel data or secrets: accounts/, archive/, sponsors/, references/, _sandbox/
+#     (except _sandbox/.gitkeep) or a .env file (.env.example is fine).
+# Deleting a remote branch is always allowed. Bypass on purpose only: git push --no-verify
+set -u
+
+remote="${1:-origin}"
+allowed="$(git config --get shorts.pushBranches || echo main)"
+zero="0000000000000000000000000000000000000000"
+fail=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "${local_sha:-}" ] && continue
+  case "$local_sha" in *[!0]*) ;; *) continue ;; esac   # branch delete
+
+  branch="${remote_ref#refs/heads/}"
+  ok=0
+  for b in $allowed; do [ "$b" = "$branch" ] && ok=1; done
+  if [ "$ok" -ne 1 ]; then
+    echo "pre-push: '$branch' is a local-only branch (allowed: $allowed). Set shorts.pushBranches to change that." >&2
+    fail=1
+    continue
+  fi
+
+  if [ "$remote_sha" = "$zero" ] || ! git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+    range=("$local_sha" --not --remotes="$remote")
+  else
+    range=("$remote_sha..$local_sha")
+  fi
+  bad="$(git log --name-only --format= "${range[@]}" -- \
+          | sort -u \
+          | grep -E '^(accounts|archive|sponsors|references|_sandbox)/|(^|/)\.env$' \
+          | grep -vx '_sandbox/.gitkeep' || true)"
+  if [ -n "$bad" ]; then
+    echo "pre-push: '$branch' carries private channel data or secrets; remove these from the commits:" >&2
+    echo "$bad" | sed 's/^/  /' >&2
+    fail=1
+  fi
+done
+
+if [ "$fail" -ne 0 ]; then
+  echo "pre-push: push refused (git push --no-verify only if you are sure)." >&2
+  exit 1
+fi
+exit 0

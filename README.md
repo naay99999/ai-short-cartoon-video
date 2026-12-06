@@ -61,6 +61,25 @@ bun run test                                # app tests + Python tests (no netwo
 .venv/bin/python kit/ops/status.py --all    # lists accounts and videos (empty on a fresh clone)
 ```
 
+### 5. Your data and branches
+`main` is the public tool: engine, pipeline, skills and the gallery. Your channels are not part of it.
+- **Channel data stays on your machine.** `accounts/`, `archive/` and `sponsors/` (and `references/`, `_sandbox/`,
+  `.env`) are git-ignored entirely: scripts, voices, renders, `ACCOUNT.md`, `VIDEO.md`, cast, plans and numbers.
+  Git does not back them up; copy those folders yourself if you want a backup.
+- **Turn on the push guard once per clone:**
+  ```bash
+  git config core.hooksPath .githooks
+  ```
+  `.githooks/pre-push` refuses any branch other than `main` and any commit that touches the folders above or a
+  `.env` file. Contributors who push feature branches to a fork can allow them:
+  `git config shorts.pushBranches "main feat/my-change"`.
+- **Work daily on a local branch** that is never pushed:
+  ```bash
+  git switch -c local
+  ```
+  To share a tool fix with everyone, commit it on `local`, then
+  `git switch main && git cherry-pick <sha> && git push`, and `git switch local && git rebase main`.
+
 ## Use
 
 Work happens through an AI coding agent opened in the repository root. The workflow lives in `.claude/skills/`:
@@ -96,8 +115,8 @@ prints where a short is and which stage comes next.
 
 ### Output
 `accounts/<account>/<slug>/versions/vN.mp4` (1080x1920, 30 fps; each finished render that changed something becomes a new version,
-logged in `VIDEO.md`) and, once approved, `accounts/<account>/<slug>/publish/`. Video folders stay local; only `ACCOUNT.md`,
-`VIDEO.md`, `cast/`, `sets/`, `sounds/` and the account's CSV files are tracked by git.
+logged in `VIDEO.md`) and, once approved, `accounts/<account>/<slug>/publish/`. Everything under `accounts/` stays on your machine and is never tracked by git
+(see [Your data and branches](#your-data-and-branches)).
 
 ## AI skills
 
@@ -204,8 +223,11 @@ shadcn/ui + TanStack Router/Query with a typed Eden client. It binds to `127.0.0
 | `.claude/skills/` | Phase skills: `cartoon-short` (router, `RULES.md`), `cartoon-setup`, `cartoon-account`, `cartoon-ideas`, `cartoon-script` (`genres/`), `cartoon-produce` (`stages/`), `cartoon-publish`, `cartoon-learn` |
 | `kit/` | Engine, vendored libraries, worked example, tools (see `kit/README.md`) |
 | `app/server`, `app/web` | Gallery UI (Elysia API + React app) over `accounts/` |
-| `accounts/<account>/ACCOUNT.md` | One folder per social account: niche, look, voice, subs, hashtags (tracked) |
-| `accounts/<account>/<slug>/` | One folder per video: work files, `versions/vN.mp4`, `publish/`, `lang/<xx>/` variants (local only; `VIDEO.md` with status and version log is tracked) |
+| `.githooks/pre-push` | Push guard: only `main` (or `shorts.pushBranches`) and never channel data or `.env` |
+| `accounts/<account>/ACCOUNT.md` | One folder per social account: niche, look, voice, subs, hashtags (local only) |
+| `accounts/<account>/<slug>/` | One folder per video: work files, `versions/vN.mp4`, `publish/`, `lang/<xx>/` variants, `VIDEO.md` with status and version log (local only) |
+| `archive/<account>/` | Accounts set aside, same layout (local only) |
+| `sponsors/` | Sponsor briefs and product art (local only) |
 | `_sandbox/` | Tests and style showcase clips (local only) |
 | `references/` | Your own reference media for style study (git-ignored); the look values live in `.claude/skills/cartoon-produce/reference/look.md` |
 | `config.json` | TTS provider per language, models, voices and settings |

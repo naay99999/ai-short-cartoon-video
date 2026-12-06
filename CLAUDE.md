@@ -21,7 +21,8 @@ Package manager is **bun** (root `bun.lock`, workspaces `app/*`). Python is alwa
 
 ```bash
 # setup (once; full list in .claude/skills/cartoon-setup): bun install; bunx playwright install chromium;
-#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt; bash kit/tools/get_fonts.sh; cp .env.example .env
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt; bash kit/tools/get_fonts.sh; cp .env.example .env;
+#   git config core.hooksPath .githooks   (pre-push guard)
 
 $PY kit/ops/status.py --all                 # every account/video: VIDEO.md status, current version, pipeline stage
 $PY kit/ops/status.py <account>/<slug>      # ✓/✗ per stage artifact + NEXT stage file (add --json for machine output)
@@ -52,8 +53,9 @@ $PY kit/ops/tests/test_status.py StatusText.test_text_unchanged   # one unittest
 ## Architecture
 
 ### Video folders are the database
-- `accounts/<account>/ACCOUNT.md` (tracked): niche, look, voice, subs, hashtags as leading `Key: value` lines + Notes.
-- `accounts/<account>/<slug>/` (local only, git-ignored except `VIDEO.md`): `SCRIPT.md`, `script.txt`, `voice.mp3`,
+- `accounts/`, `archive/`, `sponsors/` are channel data: local only, git-ignored entirely, never pushed.
+- `accounts/<account>/ACCOUNT.md`: niche, look, voice, subs, hashtags as leading `Key: value` lines + Notes.
+- `accounts/<account>/<slug>/` (local only): `SCRIPT.md`, `script.txt`, `voice.mp3`,
   `work/` (phrases.json/words.json timing, PLAN.md, subs.mov), `web/` (the 3D project: `story.js` shot plan +
   copied engine) or `piece.json` + `src/` (2D), `frames/`, `music.wav`/`sfx.wav`/`mix_raw.wav`, `versions/vN.mp4`,
   `publish/` (`<slug>.mp4`, `caption.txt`, `cover.jpg`), and `lang/<xx>/` language variants with the same layout.
@@ -112,4 +114,8 @@ means updating `status.py` and regenerating the golden file.
 - Never print or copy values from `.env` (`ELEVENLABS_API_KEY`, `PAXA_API_KEY`/`PAXALABS_API_KEY`,
   `FREESOUND_API_KEY`).
 - Any reference media added under `references/` (frames, videos, transcripts) is private style-study material: keep it git-ignored, never publish or copy it.
+- `main` is the public tool for others; daily work happens on the local `local` branch, which is never pushed.
+  `.githooks/pre-push` (enable with `git config core.hooksPath .githooks`) refuses branches outside
+  `git config shorts.pushBranches` (default `main`) and any commit touching `accounts/`, `archive/`, `sponsors/`,
+  `references/`, `_sandbox/` or `.env`. Never `git add -f` channel data; to publish a tool fix, cherry-pick it onto `main`.
 - Vendored code (`kit/vendor/`, `kit/animate/` with its `LOCAL.md` change log) keeps its MIT licenses.

@@ -55,7 +55,7 @@ switch between clicking in the gallery and talking to the agent without anything
   visual worlds; not childish, not a generic admin template.
 
 ## Evidence on Hand
-- Real data lives in local `accounts/` (git-ignored except `ACCOUNT.md`, `VIDEO.md`); `kit/` has a worked example.
+- Real data lives in local `accounts/` (git-ignored entirely; never pushed); `kit/` has a worked example.
 - No testimonials, user counts, or metrics about the gallery itself. Do not invent any.
 
 ## Product Principles
