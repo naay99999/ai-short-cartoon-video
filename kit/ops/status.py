@@ -159,7 +159,8 @@ def result(P):
                    f"{STAGES}3-script.md to turn it into a real short")
     last = latest_version(P)
     frames = glob.glob(os.path.join(P, "frames", "f*"))
-    if st.lower() in ("approved", "posted") and last:
+    cleared = (st.split() or [""])[0].lower() in ("approved", "posted", "shelved")   # storage.py clean leaves this state
+    if (st.lower() in ("approved", "posted") or (cleared and not frames)) and last:
         if not frames:
             return end("done (cleared)", None,
                        f"STAGE: done ({rel(last)}; work files cleared after approval)\n"
