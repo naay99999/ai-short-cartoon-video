@@ -29,6 +29,7 @@ $PY kit/ops/status.py <account>/<slug>      # ✓/✗ per stage artifact + NEXT 
 $PY kit/ops/metrics.py compare <account>    # IG/TikTok/FB readings vs the benchmark (metrics.csv); `votes`, `add`, `show`
 $PY kit/ops/plan.py check <account>          # daily posting plan (plan.csv): buffer, gaps, mix; show/add/move/today/posted/due/week
 $PY kit/ops/acct_engine.py status <account>  # account engine (sets/main.js): videos linked / frozen / legacy; `link`, `freeze`, `diff`
+$PY kit/ops/storage.py report [<account>]  # disk free + size per video; `clean <account>[/<slug>] [--yes]` clears posted clips' rebuildable files
 bash kit/tools/setup.sh <account>/<slug>      # new video folder (--style <2d style> for a 2D piece)
 
 # Gallery UI

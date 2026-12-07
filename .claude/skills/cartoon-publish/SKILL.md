@@ -1,6 +1,6 @@
 ---
 name: cartoon-publish
-description: Use when a cartoon short from this repo is approved for posting or is being posted, or to plan an account's posting calendar - building the publish kit (mp4, caption, cover, pinned-comment options), freezing the account engine, today's post kit, marking a clip as posted, and filling or moving plan.csv slots. Triggers include "พร้อมลง", "อนุมัติ", "ผ่านแล้ว", "วันนี้ลงอะไร", "ลงคลิป", "ลงแล้ว", "วางแผน", "แผนสัปดาห์", "ลงอะไรดี", "คลิปพอไหม".
+description: Use when a cartoon short from this repo is approved for posting or is being posted, or to plan an account's posting calendar - building the publish kit (mp4, caption, cover, pinned-comment options), freezing the account engine, today's post kit, marking a clip as posted, and filling or moving plan.csv slots. Triggers include "พร้อมลง", "อนุมัติ", "ผ่านแล้ว", "วันนี้ลงอะไร", "ลงคลิป", "ลงแล้ว", "วางแผน", "แผนสัปดาห์", "ลงอะไรดี", "คลิปพอไหม", "เช็คพื้นที่", "เคลียร์พื้นที่", "ดิสก์เต็ม".
 ---
 
 # Cartoon short: publish and plan
@@ -48,5 +48,10 @@ Do not commit unless asked.
 2. When the user says it is up: `$PY kit/ops/plan.py posted <account>/<slug> --at "YYYY-MM-DD HH:MM"
    [--platforms ig,tiktok]` (sets `Status: posted` + `Posted:`, freezes the engine). Without `plan.py`: set
    `Status: posted` and `Posted: 2026-11-25 18:00 Instagram, TikTok` in `VIDEO.md` by hand.
+3. Then free its disk space: `$PY kit/ops/storage.py clean <account>/<slug>` (dry run) and tell the user how much it
+   frees; run it again with `--yes` only on their yes. It clears frames/, stills/, old versions, subs.mov and mix stems;
+   voice takes, script, web/, music, mix_raw.wav and publish/ stay, so a re-render needs no new TTS.
+   "เช็คพื้นที่" / "ดิสก์เต็ม": `$PY kit/ops/storage.py report` (disk free, size per video), then offer
+   `storage.py clean <account>` for the posted clips (dry run first, `--yes` on the user's yes).
 
 Next: `cartoon-learn` at ~24 h, ~72 h and ~7 d after posting (`plan.py due <account>` lists what is due).
