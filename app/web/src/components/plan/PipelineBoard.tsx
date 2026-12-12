@@ -15,7 +15,7 @@ export function PipelineBoard({ account, videos, slots }: { account: string; vid
   const key = (v: VideoCard) => slotOf.get(v.slug)?.date ?? "9999";
   return (
     <div className="grid gap-x-8 gap-y-10 md:grid-cols-4">
-      {GROUPS.map((g) => {
+      {GROUPS.filter((g) => g !== "shelved").map((g) => {
         let list = videos.filter((v) => v.group === g).sort((a, b) => key(a).localeCompare(key(b)));
         const total = list.length;
         if (g === "posted") list = list.reverse().slice(0, POSTED_SHOWN);

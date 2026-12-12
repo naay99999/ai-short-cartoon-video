@@ -233,7 +233,7 @@ Inline `kbd` tags inside buttons (A, R): a hairline in the current text colour a
 A segmented control inside a 1px hairline box (6px corner, 2px inset): segments are 28px tall, 13px tabular numbers; the active one inverts to ink on paper, the others are pencil grey that darkens on hover.
 
 ### Status Text
-Status is a word, never a pill. รอตรวจ is ink at 600, พร้อมโพสต์ is Passed Green at 600, กำลังทำ and โพสต์แล้ว are pencil grey at 400. A detail follows after a middle dot in pencil grey ("รอตรวจ · v3").
+Status is a word, never a pill. รอตรวจ is ink at 600, พร้อมโพสต์ is Passed Green at 600, กำลังทำ, โพสต์แล้ว and พักไว้ are pencil grey at 400. A detail follows after a middle dot in pencil grey ("รอตรวจ · v3"); "ลงแล้วหรือยัง?" (an approved clip 2+ days old) is ink at 600, an unknown Status word is destructive red.
 
 ### List Rows (Today List)
 - **Structure:** a 36px-wide 9:16 thumbnail (4px corner, fog placeholder with a film glyph when there is no cover), a 15px title and a 13px meta line, and a right-aligned 13px tabular side value: the version, the posting time, or for in-production clips an age ("N วัน") counted from the folder's last change (`touched`), shown only from one day up.

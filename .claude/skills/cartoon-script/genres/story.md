@@ -132,6 +132,8 @@ because it was the hero's own thing inside the plot from EP1, and the sale was t
 - `cliffhanger`: stop mid-action on a sound, a knock, an arrival, or what the hero does not know yet (Beats 6).
 - `vote`: the decision beat, two one-word options, ~10-15 s after the cliff line (Beats 7).
 - `open-ending`: standalone: the story is finished, one line opens a bigger question for a part 2 (Standalone one-shot 5).
+- `finale-question` (new, untested): the series closes in this part; the last line asks an open question (e.g. keep or
+  sell) so the comments go on.
 
 ## Length and pace
 2-10 min a part is fine when every ≤ 8 s brings something new and every 15-20 s a kicker (Instagram: keep a part

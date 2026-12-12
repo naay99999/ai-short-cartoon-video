@@ -6,7 +6,7 @@ import { videoDir, videoKey } from "./fs/paths";
 import { exists, listAccounts, listLangs, listVideos } from "./fs/scan";
 import { formatReview, parseReview, parseVideoMd, setFieldLines, setStatusLines, writeAtomic, type Review } from "./fs/video-md";
 import type { StatusService } from "./kit/status";
-import { checkTransition, statusGroup, type Group, type Status } from "./status-rules";
+import { checkTransition, knownStatus, statusGroup, type Group, type Status } from "./status-rules";
 import type { Pipeline, VersionEntry, VideoId } from "./types";
 
 export type AccountSummary = {
@@ -27,6 +27,8 @@ export type VideoCard = {
   series: string | null;
   status: string;
   group: Group;
+  /** false when `Status:` holds a word the app does not know (shown as กำลังทำ with a warning) */
+  statusKnown: boolean;
   current: string;
   pipeline: Pipeline;
   cover: string | null;
@@ -90,6 +92,7 @@ export function createCatalog(root: string, status: StatusService) {
       series: md.fields.Series?.trim() || null,
       status: md.status,
       group: statusGroup(md.status),
+      statusKnown: knownStatus(md.status),
       current: md.current,
       pipeline,
       cover: await fileUrl(id, "publish/cover.jpg"),
@@ -98,6 +101,12 @@ export function createCatalog(root: string, status: StatusService) {
       updated: md.versions[0]?.date ?? null,
       touched: await lastTouched(videoDir(root, id)),
     };
+  }
+
+  /** publish/<slug>.mp4 is the given version's render (same size as versions/<v>.mp4) */
+  async function publishIsVersion(dir: string, slug: string, version: string): Promise<boolean> {
+    const [p, v] = await Promise.all([stat(join(dir, "publish", `${slug}.mp4`)).catch(() => null), stat(join(dir, "versions", `${version}.mp4`)).catch(() => null)]);
+    return !!p && !!v && p.size === v.size;
   }
 
   async function isVideo(id: VideoId): Promise<boolean> {
@@ -110,11 +119,15 @@ export function createCatalog(root: string, status: StatusService) {
       const out: AccountSummary[] = [];
       for (const name of await listAccounts(root)) {
         const a = parseAccountMd((await read(join(accountDir(name), "ACCOUNT.md"))) ?? "");
-        const groups: Record<Group, number> = { progress: 0, review: 0, approved: 0, posted: 0 };
+        const groups: Record<Group, number> = { progress: 0, review: 0, approved: 0, posted: 0, shelved: 0 };
         const slugs = await listVideos(root, name);
         for (const s of slugs) {
           const md = parseVideoMd((await read(join(accountDir(name), s, "VIDEO.md"))) ?? "");
-          groups[statusGroup(md.status)]++;
+          const g = statusGroup(md.status);
+          // a passed clip waits for the agent's publish kit, not for the creator: it leaves the review count
+          const review = parseReview(md.fields.Review);
+          if (g === "review" && review?.decision === "passed" && review.version === md.current) continue;
+          groups[g]++;
         }
         const f = (k: string) => a.fields[k] ?? "-";
         out.push({ name, look: f("Look"), language: f("Language"), niche: f("Niche"), videoCount: slugs.length, groups, hasPlan: "Plan" in a.fields });
@@ -162,8 +175,9 @@ export function createCatalog(root: string, status: StatusService) {
     },
 
     /**
-     * The review queue's decision on the current version. passed: writes `Review: passed vN DATE`, Status stays
-     * review (the agent builds publish/ and sets approved). returned: writes `Review: returned vN DATE — note` and
+     * The review queue's decision on the current version. passed: writes `Review: passed vN DATE`; Status
+     * becomes approved when publish/ already holds vN, else stays review (the agent builds publish/ and sets
+     * approved; the clip shows as "ผ่านแล้ว รอ publish", outside the review count). returned: writes `Review: returned vN DATE — note` and
      * Status: script, so the clip leaves the queue and the agent reads the note.
      */
     async setReview(id: VideoId, d: ReviewDecision): Promise<SetStatusResult> {
@@ -179,6 +193,8 @@ export function createCatalog(root: string, status: StatusService) {
       const line = formatReview({ decision: d.decision, version, date: d.today, note });
       const set: [string, string | null][] = [["Review", line]];
       if (d.decision === "returned") set.unshift(["Status", "script"]);
+      // passed and the publish kit already holds this version: ready to post, no agent step left
+      else if (await publishIsVersion(videoDir(root, id), id.slug, version)) set.unshift(["Status", "approved"]);
       await writeAtomic(path, setFieldLines(text, set));
       status.invalidate(videoKey(id));
       return { ok: true };

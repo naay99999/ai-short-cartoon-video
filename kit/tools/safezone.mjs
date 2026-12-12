@@ -1,5 +1,6 @@
 // usage (from a video folder): node $R/kit/tools/safezone.mjs [step] (YMAX=1140: also keep cards above a subtitle band) -> every camera-pinned card (hud() with meta) whose drawn box leaves the TikTok+Reels safe zone (x 120-840, y 252-1280 at 1080x1920; x to 960 above y 360),
 // + faces: a card covering > FACE (default 0.2) of an actor's head on screen (head = top 38 % of the actor card's drawn box, projected through the camera)
+// FACEDUMP=<file.json>: also write every on-screen face rect per sampled frame (subtitle face check)
 // + overlap: two cards on screen at once whose boxes intersect (> 8 px), + overflow: a fillText whose glyphs reach outside every box (roundRect) drawn on its card
 import { chromium } from 'playwright'; import http from 'http'; import fs from 'fs'; import path from 'path';
 import { fontInitScript } from './kitfonts.mjs';
@@ -30,7 +31,7 @@ const res = await pg.evaluate(async ([step, ymax, story]) => {
     const d = g.getImageData(0, 0, 600, 1000).data; let x0 = 600, y0 = 1000, x1 = -1, y1 = -1;
     for (let y = 0; y < 1000; y += 2) for (let x = 0; x < 600; x += 2) if (d[(y * 600 + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     return (cache[key] = x1 < 0 ? null : [x0, y0, x1, y1]); };
-  const heads = {}, faces = [];
+  const heads = {}, faces = [], dump = [];
   const headBox = (key, draw) => { if (key in heads) return heads[key]; const c = document.createElement('canvas'); c.width = 600; c.height = 1000; const g = c.getContext('2d');
     try { draw(new T.Pen(g)); } catch (e) { return (heads[key] = null); }
     const d = g.getImageData(0, 0, 600, 1000).data, op = (x, y) => d[(y * 600 + x) * 4 + 3] > 40; let y0 = -1, y1 = -1;
@@ -60,12 +61,13 @@ const res = await pg.evaluate(async ([step, ymax, story]) => {
       const ox = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), oy = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
       if (ox > 8 && oy > 8) over.push([f, S.shotAt(f).id, ka.slice(0, 24) + ' x ' + kb.slice(0, 24), ox, oy]); }
     for (const a of A) { if (a.meta || !a.draw || a.s == null || a.key === 'bigcase' || /^case/.test(a.key)) continue; const fr = faceRect(C0, a); if (!fr) continue;
-      const fa = Math.max(1, (Math.min(fr[2], 1080) - Math.max(fr[0], 0)) * (Math.min(fr[3], 1920) - Math.max(fr[1], 0))); if (fa < 2000 || fr[2] < 0 || fr[0] > 1080 || fr[3] < 0 || fr[1] > 1920) continue;
+      const fa = Math.max(1, (Math.min(fr[2], 1080) - Math.max(fr[0], 0)) * (Math.min(fr[3], 1920) - Math.max(fr[1], 0))); if (fa < 2000 || fr[2] < 0 || fr[0] > 1080 || fr[3] < 0 || fr[1] > 1920) continue; dump.push([f, a.key.slice(0, 12), ...fr.map(Math.round)]);
       for (const [kc, r] of onScreen) { if (/^(corners|lb|rb)/.test(kc)) continue; const ox = Math.min(r[2], fr[2], 1080) - Math.max(r[0], fr[0], 0), oy = Math.min(r[3], fr[3], 1920) - Math.max(r[1], fr[1], 0);
         if (ox > 0 && oy > 0 && ox * oy / fa > FACE) faces.push([f, S.shotAt(f).id, kc.slice(0, 26) + ' on ' + a.key.slice(0, 12), Math.round(100 * ox * oy / fa), fr.map(Math.round)]); } } }
-  return [out, over, spill, faces]; }, [step, +(process.env.YMAX || 1280), story]);
+  return [out, over, spill, faces, dump]; }, [step, +(process.env.YMAX || 1280), story]);
 await b.close(); srv.close();
-const [zone, over, spill, faces] = res;
+const [zone, over, spill, faces, dump] = res;
+if (process.env.FACEDUMP) fs.writeFileSync(process.env.FACEDUMP, JSON.stringify(dump));   // FACEDUMP=file.json: every on-screen face rect [f, who, x0, y0, x1, y1] (for the subtitle face check)
 const seen = new Map(); for (const [f, id, key, ...r] of zone) { const k = id + '|' + key; if (!seen.has(k)) seen.set(k, [f, r]); }
 for (const [k, [f, r]] of seen) console.log(String(f).padStart(5), k.padEnd(52), r.join(' '));
 console.log('violations:', seen.size);

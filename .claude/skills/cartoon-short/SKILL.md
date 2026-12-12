@@ -30,6 +30,25 @@ comes next and what to type (`RULES.md` → End of every phase).
 `NEXT: <stage file>` (a file in `.claude/skills/cartoon-produce/stages/`). `--all` lists every account and video with
 its `VIDEO.md` status. A short with `Status: approved` or `posted` belongs to `cartoon-publish` / `cartoon-learn`.
 
+## VIDEO.md status and series (the gallery shows exactly these lines)
+`Status:` is one word from this list; a note may follow it (`shelved (vote 1 = B won)`), any other word shows as
+กำลังทำ with a warning. Nothing reads the platforms: a status only changes when someone writes it.
+
+| Status | Set when | By |
+|---|---|---|
+| `script` | the clip folder exists (`setup.sh`), or the gallery sent a version back | setup.sh / gallery |
+| `review` | a new `versions/vN.mp4` is delivered | `cartoon-produce` (7-render) |
+| `approved` | the publish kit is built (`cartoon-publish` step 6); the gallery's "ผ่าน" sets it itself when `publish/` already holds that version | agent / gallery |
+| `posted` | the user says it is up: `plan.py posted <acct>/<slug> --at "YYYY-MM-DD HH:MM"` (date, time and platforms in `Posted:`) | agent, or the user in the gallery |
+| `shelved` | a part that will not go up (the losing vote branch, a dropped clip) | agent |
+
+- A user word is the trigger: "ผ่าน/ok/พร้อมโพสต์" → build the kit and set `approved` in the same turn; "โพสต์แล้ว/ลงแล้ว"
+  (or numbers or screenshots of a clip, which prove it is up) → `posted` with its time; never leave a clip at
+  `review` after the user approved it. Ask for the post time when it is missing; the gallery asks "ลงแล้วหรือยัง?" on
+  clips that stayed `approved` for 2+ days, and so should the agent when it sees one.
+- `Series:` is the story's name, the exact same text in every part (finale and side branches too), nothing after it;
+  part notes go on a `Part:` line (`cartoon-script` craft.md → Series line). A standalone clip has no `Series:`.
+
 ## No short named ("ทำต่อ", "วันนี้ทำอะไรดี", "มีอะไรค้าง", a new session)
 The agent does not remember earlier sessions; the files do. Build the picture before choosing:
 1. `$PY kit/ops/status.py --all`: every account and video with its `VIDEO.md` status and pipeline stage.
