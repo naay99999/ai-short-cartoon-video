@@ -12,8 +12,10 @@ import { StatusDialog } from "@/components/StatusDialog";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useVideo } from "@/lib/api";
+import { localToday, useVideo } from "@/lib/api";
+import { seriesName } from "@/lib/series";
 import { agentPrompt, stageInfo } from "@/lib/stage";
+import { postNudge } from "@/lib/status";
 import { passedCurrent } from "@/lib/today";
 
 const SEG = /^[a-z0-9-]+$/;
@@ -116,7 +118,7 @@ function VideoPage() {
           <h1 className="text-balance text-[28px] font-semibold leading-tight">{v.title}</h1>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
             <span>{slug}</span>
-            {v.series && <span>· ซีรีส์ {v.series}</span>}
+            {seriesName(v.series) && <span>· ซีรีส์ {seriesName(v.series)}</span>}
             {v.posted !== "-" && <span>· ลงแล้ว {v.posted}</span>}
             {v.lang ? (
               <>
@@ -145,8 +147,23 @@ function VideoPage() {
               <RevealButton id={id} path="">
                 โฟลเดอร์
               </RevealButton>
+              {v.publishVideo && (
+                <RevealButton id={id} path="publish" label="เปิดใน Finder: publish/ (mp4, แคปชั่น, ปก, story)">
+                  โฟลเดอร์ publish
+                </RevealButton>
+              )}
             </span>
           </div>
+          {!v.statusKnown && (
+            <p className="rounded-md bg-muted px-3 py-2 text-[15px]">
+              Status: "{v.status}" ไม่ใช่สถานะที่แอปรู้จัก (script, review, approved, posted, shelved) จึงแสดงเป็นกำลังทำ กด "เปลี่ยนสถานะ" เพื่อแก้
+            </p>
+          )}
+          {postNudge(v, localToday()) && (
+            <p className="rounded-md bg-muted px-3 py-2 text-[15px]">
+              พร้อมโพสต์มาตั้งแต่ {v.updated} ถ้าลงแล้ว กด "เปลี่ยนสถานะ" เลือกโพสต์แล้ว ใส่วันที่ เวลา และแพลตฟอร์ม
+            </p>
+          )}
           {v.review?.decision === "returned" && v.review.note && (
             <p className="rounded-md bg-muted px-3 py-2 text-[15px]">โน้ตถึง agent: {v.review.note}</p>
           )}

@@ -32,7 +32,7 @@ accounts/<account>/cast/  the account's recurring characters (local only): cast.
 accounts/<account>/<slug>/   one folder per video (local only, like all of accounts/, archive/ and sponsors/: never in git):
     VIDEO.md       Status (idea|script|voice|picture|review|approved|posted), Current vN, Posted, version log
     versions/vN.mp4  every finish.sh result (NOTE="what changed" logs it; unchanged = no new version)
-    publish/       when approved: the mp4 to post + caption.txt + cover.jpg
+    publish/       when approved: the mp4 to post + caption.txt + cover.jpg + comments.json + story/ (always)
     lang/<xx>/     the same video in another language (its own voice, subs, versions, VIDEO.md)
 _sandbox/<slug>/   tests and showcase clips (not an account)
 config.json        TTS provider per language (en → elevenlabs, th → paxa), models, voice ids, settings

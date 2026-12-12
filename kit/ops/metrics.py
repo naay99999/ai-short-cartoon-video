@@ -77,6 +77,11 @@ def head_lines(path):
     return out
 
 
+def series_name(raw):
+    """The series a part belongs to, without part notes ("X EP2 of 6, ..." and "X, finale" -> "X"); same rule as the app."""
+    return re.sub(r",.*$", "", re.sub(r"\s*\bEP\s?\d+.*$", "", raw or "", flags=re.I)).strip()
+
+
 def video_info(account, slug, root=None):
     d = os.path.join(account_dir(account, root), slug)
     h = head_lines(os.path.join(d, "VIDEO.md"))
@@ -86,7 +91,7 @@ def video_info(account, slug, root=None):
         m = re.match(r"^(.*?)\s*(?:->|→)\s*(\S+)\s*$", h["Vote won"])
         won, won_next = (m.group(1).strip(), m.group(2)) if m else (h["Vote won"].strip(), "")
     return {"slug": slug, "status": h.get("Status", ""), "current": h.get("Current", ""), "posted": h.get("Posted", ""),
-            "series": h.get("Series", ""), "vote": vote, "vote_won": won, "vote_next": won_next, "dir": d}
+            "series": series_name(h.get("Series", "")), "vote": vote, "vote_won": won, "vote_next": won_next, "dir": d}
 
 
 def posted_at(posted):

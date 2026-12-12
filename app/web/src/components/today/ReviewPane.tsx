@@ -10,6 +10,7 @@ import { agentPrompt, stageInfo } from "@/lib/stage";
 import type { SectionId, TodayItem } from "@/lib/today";
 import { CopyPrompt } from "../CopyPrompt";
 import { RevealButton } from "../RevealButton";
+import { seriesName } from "@/lib/series";
 
 const Kbd = ({ children }: { children: string }) => (
   <kbd className="ml-1.5 rounded border border-current/25 px-1 font-sans text-[11px] leading-4 opacity-70">{children}</kbd>
@@ -85,7 +86,7 @@ export function ReviewPane({ item, section, onDecided, noteRef, passRef }: Props
           <p className="text-[13px] text-muted-foreground">
             {item.account} · {item.slug}
           </p>
-          {item.series && item.series !== item.title && <p className="text-[13px] text-muted-foreground">ซีรีส์ {item.series}</p>}
+          {seriesName(item.series) && seriesName(item.series) !== item.title && <p className="text-[13px] text-muted-foreground">ซีรีส์ {seriesName(item.series)}</p>}
         </div>
 
         {versions.length > 1 && (
@@ -204,6 +205,11 @@ export function ReviewPane({ item, section, onDecided, noteRef, passRef }: Props
           <RevealButton id={id} path="">
             โฟลเดอร์
           </RevealButton>
+          {q.data?.publishVideo && (
+            <RevealButton id={id} path="publish" label="เปิดใน Finder: publish/ (mp4, แคปชั่น, ปก, story)">
+              โฟลเดอร์ publish
+            </RevealButton>
+          )}
         </div>
       </div>
     </div>

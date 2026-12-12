@@ -10,6 +10,7 @@ const card = (slug: string, over: Partial<VideoCard> = {}): VideoCard => ({
   series: null,
   status: "review",
   group: "review",
+  statusKnown: true,
   current: "v2",
   pipeline: { title: slug, stage: "done", done: true, next: null, checks: [] },
   cover: null,

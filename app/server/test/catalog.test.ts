@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { readFile, rm } from "node:fs/promises";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createCatalog } from "../src/catalog";
 import { createStatusService } from "../src/kit/status";
@@ -19,7 +19,7 @@ describe("catalog", () => {
   test("accounts() summarises from VIDEO.md", async () => {
     const { catalog, stub } = setup();
     expect(await catalog.accounts()).toEqual([
-      { name: "acc", look: "3d", language: "th", niche: "science", videoCount: 2, groups: { progress: 1, review: 0, approved: 1, posted: 0 }, hasPlan: false },
+      { name: "acc", look: "3d", language: "th", niche: "science", videoCount: 2, groups: { progress: 1, review: 0, approved: 1, posted: 0, shelved: 0 }, hasPlan: false },
     ]);
     expect(stub.calls.length).toBe(0);
   });
@@ -106,6 +106,37 @@ describe("catalog", () => {
     const { catalog } = setup();
     expect(await catalog.setStatus({ account: "acc", slug: "two" }, "review")).toEqual({ ok: true });
     expect(await readFile(join(root, "accounts/acc/two/VIDEO.md"), "utf8")).toBe("Status: review\nPosted: -\n");
+  });
+
+  test("passing a clip whose publish/ holds that version makes it approved", async () => {
+    const { catalog } = setup();
+    const vm = join(root, "accounts/acc/one/VIDEO.md");
+    await writeFile(vm, (await readFile(vm, "utf8")).replace("Status: approved", "Status: review"));
+    expect(await catalog.setReview({ account: "acc", slug: "one" }, { decision: "passed", today: "2026-12-11" })).toEqual({ ok: true });
+    const text = await readFile(vm, "utf8");
+    expect(text).toContain("Status: approved\n");
+    expect(text).toContain("Review: passed v2 2026-12-11");
+  });
+
+  test("passing without a matching publish/ keeps review, but out of the review count", async () => {
+    const { catalog } = setup();
+    const vm = join(root, "accounts/acc/one/VIDEO.md");
+    await writeFile(vm, (await readFile(vm, "utf8")).replace("Status: approved", "Status: review"));
+    await writeFile(join(root, "accounts/acc/one/publish/one.mp4"), "older render");
+    expect((await catalog.accounts())[0]!.groups.review).toBe(1);
+    await catalog.setReview({ account: "acc", slug: "one" }, { decision: "passed", today: "2026-12-11" });
+    expect(await readFile(vm, "utf8")).toContain("Status: review\n");
+    expect((await catalog.accounts())[0]!.groups.review).toBe(0);
+  });
+
+  test("shelved with a note counts as shelved; an unknown word is flagged", async () => {
+    const { catalog } = setup();
+    const vm = join(root, "accounts/acc/one/VIDEO.md");
+    await writeFile(vm, (await readFile(vm, "utf8")).replace("Status: approved", "Status: shelved (kept for later)"));
+    const one = (await catalog.account("acc"))!.videos.find((v) => v.slug === "one")!;
+    expect(one).toMatchObject({ group: "shelved", statusKnown: true });
+    await writeFile(vm, (await readFile(vm, "utf8")).replace(/Status: .*/, "Status: draft"));
+    expect((await catalog.account("acc"))!.videos.find((v) => v.slug === "one")).toMatchObject({ group: "progress", statusKnown: false });
   });
 });
 

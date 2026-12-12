@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { checkTransition, statusGroup } from "../src/status-rules";
+import { checkTransition, knownStatus, statusGroup } from "../src/status-rules";
 
 describe("checkTransition", () => {
   test("approved needs publish mp4", () => {
@@ -22,5 +22,15 @@ describe("statusGroup", () => {
     expect(statusGroup("Review")).toBe("review");
     expect(statusGroup("approved")).toBe("approved");
     expect(statusGroup("posted")).toBe("posted");
+    expect(statusGroup("shelved")).toBe("shelved");
   });
+  test("the first word decides, notes after it are kept out", () => {
+    expect(statusGroup("shelved (vote 1 = B won; kept)")).toBe("shelved");
+    expect(statusGroup("posted 2026-12-01")).toBe("posted");
+  });
+});
+
+describe("knownStatus", () => {
+  test.each(["script", "Review", "approved", "posted", "shelved (x)", "-", ""])("%p known", (s) => expect(knownStatus(s)).toBe(true));
+  test.each(["draft", "done", "ready"])("%p unknown", (s) => expect(knownStatus(s)).toBe(false));
 });

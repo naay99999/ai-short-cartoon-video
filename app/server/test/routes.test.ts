@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { readFile, rm } from "node:fs/promises";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createApp } from "../src/app";
 import { makeTree, stubRunner } from "./fixture";
@@ -69,7 +69,7 @@ describe("routes", () => {
     expect(await readFile(path, "utf8")).toBe(before);
   });
 
-  test("POST review: pass keeps Status, send back needs a note and sets script", async () => {
+  test("POST review: pass keeps Status (publish/ not this version), send back needs a note and sets script", async () => {
     const path = join(root, "accounts/acc/one/VIDEO.md");
     const post = (body: unknown) =>
       app.handle(
@@ -78,6 +78,7 @@ describe("routes", () => {
     // one is approved, not in review
     expect((await post({ decision: "passed", today: "2026-12-01" })).status).toBe(409);
     await patch("/api/videos/acc/one/status", { status: "review" });
+    await writeFile(join(root, "accounts/acc/one/publish/one.mp4"), "older render");
 
     expect((await post({ decision: "passed", today: "2026-12-01" })).status).toBe(200);
     let md = await readFile(path, "utf8");

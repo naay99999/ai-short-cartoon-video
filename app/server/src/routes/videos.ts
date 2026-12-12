@@ -5,7 +5,7 @@ import type { Runner } from "../kit/run";
 import { langQuery, videoParams } from "./params";
 
 const statusBody = t.Object({
-  status: t.Union([t.Literal("script"), t.Literal("review"), t.Literal("approved"), t.Literal("posted")]),
+  status: t.Union([t.Literal("script"), t.Literal("review"), t.Literal("approved"), t.Literal("posted"), t.Literal("shelved")]),
   posted: t.Optional(t.String({ pattern: "^[^\\r\\n]{1,200}$" })),
 });
 

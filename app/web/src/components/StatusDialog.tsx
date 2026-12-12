@@ -13,7 +13,8 @@ const HELP: Record<Group, string> = {
   progress: "ยังทำไม่เสร็จ (Status: script)",
   review: "เรนเดอร์แล้ว รอคุณดู",
   approved: "ชุด publish พร้อม ลงได้",
-  posted: "ลงแล้ว ใส่วันที่หรือลิงก์",
+  posted: "ลงแล้ว ใส่วันที่ เวลา และแพลตฟอร์ม เช่น 2026-12-11 18:00 Instagram, TikTok",
+  shelved: "ไม่ลงแล้ว เก็บไว้เผื่อใช้ (เช่น ตอนสายที่โหวตแพ้)",
 };
 
 /** Manual status change (the review queue covers pass / send back; this is for everything else). */

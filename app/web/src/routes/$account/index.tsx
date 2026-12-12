@@ -7,7 +7,7 @@ import { VideoCard } from "@/components/VideoCard";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAccount } from "@/lib/api";
-import { bySeries } from "@/lib/series";
+import { bySeries, bySeriesFiltered } from "@/lib/series";
 import { GROUP_LABEL, GROUPS, type Group } from "@/lib/status";
 
 type Filter = Group | "all";
@@ -45,8 +45,10 @@ function AccountPage() {
     );
   const a = q.data;
   const counts = Object.fromEntries(GROUPS.map((gr) => [gr, a.videos.filter((v) => v.group === gr).length])) as Record<Group, number>;
-  const videos = a.videos.filter((v) => filter === "all" || v.group === filter);
-  const groups = bySeries(videos);
+  const match = (v: (typeof a.videos)[number]) => filter === "all" || v.group === filter;
+  const videos = a.videos.filter(match);
+  // a status tab still shows every part of a story that has a part in it; the parts outside the tab are dimmed
+  const groups = filter === "all" ? bySeries(videos) : bySeriesFiltered(a.videos, match);
   const rest = Object.entries(a.fields).filter(([k]) => !LEAD.includes(k));
 
   return (
@@ -116,9 +118,15 @@ function AccountPage() {
           {groups.map((grp) => {
             const grid = (
               <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-x-5 gap-y-7">
-                {grp.videos.map((v) => (
-                  <VideoCard key={v.slug} v={v} />
-                ))}
+                {grp.videos.map((v) =>
+                  match(v) ? (
+                    <VideoCard key={v.slug} v={v} />
+                  ) : (
+                    <div key={v.slug} className="opacity-45 transition-opacity hover:opacity-100" title={`อยู่ในแท็บ${GROUP_LABEL[v.group]}`}>
+                      <VideoCard v={v} />
+                    </div>
+                  ),
+                )}
               </div>
             );
             if (!grp.series && groups.length === 1) return <div key="">{grid}</div>;
@@ -127,7 +135,11 @@ function AccountPage() {
                 key={grp.series ?? ""}
                 id={`${account}/${grp.series ?? ""}`}
                 title={grp.series ?? "คลิปเดี่ยว"}
-                count={`${grp.videos.length} ${grp.series ? "ตอน" : "คลิป"}`}
+                count={
+                  grp.series && grp.videos.some((v) => !match(v))
+                    ? `${grp.videos.filter(match).length} จาก ${grp.videos.length} ตอน`
+                    : `${grp.videos.length} ${grp.series ? "ตอน" : "คลิป"}`
+                }
               >
                 {grid}
               </FoldGroup>

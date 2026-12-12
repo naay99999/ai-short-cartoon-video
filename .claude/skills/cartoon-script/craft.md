@@ -30,6 +30,9 @@ benchmark, not a law).
   two words the narrator says). Before writing the next part, check the counts (`kit/ops/metrics.py votes <account>`,
   the `cartoon-learn` skill); the next part follows the winner, says so in its opening in words (what the two options were and which one won, never the bare number or word, which a new viewer cannot place), and the previous part gets
   `Vote won: <word> -> <next slug>`.
+- **Series line** (every part of a series, finale included): `Series: <series name>` in `VIDEO.md`, the exact same
+  text in every part, nothing after it. The app and `metrics.py` group parts by this text, so an extra "EP2 of 6" or
+  ", finale" (or a missing line) splits the series (user 2026-12-11). Put part notes on a `Part:` line.
 
 ## Writing the narration
 - Narration only: no stage directions in the spoken text. A line a character says in their own voice goes on its own

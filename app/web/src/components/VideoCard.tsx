@@ -2,14 +2,18 @@ import { Link } from "@tanstack/react-router";
 import { FilmIcon } from "lucide-react";
 import type { VideoCard as Card } from "@shorts/server/types";
 import { StatusBadge } from "@/components/StatusBadge";
+import { localToday } from "@/lib/api";
 import { stageInfo } from "@/lib/stage";
+import { postNudge } from "@/lib/status";
 import { passedCurrent } from "@/lib/today";
 
 /** One clip on the account page: its 9:16 cover, title, and one line of state (status · stage or version). */
 export function VideoCard({ v }: { v: Card }) {
   const stage = stageInfo(v.pipeline);
-  const detail =
-    v.group === "progress"
+  const nudge = postNudge(v, localToday());
+  const detail = !v.statusKnown
+    ? `Status "${v.status}" ไม่รู้จัก`
+    : v.group === "progress"
       ? stage.error
         ? stage.label
         : `ขั้น${stage.label}`
@@ -38,7 +42,8 @@ export function VideoCard({ v }: { v: Card }) {
       <p className="mt-2 line-clamp-2 text-[15px] font-medium leading-snug group-hover:underline">{v.title}</p>
       <p className="mt-0.5 truncate text-[13px]">
         <StatusBadge group={v.group} />
-        {detail && <span className="text-muted-foreground"> · {detail}</span>}
+        {detail && <span className={v.statusKnown ? "text-muted-foreground" : "text-destructive"}> · {detail}</span>}
+        {nudge && <span className="font-semibold text-foreground"> · ลงแล้วหรือยัง?</span>}
       </p>
     </Link>
   );
